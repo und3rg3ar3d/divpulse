@@ -1,0 +1,3985 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DivPulse" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1120'/%3E%3Crect x='14' y='34' width='8' height='16' rx='3' fill='%2310B981'/%3E%3Crect x='28' y='24' width='8' height='26' rx='3' fill='%2310B981'/%3E%3Crect x='42' y='16' width='8' height='34' rx='3' fill='%23F59E0B'/%3E%3Ccircle cx='18' cy='22' r='4' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <title>DivPulse — Dividend & Bond Income Tracker</title>
+
+  <!-- Keep empty for public GitHub Pages; optional cloud sync is saved privately on-device -->
+  <script id="divpulse-config">
+    window.DIVPULSE_CONFIG = {
+      cloudUrl: '',
+      cloudToken: ''
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#0B1120',
+            card: '#131C31',
+            borderSubtle: '#1E293B',
+            emeraldAcc: '#10B981',
+            skyAcc: '#38BDF8',
+            amberAcc: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js with automatic CDN fallback -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"
+    onerror="(function(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';s.onload=function(){if(window.__divpulseRerender)window.__divpulseRerender();};document.head.appendChild(s);})()"
+  ></script>
+
+  <style id="divpulse-styles">
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* iOS-style Toggle Switch */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #334155;
+      transition: background-color 0.2s ease;
+      border-radius: 9999px;
+    }
+    .ios-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FFFFFF;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+    .ios-switch input:checked + .ios-slider { background-color: #10B981; }
+    .ios-switch input:checked + .ios-slider:before { transform: translateX(20px); }
+
+    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.15); }
+    }
+    .animate-soft-pulse { animation: softPulse 2.4s infinite ease-in-out; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Mobile-First App Shell -->
+  <div id="app" class="max-w-md mx-auto min-h-screen bg-[#0B1120] relative shadow-2xl border-x border-[#1E293B]/70 flex flex-col">
+
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-[#0B1120]/95 backdrop-blur-md border-b border-[#1E293B] px-4 pt-3 pb-2.5 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500/20 to-amber-500/20 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-soft-pulse"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-lg font-extrabold tracking-tight text-white leading-none">DivPulse</h1>
+              <button id="syncStatusPill" type="button" title="Storage & Sync Status" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 transition">
+                <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="syncStatusText">Device</span>
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400 font-medium leading-tight mt-0.5 truncate">Dividends &amp; Bond Coupons</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button id="btnInstallPwaHeader" type="button" class="hidden bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-bold text-[11px] px-2.5 py-2 rounded-xl transition">
+            Install
+          </button>
+          <!-- Global Account Filter Dropdown -->
+          <select id="accountFilterSelect" class="bg-[#131C31] border border-[#1E293B] rounded-xl px-2 py-2 text-[11px] font-bold text-slate-200 focus:outline-none focus:border-emerald-500 max-w-[115px] truncate">
+            <option value="All Accounts">All Accounts</option>
+            <option value="ROTH IRA">ROTH IRA</option>
+            <option value="Individual - TOD">Individual - TOD</option>
+            <option value="Primary">Primary</option>
+            <option value="Traditional IRA">Traditional IRA</option>
+          </select>
+          <button id="btnQuickAdd" class="flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs px-2.5 py-2 rounded-xl transition shadow-lg shadow-emerald-500/20">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Add
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Asset Filter Pills -->
+      <div class="grid grid-cols-3 gap-1 bg-[#131C31] p-1 rounded-xl border border-[#1E293B]">
+        <button data-asset="all" class="asset-pill py-1.5 text-[11px] font-bold rounded-lg transition">All Income</button>
+        <button data-asset="equity" class="asset-pill py-1.5 text-[11px] font-bold rounded-lg transition">Dividends Only</button>
+        <button data-asset="bond" class="asset-pill py-1.5 text-[11px] font-bold rounded-lg transition">Bonds Only</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content Area -->
+    <main class="flex-1 px-4 pt-4 pb-28 space-y-4">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tab-dashboard" class="space-y-4">
+
+        <!-- Privacy-Safe First-Run Onboarding Card (visible only when portfolio is empty) -->
+        <div id="emptyStateCard" class="hidden bg-gradient-to-br from-[#131C31] to-[#0F172A] border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center flex-shrink-0 text-emerald-400 font-extrabold text-sm">✓</div>
+            <div>
+              <h2 class="text-sm font-extrabold text-white">Private Device-Only Storage Ready</h2>
+              <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                No personal portfolio data is stored in GitHub. Load your holdings directly on this phone—everything stays private in permanent device storage.
+              </p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnEmptyImportCsv" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+              Import Fidelity CSV
+            </button>
+            <button id="btnEmptyRestoreJson" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] text-sky-400 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+              Restore JSON
+            </button>
+            <button id="btnEmptyConnectCloud" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] text-slate-200 font-semibold text-xs py-2 px-3 rounded-xl transition">
+              Connect Google Sheet
+            </button>
+            <button id="btnEmptyLoadDemo" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] text-amber-300 font-semibold text-xs py-2 px-3 rounded-xl transition">
+              Load Sample Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero KPI Grid -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4 relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Yearly Projected</p>
+              <p id="kpiYearlyIncome" class="text-2xl font-extrabold text-white mt-1 tracking-tight">$0</p>
+              <p class="text-[11px] text-emerald-400 font-medium mt-0.5">Forward 12M</p>
+            </div>
+            <div class="border-l border-[#1E293B] pl-3">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Monthly Avg</p>
+              <p id="kpiMonthlyAvg" class="text-2xl font-extrabold text-white mt-1 tracking-tight">$0</p>
+              <p class="text-[11px] text-sky-400 font-medium mt-0.5">Avg / month</p>
+            </div>
+          </div>
+          <!-- Breakdown Sub-line -->
+          <div class="mt-3 pt-2.5 border-t border-[#1E293B]/80 flex items-center justify-between text-[11px]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="text-slate-400">Dividends</span>
+              <span id="kpiDivSplit" class="font-bold text-slate-200">$0</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span class="text-slate-400">Bond Coupons</span>
+              <span id="kpiBondSplit" class="font-bold text-amber-300">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actual Received Income Card (MTD / YTD Toggle) -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Actual Received Income</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <p id="kpiActualIncome" class="text-2xl font-extrabold text-emerald-400 tracking-tight">$0.00</p>
+                <span id="kpiActualSub" class="text-xs text-slate-400 font-medium">Dec 2026</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+              <div class="inline-flex bg-[#0B1120] p-0.5 rounded-xl border border-[#1E293B]">
+                <button id="btnActualMTD" class="px-2.5 py-1 text-xs font-bold rounded-lg transition">MTD</button>
+                <button id="btnActualYTD" class="px-2.5 py-1 text-xs font-bold rounded-lg transition">YTD</button>
+              </div>
+              <button id="btnShortcutLog" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                Log Payout
+              </button>
+            </div>
+          </div>
+
+          <!-- Upcoming Bond Coupon Banner -->
+          <div id="bondUpcomingPill" class="hidden bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-amber-400 text-xs flex-shrink-0">★</span>
+              <p id="bondUpcomingText" class="text-[11px] text-amber-200 font-medium truncate">Next Bond Coupon</p>
+            </div>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 flex-shrink-0">BOND</span>
+          </div>
+        </div>
+
+        <!-- TTM Metrics KPI Row (3-Column) -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Current Yield</p>
+            <p id="kpiYield" class="text-base font-extrabold text-white mt-1">0.00%</p>
+            <p id="kpiTotalValSub" class="text-[10px] text-slate-500 mt-0.5 truncate">$0 val</p>
+          </div>
+          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Yield on Cost</p>
+            <p id="kpiYoC" class="text-base font-extrabold text-emerald-400 mt-1">0.00%</p>
+            <p id="kpiTotalCostSub" class="text-[10px] text-slate-500 mt-0.5 truncate">$0 cost</p>
+          </div>
+          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Inc. Growth</p>
+            <p id="kpiGrowth" class="text-base font-extrabold text-amber-400 mt-1">+0.0%</p>
+            <p class="text-[10px] text-slate-500 mt-0.5">Weighted YoY</p>
+          </div>
+        </div>
+
+        <!-- Monthly Income Stacked Bar Chart Card -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div>
+              <h2 class="text-sm font-bold text-white">Monthly Income</h2>
+              <p id="monthlyChartSubtitle" class="text-[11px] text-slate-400">Trailing 12M (Actuals)</p>
+            </div>
+            <div class="inline-flex bg-[#0B1120] p-0.5 rounded-xl border border-[#1E293B]">
+              <button id="btnMonthlyTTM" class="px-2.5 py-1 text-[11px] font-bold rounded-lg transition">TTM</button>
+              <button id="btnMonthlyFWD" class="px-2.5 py-1 text-[11px] font-bold rounded-lg transition">Fwd 12M</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mb-3 text-[10px]">
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2 h-2 rounded-sm bg-emerald-500"></span>Dividends</span>
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2 h-2 rounded-sm bg-amber-400"></span>Bond Coupons</span>
+            </div>
+            <span id="monthlyDripBadge" class="text-emerald-400 font-semibold"></span>
+          </div>
+          <div class="h-52 w-full relative">
+            <canvas id="monthlyChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Yearly Income Stacked Bar Chart Card -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div>
+              <h2 class="text-sm font-bold text-white">Yearly Income</h2>
+              <p id="yearlyChartSubtitle" class="text-[11px] text-slate-400">2022 – 2026 (Past 5Y)</p>
+            </div>
+            <div class="inline-flex bg-[#0B1120] p-0.5 rounded-xl border border-[#1E293B]">
+              <button id="btnYearlyBWD" class="px-2.5 py-1 text-[11px] font-bold rounded-lg transition">Past 5Y</button>
+              <button id="btnYearlyFWD" class="px-2.5 py-1 text-[11px] font-bold rounded-lg transition">Fwd 5Y</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mb-3 text-[10px]">
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2 h-2 rounded-sm bg-emerald-500"></span>Dividends</span>
+              <span class="flex items-center gap-1 text-slate-300"><span class="w-2 h-2 rounded-sm bg-amber-400"></span>Bond Coupons</span>
+            </div>
+            <span id="yearlyDripBadge" class="text-sky-400 font-semibold"></span>
+          </div>
+          <div class="h-52 w-full relative">
+            <canvas id="yearlyChartCanvas"></canvas>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 2: CALENDAR ==================== -->
+      <section id="tab-calendar" class="hidden space-y-3.5">
+
+        <!-- Month Navigation Header -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <button id="btnCalPrev" class="w-10 h-10 rounded-xl bg-[#0B1120] border border-[#1E293B] hover:border-slate-500 flex items-center justify-center text-slate-200 active:scale-95 transition" aria-label="Previous Month">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+            </button>
+            <div class="text-center">
+              <h2 id="calMonthLabel" class="text-base font-extrabold text-white tracking-tight">December 2026</h2>
+              <p id="calSubLabel" class="text-[10px] text-slate-400 font-medium">Today: Dec 26, 2026</p>
+            </div>
+            <button id="btnCalNext" class="w-10 h-10 rounded-xl bg-[#0B1120] border border-[#1E293B] hover:border-slate-500 flex items-center justify-center text-slate-200 active:scale-95 transition" aria-label="Next Month">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+          </div>
+
+          <!-- Quick Jump Chips -->
+          <div class="flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
+            <button id="btnCalToday" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold flex-shrink-0 hover:bg-emerald-500/25 transition">Today</button>
+            <button id="btnCalNext1" class="px-2.5 py-1.5 rounded-lg bg-[#0B1120] border border-[#1E293B] text-slate-300 text-[11px] font-semibold flex-shrink-0 hover:border-slate-500 transition">Next Month</button>
+            <button id="btnCalNext2" class="px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-bold flex-shrink-0 hover:bg-amber-500/20 transition">+2 Months</button>
+          </div>
+        </div>
+
+        <!-- Monthly Progress Summary Card -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3.5 space-y-2.5">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
+              <p class="text-[10px] font-semibold uppercase text-slate-400">Logged</p>
+              <p id="calLoggedTotal" class="text-sm font-extrabold text-emerald-400 mt-0.5">$0</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
+              <p class="text-[10px] font-semibold uppercase text-slate-400">Expected</p>
+              <p id="calExpectedTotal" class="text-sm font-extrabold text-white mt-0.5">$0</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
+              <p class="text-[10px] font-semibold uppercase text-slate-400">Remaining</p>
+              <p id="calRemainingTotal" class="text-sm font-extrabold text-rose-400 mt-0.5">$0</p>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span id="calProgressText" class="font-semibold text-slate-300">0 of 0 payouts logged</span>
+              <span id="calProgressPct" class="font-bold text-emerald-400">0%</span>
+            </div>
+            <div class="w-full h-2 bg-[#0B1120] rounded-full overflow-hidden border border-[#1E293B]">
+              <div id="calProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Color Legend -->
+          <div class="flex items-center flex-wrap justify-between gap-y-1 pt-1 border-t border-[#1E293B]/80 text-[10px] text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Logged</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Unlogged (Due)</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Upcoming</span>
+            <span class="flex items-center gap-1"><span class="px-1 rounded bg-amber-500/20 text-amber-300 font-bold text-[9px]">BOND</span>Coupon</span>
+          </div>
+        </div>
+
+        <!-- Interactive Month Grid (Sun - Sat) -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3">
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-slate-500 mb-2">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div id="calGrid" class="grid grid-cols-7 gap-1">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Selected Day Banner -->
+        <div id="calSelectedDayBar" class="hidden bg-sky-500/10 border border-sky-500/30 rounded-xl px-3 py-2 flex items-center justify-between">
+          <span id="calSelectedDayText" class="text-xs font-bold text-sky-300">Showing Dec 26, 2026</span>
+          <button id="btnCalClearDay" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#0B1120] text-slate-200 hover:text-white transition">Show Full Month</button>
+        </div>
+
+        <!-- Payout Schedule List Controls -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex bg-[#131C31] p-1 rounded-xl border border-[#1E293B]">
+            <button data-calfilter="all" class="cal-filter-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition">All</button>
+            <button data-calfilter="unlogged" class="cal-filter-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition">Unlogged</button>
+            <button data-calfilter="logged" class="cal-filter-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition">Logged</button>
+          </div>
+          <button id="btnCalLogExtra" class="text-[11px] font-bold px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition">
+            + Log Extra
+          </button>
+        </div>
+
+        <!-- Clickable Payout Schedule List -->
+        <div id="calPayoutList" class="space-y-2.5">
+          <!-- Dynamically populated -->
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 3: ALLOCATIONS ==================== -->
+      <section id="tab-allocations" class="hidden space-y-4">
+
+        <!-- Segmented Toggle: Income Distribution vs Portfolio Value -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-1.5 grid grid-cols-2 gap-1">
+          <button id="btnAllocIncome" class="py-2 text-xs font-bold rounded-xl transition">Income Distribution</button>
+          <button id="btnAllocValue" class="py-2 text-xs font-bold rounded-xl transition">Portfolio Value</button>
+        </div>
+
+        <!-- Doughnut Chart Card -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h2 id="allocChartTitle" class="text-sm font-bold text-white">Income Distribution</h2>
+            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 font-medium cursor-pointer">
+              <input id="chkGroupTicker" type="checkbox" class="accent-emerald-500 rounded" />
+              Group by Ticker
+            </label>
+          </div>
+          <div class="h-56 w-full relative flex items-center justify-center">
+            <canvas id="allocChartCanvas"></canvas>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <span id="allocCenterLabel" class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Annual Inc.</span>
+              <span id="allocCenterValue" class="text-lg font-extrabold text-white mt-0.5">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ranked List (Highest to Lowest) -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Ranked Highest to Lowest</h3>
+            <span id="allocCountBadge" class="text-[11px] text-emerald-400 font-semibold">0 items</span>
+          </div>
+          <div id="allocRankedList" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 4: HOLDINGS ==================== -->
+      <section id="tab-holdings" class="hidden space-y-3">
+
+        <!-- Search & Sort Controls -->
+        <div class="flex gap-2">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input id="holdingSearch" type="text" placeholder="Search symbol, CUSIP, name..." class="w-full bg-[#131C31] border border-[#1E293B] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          </div>
+          <select id="holdingSort" class="bg-[#131C31] border border-[#1E293B] rounded-xl px-2.5 py-2.5 text-xs text-slate-200 font-medium focus:outline-none focus:border-emerald-500">
+            <option value="incDesc">Income High–Low</option>
+            <option value="valDesc">Value High–Low</option>
+            <option value="yieldDesc">Yield High–Low</option>
+            <option value="symAsc">Symbol A–Z</option>
+          </select>
+        </div>
+
+        <!-- Bulk DRIP Bar -->
+        <div class="flex items-center justify-between bg-[#131C31] border border-[#1E293B] rounded-xl px-3 py-2">
+          <span id="holdingsSummaryText" class="text-[11px] text-slate-400 font-medium">0 positions</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btnAllEqDripOn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 transition">Equities DRIP On</button>
+            <button id="btnAllDripOff" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-700/60 text-slate-300 hover:bg-slate-700 transition">All Off</button>
+          </div>
+        </div>
+
+        <!-- Holdings Card List -->
+        <div id="holdingsList" class="space-y-2.5">
+          <!-- Dynamically populated -->
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 5: DATA & LOG ==================== -->
+      <section id="tab-data" class="hidden space-y-4">
+
+        <!-- Android PWA Install & GitHub Pages Companion Files -->
+        <div id="pwaCard" class="bg-[#131C31] border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h2 class="text-sm font-bold text-white">Android App (PWA)</h2>
+                <span id="pwaModeBadge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">Browser</span>
+              </div>
+              <p id="pwaModeDesc" class="text-[10px] text-slate-400 mt-0.5">Install full-screen on Android with permanent offline storage.</p>
+            </div>
+            <button id="btnInstallPwaCard" type="button" class="hidden bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl transition flex-shrink-0">
+              Install App
+            </button>
+          </div>
+
+          <div id="pwaKitSection" class="pt-2 border-t border-[#1E293B] space-y-2">
+            <button id="btnTogglePwaKit" type="button" class="w-full flex items-center justify-between text-[11px] font-semibold text-sky-400 hover:text-sky-300">
+              <span>GitHub Pages Companion Files (4 tiny files)</span>
+              <span id="pwaKitChevron">▾</span>
+            </button>
+            <div id="pwaKitPanel" class="hidden space-y-2 pt-1">
+              <p class="text-[10px] text-slate-400 leading-relaxed">
+                Upload this HTML as <span class="text-slate-200 font-semibold">index.html</span> plus these 4 files into your GitHub repo root, then enable <span class="text-slate-200 font-semibold">Settings → Pages</span>:
+              </p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btnDlManifest" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl py-2 px-2.5 text-[11px] font-semibold text-slate-200 transition">↓ manifest.json</button>
+                <button id="btnDlSw" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl py-2 px-2.5 text-[11px] font-semibold text-slate-200 transition">↓ sw.js</button>
+                <button id="btnDlIcon192" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl py-2 px-2.5 text-[11px] font-semibold text-slate-200 transition">↓ icon-192.png</button>
+                <button id="btnDlIcon512" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl py-2 px-2.5 text-[11px] font-semibold text-slate-200 transition">↓ icon-512.png</button>
+              </div>
+              <button id="btnDlAllPwaKit" type="button" class="w-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-bold text-xs py-2 rounded-xl transition">
+                Download All 4 Companion Files
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Device-Only Google Sheet Sync Card -->
+        <div id="cloudSyncCard" class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h2 class="text-sm font-bold text-white">Google Sheet Sync</h2>
+                <span id="cloudBadge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-700 text-slate-300">Device Only</span>
+              </div>
+              <p id="cloudLastSyncInfo" class="text-[10px] text-slate-400 mt-0.5">Optional cloud backup. Credentials stay on this phone only.</p>
+            </div>
+            <div id="cloudConnectedActions" class="hidden flex items-center gap-1.5 flex-shrink-0">
+              <button id="btnCloudPull" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-sky-400 transition">
+                Refresh
+              </button>
+              <button id="btnCloudPush" type="button" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-emerald-400 transition">
+                Save
+              </button>
+            </div>
+          </div>
+
+          <button id="btnToggleCloudConfig" type="button" class="w-full flex items-center justify-between text-[11px] font-semibold text-slate-400 hover:text-slate-200 pt-1 border-t border-[#1E293B]/70">
+            <span id="cloudConfigLabel">Configure Optional Cloud Sync (Saved Locally)</span>
+            <span id="cloudConfigChevron">▾</span>
+          </button>
+
+          <div id="cloudConfigPanel" class="hidden space-y-2 pt-1">
+            <input id="inputCloudUrl" type="url" placeholder="Apps Script Web App URL (https://script.google.com/.../exec)" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            <input id="inputCloudToken" type="password" placeholder="Secret Sync Token (matching Code.gs)" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            <div class="flex gap-2">
+              <button id="btnSaveCloudConfig" type="button" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition">
+                Connect & Pull
+              </button>
+              <button id="btnDisconnectCloud" type="button" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 text-rose-400 font-bold text-xs hover:bg-rose-500/25 transition">
+                Disconnect
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actual Received Income Log -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Received Payouts Log</h2>
+              <p class="text-[11px] text-slate-400">Dividends & Bond Coupons (MTD/YTD)</p>
+            </div>
+            <button id="btnOpenLogModal" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl transition">
+              + Log Payout
+            </button>
+          </div>
+
+          <div id="incomeLogList" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- CSV Import Card -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">Import Portfolio (CSV)</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">Auto-detects Fidelity Positions CSV (including Corporate Bonds/CUSIPs!) or Generic CSV.</p>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs">
+            <label class="flex items-center gap-1.5 cursor-pointer text-slate-300">
+              <input type="radio" name="importMode" value="merge" checked class="accent-emerald-500" />
+              Merge / Update
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 ml-3">
+              <input type="radio" name="importMode" value="replace" class="accent-amber-500" />
+              Replace All
+            </label>
+          </div>
+
+          <div class="flex gap-2">
+            <label class="flex-1 flex items-center justify-center gap-2 bg-[#0B1120] hover:bg-slate-800 border border-dashed border-slate-600 rounded-xl py-2.5 px-3 text-xs font-semibold text-sky-400 cursor-pointer transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+              Upload CSV File
+              <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" />
+            </label>
+            <button id="btnDownloadTemplate" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-300 transition">
+              Template
+            </button>
+          </div>
+
+          <div>
+            <textarea id="csvPasteArea" rows="3" placeholder="Or paste Fidelity or Generic CSV text here..." class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+            <button id="btnImportPasted" class="mt-2 w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs py-2.5 rounded-xl transition">
+              Import Pasted CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Backup, Restore & Reset -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4 space-y-2.5">
+          <h2 class="text-sm font-bold text-white">Backup & Data Management</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnExportCSV" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl py-2.5 text-xs font-semibold text-slate-200 transition">Export CSV</button>
+            <button id="btnExportJSON" class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl py-2.5 text-xs font-semibold text-slate-200 transition">Backup JSON</button>
+            <label class="bg-[#0B1120] hover:bg-slate-800 border border-[#1E293B] rounded-xl py-2.5 text-xs font-semibold text-sky-400 text-center cursor-pointer transition">
+              Restore JSON
+              <input id="jsonRestoreInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="btnResetStarter" class="bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-xl py-2.5 text-xs font-semibold text-amber-400 transition">Load Sample Demo</button>
+          </div>
+          <button id="btnClearAll" class="w-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 rounded-xl py-2.5 text-xs font-semibold text-rose-400 transition">
+            Clear All Data
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-[#0B1120]/95 backdrop-blur-lg border-t border-[#1E293B] px-1.5 pt-2 pb-safe">
+      <div class="grid grid-cols-5 gap-0.5">
+        <button data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-emerald-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+          <span class="text-[10px] font-bold mt-1">Dashboard</span>
+        </button>
+        <button data-tab="calendar" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+          <span class="text-[10px] font-bold mt-1">Calendar</span>
+        </button>
+        <button data-tab="allocations" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/></svg>
+          <span class="text-[10px] font-bold mt-1">Allocations</span>
+        </button>
+        <button data-tab="holdings" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+          <span class="text-[10px] font-bold mt-1">Holdings</span>
+        </button>
+        <button data-tab="data" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75"/></svg>
+          <span class="text-[10px] font-bold mt-1">Data</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT HOLDING ==================== -->
+  <div id="holdingModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="holdingModalTitle" class="text-base font-extrabold text-white">Add Holding</h3>
+        <button id="btnCloseHoldingModal" class="text-slate-400 hover:text-white p-1">✕</button>
+      </div>
+      <form id="holdingForm" class="space-y-3">
+        <input type="hidden" id="editHoldingId" />
+
+        <!-- Asset Type & Account -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Asset Type</label>
+            <select id="fAssetType" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+              <option value="equity">Equity / ETF</option>
+              <option value="bond">Corporate Bond</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Account</label>
+            <select id="fAccount" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+              <option value="ROTH IRA">ROTH IRA</option>
+              <option value="Individual - TOD">Individual - TOD</option>
+              <option value="Primary">Primary</option>
+              <option value="Traditional IRA">Traditional IRA</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Symbol / CUSIP</label>
+            <input id="fSymbol" type="text" required placeholder="SCHD or 02079KCV7" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Name / Label</label>
+            <input id="fName" type="text" placeholder="e.g. Alphabet 6.50% '66" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Frequency</label>
+            <select id="fFreq" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+              <option value="monthly">Monthly</option>
+              <option value="quarterly" selected>Quarterly</option>
+              <option value="semiannual">Semi-Annual</option>
+              <option value="annual">Annual</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Pay Day (1–31)</label>
+            <input id="fPayDay" type="number" min="1" max="31" value="15" required class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Note</label>
+            <input id="fNote" type="text" placeholder="Optional" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Shares, Price & Cost Basis -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label id="lblShares" class="block text-[11px] font-semibold text-slate-400 mb-1">Shares</label>
+            <input id="fShares" type="number" step="any" min="0" required placeholder="100" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label id="lblPrice" class="block text-[11px] font-semibold text-slate-400 mb-1">Price ($)</label>
+            <input id="fPrice" type="number" step="any" min="0" required placeholder="50.00" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label id="lblCost" class="block text-[11px] font-semibold text-slate-400 mb-1">Cost Basis ($)</label>
+            <input id="fCostBasis" type="number" step="any" min="0" required placeholder="45.00" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Annual Div / Coupon & Growth -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="lblAnnualDiv" class="block text-[11px] font-semibold text-slate-400 mb-1">Annual Div / Sh ($)</label>
+            <input id="fAnnualDiv" type="number" step="any" min="0" required placeholder="1.50" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Div Growth (%/yr)</label>
+            <input id="fGrowth" type="number" step="0.1" value="5.0" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Bond-Specific Extra Fields -->
+        <div id="bondExtraFields" class="hidden grid grid-cols-2 gap-3 bg-amber-500/5 border border-amber-500/20 rounded-xl p-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-amber-300 mb-1">Maturity Date</label>
+            <input id="fMaturity" type="text" placeholder="08/15/2066" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-amber-300 mb-1">1st Payout Date</label>
+            <input id="fFirstPayDate" type="date" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <!-- Pay Months Selector -->
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">Payout Months</label>
+          <div id="payMonthsGrid" class="grid grid-cols-6 gap-1.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- DRIP Switch -->
+        <div class="flex items-center justify-between bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2.5">
+          <div>
+            <p class="text-xs font-bold text-white">Enable DRIP</p>
+            <p class="text-[10px] text-slate-400">Auto-compound dividends in forward charts</p>
+          </div>
+          <label class="ios-switch">
+            <input id="fDrip" type="checkbox" checked />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button id="btnDeleteHolding" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-bold text-xs hover:bg-rose-500/25 transition">Delete</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+            Save Holding
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOG / EDIT RECEIVED PAYOUT ==================== -->
+  <div id="logModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 id="logModalTitle" class="text-base font-extrabold text-white">Log Received Payout</h3>
+          <p id="logModalSub" class="text-[11px] text-slate-400 mt-0.5">Record actual dividend or bond coupon</p>
+        </div>
+        <button id="btnCloseLogModal" class="text-slate-400 hover:text-white p-1">✕</button>
+      </div>
+      <form id="logForm" class="space-y-3">
+        <input type="hidden" id="editLogId" />
+        <input type="hidden" id="lScheduledMonth" />
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Holding</label>
+          <select id="lHoldingSelect" required class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Date Received</label>
+            <input id="lDate" type="date" required class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Actual Amount ($)</label>
+            <input id="lAmount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <!-- DRIP Reinvestment Options -->
+        <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-white">DRIP Reinvested</p>
+              <p class="text-[10px] text-slate-400">Mark this payout as reinvested</p>
+            </div>
+            <label class="ios-switch">
+              <input id="lDrip" type="checkbox" />
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <label id="lAddSharesRow" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-[#1E293B] cursor-pointer">
+            <div class="flex items-center gap-2">
+              <input id="lAddDripShares" type="checkbox" class="accent-emerald-500 rounded" />
+              <span class="text-[11px] font-semibold text-slate-200">Also add DRIP shares to holding</span>
+            </div>
+            <span id="lEstDripShares" class="text-[11px] font-bold text-emerald-400">+0.000 sh</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Note (Optional)</label>
+          <input id="lNote" type="text" placeholder="e.g. Semi-annual coupon or Q4 dividend" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button id="btnDeleteLog" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-bold text-xs hover:bg-rose-500/25 transition">Delete</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+            Save Payout Entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMATION ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-xs rounded-2xl p-5 text-center space-y-4">
+      <h3 id="confirmTitle" class="text-sm font-bold text-white">Confirm Action</h3>
+      <p id="confirmMessage" class="text-xs text-slate-400">Are you sure?</p>
+      <div class="flex gap-2">
+        <button id="btnConfirmCancel" class="flex-1 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Cancel</button>
+        <button id="btnConfirmOk" class="flex-1 py-2 rounded-xl bg-rose-500 text-white font-bold text-xs">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl transition-all max-w-[90vw] text-center">
+    Saved!
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // CONFIG & CONSTANTS
+      // =========================================================================
+      const BAKED_CFG = (window.DIVPULSE_CONFIG && typeof window.DIVPULSE_CONFIG === 'object') ? window.DIVPULSE_CONFIG : {};
+      const DEFAULT_CLOUD_SYNC_URL = String(BAKED_CFG.cloudUrl || '').trim();
+      const DEFAULT_CLOUD_SYNC_TOKEN = String(BAKED_CFG.cloudToken || '').trim();
+
+      const STORAGE_KEY = 'divpulse_v3_state';
+      const CLOUD_CFG_KEY = 'divpulse_cloud_cfg_v1';
+
+      // Dynamic device date so MTD, YTD, TTM, and Calendar stay current automatically
+      const NOW_DT = new Date();
+      const TODAY_YEAR = NOW_DT.getFullYear();
+      const TODAY_MONTH = NOW_DT.getMonth() + 1;
+      const TODAY_DAY = NOW_DT.getDate();
+      const TODAY_STR = TODAY_YEAR + '-' + String(TODAY_MONTH).padStart(2, '0') + '-' + String(TODAY_DAY).padStart(2, '0');
+
+      const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const MONTH_FULL = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const ALLOC_PALETTE = [
+        '#10B981', '#F59E0B', '#38BDF8', '#A78BFA', '#FB7185',
+        '#34D399', '#FBBF24', '#60A5FA', '#C084FC', '#F472B6',
+        '#2DD4BF', '#FB923C', '#818CF8', '#94A3B8'
+      ];
+
+      // Public ticker dividend estimates for Fidelity CSV auto-enrichment
+      const KNOWN_DIV_MAP = {
+        HDV: { div: 0.96, freq: 'monthly', months: [1,2,3,4,5,6,7,8,9,10,11,12], day: 18, growth: 4.5 },
+        VYMI: { div: 3.74, freq: 'quarterly', months: [3,6,9,12], day: 24, growth: 5.5 },
+        FZILX: { div: 0.45, freq: 'annual', months: [12], day: 15, growth: 5.0 },
+        VBIL: { div: 3.15, freq: 'monthly', months: [1,2,3,4,5,6,7,8,9,10,11,12], day: 5, growth: 0.0 },
+        SCHD: { div: 1.12, freq: 'quarterly', months: [3,6,9,12], day: 28, growth: 8.5 },
+        SCHY: { div: 1.25, freq: 'semiannual', months: [6,12], day: 29, growth: 5.0 },
+        RSPA: { div: 4.75, freq: 'monthly', months: [1,2,3,4,5,6,7,8,9,10,11,12], day: 24, growth: 1.0 },
+        CSWC: { div: 2.52, freq: 'quarterly', months: [3,6,9,12], day: 30, growth: 3.5 },
+        QQQ: { div: 3.30, freq: 'quarterly', months: [4,7,10,12], day: 24, growth: 9.0 },
+        SPY: { div: 7.60, freq: 'quarterly', months: [1,4,7,10], day: 30, growth: 6.0 },
+        DIA: { div: 7.40, freq: 'monthly', months: [1,2,3,4,5,6,7,8,9,10,11,12], day: 16, growth: 5.0 },
+        VTI: { div: 4.10, freq: 'quarterly', months: [3,6,9,12], day: 24, growth: 6.5 },
+        MAIN: { div: 3.00, freq: 'monthly', months: [1,2,3,4,5,6,7,8,9,10,11,12], day: 15, growth: 4.5 },
+        ADC: { div: 3.04, freq: 'monthly', months: [1,2,3,4,5,6,7,8,9,10,11,12], day: 14, growth: 4.0 },
+        ABBV: { div: 6.56, freq: 'quarterly', months: [2,5,8,11], day: 15, growth: 5.5 },
+        XOM: { div: 3.96, freq: 'quarterly', months: [3,6,9,12], day: 10, growth: 4.0 },
+        CVX: { div: 6.84, freq: 'quarterly', months: [3,6,9,12], day: 10, growth: 5.5 },
+        VZ: { div: 2.71, freq: 'quarterly', months: [2,5,8,11], day: 1, growth: 2.0 },
+        PEP: { div: 5.42, freq: 'quarterly', months: [1,3,6,9], day: 30, growth: 6.5 },
+        PG: { div: 4.03, freq: 'quarterly', months: [2,5,8,11], day: 15, growth: 5.5 },
+        BMY: { div: 2.48, freq: 'quarterly', months: [2,5,8,11], day: 1, growth: 3.5 },
+        USB: { div: 2.00, freq: 'quarterly', months: [1,4,7,10], day: 15, growth: 3.0 },
+        PNC: { div: 6.40, freq: 'quarterly', months: [2,5,8,11], day: 5, growth: 5.0 },
+        ACN: { div: 5.92, freq: 'quarterly', months: [2,5,8,11], day: 15, growth: 9.0 },
+        AMT: { div: 6.48, freq: 'quarterly', months: [1,4,7,10], day: 28, growth: 4.0 },
+        AXP: { div: 3.28, freq: 'quarterly', months: [2,5,8,11], day: 10, growth: 12.0 },
+        PINE: { div: 1.14, freq: 'quarterly', months: [3,6,9,12], day: 29, growth: 2.5 },
+        NVO: { div: 1.45, freq: 'semiannual', months: [3,8], day: 25, growth: 10.0 },
+        SCCO: { div: 2.80, freq: 'quarterly', months: [2,5,8,11], day: 22, growth: 4.0 },
+        EQNR: { div: 1.48, freq: 'quarterly', months: [2,5,8,11], day: 26, growth: 2.0 },
+        AEP: { div: 3.72, freq: 'quarterly', months: [3,6,9,12], day: 10, growth: 5.5 },
+        PAYX: { div: 3.92, freq: 'quarterly', months: [2,5,8,11], day: 27, growth: 7.0 },
+        MDLZ: { div: 1.88, freq: 'quarterly', months: [1,4,7,10], day: 14, growth: 8.5 },
+        WEC: { div: 3.57, freq: 'quarterly', months: [3,6,9,12], day: 1, growth: 6.5 },
+        UNP: { div: 5.36, freq: 'quarterly', months: [3,6,9,12], day: 28, growth: 5.0 },
+        GOOGL: { div: 0.84, freq: 'quarterly', months: [3,6,9,12], day: 15, growth: 5.0 },
+        ELV: { div: 6.84, freq: 'quarterly', months: [3,6,9,12], day: 22, growth: 9.5 },
+        AMAT: { div: 1.84, freq: 'quarterly', months: [3,6,9,12], day: 12, growth: 12.0 },
+        CASY: { div: 2.00, freq: 'quarterly', months: [2,5,8,11], day: 15, growth: 10.0 },
+        SCHW: { div: 1.08, freq: 'quarterly', months: [2,5,8,11], day: 22, growth: 7.0 },
+        GDX: { div: 0.65, freq: 'annual', months: [12], day: 23, growth: 3.0 },
+        SLVP: { div: 0.55, freq: 'semiannual', months: [6,12], day: 19, growth: 3.0 }
+      };
+
+      // =========================================================================
+      // APPLICATION STATE
+      // =========================================================================
+      const state = {
+        holdings: [],
+        logs: [],
+        activeTab: 'dashboard',
+        assetFilter: 'all', // 'all' | 'equity' | 'bond'
+        accountFilter: 'All Accounts',
+        actualMode: 'mtd', // 'mtd' | 'ytd'
+        monthlyMode: 'ttm', // 'ttm' | 'fwd'
+        yearlyMode: 'bwd', // 'bwd' | 'fwd'
+        allocMode: 'income', // 'income' | 'value'
+        groupByTicker: false,
+        calYear: TODAY_YEAR,
+        calMonth: TODAY_MONTH,
+        calSelectedDay: null, // null or day number 1..31
+        calStatusFilter: 'all', // 'all' | 'unlogged' | 'logged'
+        searchQuery: '',
+        sortBy: 'incDesc',
+        cloudUrl: '',
+        cloudToken: '',
+        syncState: 'idle', // 'idle' | 'syncing' | 'synced' | 'error'
+        lastSyncAction: 'pull',
+        lastSyncedAt: null
+      };
+
+      const charts = {
+        monthly: null,
+        yearly: null,
+        alloc: null
+      };
+
+      let localStorageAvailable = false;
+      let deferredInstallPrompt = null;
+      let isStandalonePwa = false;
+      let confirmCallback = null;
+      let toastTimer = null;
+      let cloudPushTimer = null;
+
+      // =========================================================================
+      // ENVIRONMENT, PWA REGISTRATION & SANDBOX-SAFE STORAGE
+      // =========================================================================
+      function detectEnvironment() {
+        try {
+          isStandalonePwa = Boolean(
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true
+          );
+        } catch (err) {
+          isStandalonePwa = false;
+        }
+        try {
+          const testKey = '__divpulse_ls_test__';
+          window.localStorage.setItem(testKey, '1');
+          window.localStorage.removeItem(testKey);
+          localStorageAvailable = true;
+        } catch (err) {
+          localStorageAvailable = false;
+        }
+      }
+
+      async function requestPersistentStorage() {
+        try {
+          if (navigator.storage && navigator.storage.persist) {
+            await navigator.storage.persist();
+          }
+        } catch (err) {
+          // Ignore silently if unsupported
+        }
+      }
+
+      function registerServiceWorker() {
+        try {
+          if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+              // Silently ignored if sw.js is not present in local preview
+            });
+          }
+        } catch (err) {
+          // Ignore silently
+        }
+      }
+
+      function safeGetItem(key) {
+        if (!localStorageAvailable) return null;
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSetItem(key, val) {
+        if (!localStorageAvailable) return false;
+        try {
+          window.localStorage.setItem(key, val);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function updatePwaInstallUI() {
+        const headerBtn = document.getElementById('btnInstallPwaHeader');
+        const cardBtn = document.getElementById('btnInstallPwaCard');
+        const badge = document.getElementById('pwaModeBadge');
+        const desc = document.getElementById('pwaModeDesc');
+        const kitSec = document.getElementById('pwaKitSection');
+
+        const canPrompt = Boolean(deferredInstallPrompt) && !isStandalonePwa;
+        if (headerBtn) headerBtn.classList.toggle('hidden', !canPrompt);
+        if (cardBtn) cardBtn.classList.toggle('hidden', !canPrompt);
+
+        if (badge && desc) {
+          if (isStandalonePwa) {
+            badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400';
+            badge.textContent = 'Installed App';
+            desc.textContent = 'Running full-screen as an installed app with persistent device storage.';
+            if (kitSec) kitSec.classList.add('hidden');
+          } else {
+            badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300';
+            badge.textContent = canPrompt ? 'Ready to Install' : 'Browser';
+            desc.textContent = canPrompt
+              ? 'Tap Install App to add DivPulse full-screen to your Android home screen.'
+              : 'On Android Chrome: open menu (⋮) → Add to Home screen → Install app.';
+          }
+        }
+      }
+
+      async function triggerPwaInstall() {
+        if (!deferredInstallPrompt) {
+          showToast('Open browser menu (⋮) → Add to Home screen');
+          return;
+        }
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('Installing DivPulse...');
+          }
+          deferredInstallPrompt = null;
+          updatePwaInstallUI();
+        } catch (err) {
+          showToast('Use Chrome menu (⋮) → Install app');
+        }
+      }
+
+      function buildManifestJson() {
+        return JSON.stringify({
+          name: 'DivPulse — Dividend & Bond Tracker',
+          short_name: 'DivPulse',
+          description: 'Private personal dividend and bond coupon income tracker',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0B1120',
+          theme_color: '#0B1120',
+          icons: [
+            { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        }, null, 2);
+      }
+
+      function buildServiceWorkerJs() {
+        return [
+          "const CACHE_NAME = 'divpulse-pwa-v1';",
+          "const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
+          "",
+          "self.addEventListener('install', (event) => {",
+          "  event.waitUntil(",
+          "    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})",
+          "  );",
+          "  self.skipWaiting();",
+          "});",
+          "",
+          "self.addEventListener('activate', (event) => {",
+          "  event.waitUntil(",
+          "    caches.keys().then((keys) =>",
+          "      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))",
+          "    )",
+          "  );",
+          "  self.clients.claim();",
+          "});",
+          "",
+          "self.addEventListener('fetch', (event) => {",
+          "  const req = event.request;",
+          "  if (req.method !== 'GET') return;",
+          "  if (req.url.includes('script.google.com') || req.url.includes('googleusercontent.com')) return;",
+          "  event.respondWith(",
+          "    fetch(req)",
+          "      .then((res) => {",
+          "        if (res && (res.status === 200 || res.type === 'opaque')) {",
+          "          const copy = res.clone();",
+          "          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});",
+          "        }",
+          "        return res;",
+          "      })",
+          "      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))",
+          "  );",
+          "});"
+        ].join('\n');
+      }
+
+      function downloadGeneratedPngIcon(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Solid maskable obsidian background
+        ctx.fillStyle = '#0B1120';
+        ctx.fillRect(0, 0, size, size);
+
+        // Subtle radial emerald glow in center
+        const grad = ctx.createRadialGradient(size * 0.5, size * 0.45, size * 0.05, size * 0.5, size * 0.5, size * 0.48);
+        grad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+        grad.addColorStop(1, 'rgba(11, 17, 32, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        const drawRoundRect = (x, y, w, h, r, fill) => {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+        };
+
+        const bw = size * 0.13;
+        const gap = size * 0.06;
+        const startX = (size - (bw * 3 + gap * 2)) / 2;
+        const baseY = size * 0.74;
+        const rad = size * 0.04;
+
+        // 3 ascending income bars (2 emerald dividends + 1 amber bond coupon)
+        drawRoundRect(startX, baseY - size * 0.22, bw, size * 0.22, rad, '#10B981');
+        drawRoundRect(startX + bw + gap, baseY - size * 0.34, bw, size * 0.34, rad, '#10B981');
+        drawRoundRect(startX + (bw + gap) * 2, baseY - size * 0.48, bw, size * 0.48, rad, '#F59E0B');
+
+        // Sky-blue pulse dot above first bar
+        ctx.beginPath();
+        ctx.arc(startX + bw / 2, baseY - size * 0.36, size * 0.055, 0, Math.PI * 2);
+        ctx.fillStyle = '#38BDF8';
+        ctx.fill();
+
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'icon-' + size + '.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, 'image/png');
+      }
+
+      // =========================================================================
+      // FORMATTERS & FINANCIAL MATH HELPERS
+      // =========================================================================
+      function uid(prefix) {
+        return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function getDaysInMonth(year, month) {
+        return new Date(year, month, 0).getDate();
+      }
+
+      function clampDay(year, month, day) {
+        return Math.min(Math.max(1, Number(day) || 15), getDaysInMonth(year, month));
+      }
+
+      function fmtMoney(num, decimals) {
+        const val = Number(num) || 0;
+        const d = typeof decimals === 'number' ? decimals : (Math.abs(val) >= 1000 ? 0 : 2);
+        return '$' + val.toLocaleString('en-US', {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        });
+      }
+
+      function fmtMoneyExact(num) {
+        return fmtMoney(num, 2);
+      }
+
+      function fmtCompact(num) {
+        const val = Number(num) || 0;
+        if (Math.abs(val) >= 1000000) return '$' + (val / 1000000).toFixed(2) + 'M';
+        if (Math.abs(val) >= 1000) return '$' + (val / 1000).toFixed(1) + 'k';
+        return '$' + val.toFixed(0);
+      }
+
+      function fmtPct(num, decimals) {
+        const d = typeof decimals === 'number' ? decimals : 2;
+        return (Number(num) || 0).toFixed(d) + '%';
+      }
+
+      function getHoldingValue(h) {
+        const shares = Number(h.shares) || 0;
+        const price = Number(h.price) || 0;
+        return h.assetType === 'bond' ? shares * (price / 100) : shares * price;
+      }
+
+      function getHoldingCost(h) {
+        const shares = Number(h.shares) || 0;
+        const cost = Number(h.costBasis) || 0;
+        return h.assetType === 'bond' ? shares * (cost / 100) : shares * cost;
+      }
+
+      function getHoldingAnnualIncome(h) {
+        const shares = Number(h.shares) || 0;
+        const rate = Number(h.annualDiv) || 0;
+        return h.assetType === 'bond' ? shares * (rate / 100) : shares * rate;
+      }
+
+      function getHoldingYield(h) {
+        const val = getHoldingValue(h);
+        if (val <= 0) return 0;
+        return (getHoldingAnnualIncome(h) / val) * 100;
+      }
+
+      function getHoldingYoC(h) {
+        const cost = getHoldingCost(h);
+        if (cost <= 0) return 0;
+        return (getHoldingAnnualIncome(h) / cost) * 100;
+      }
+
+      function getPayMonths(h) {
+        if (Array.isArray(h.payMonths) && h.payMonths.length > 0) {
+          return h.payMonths.map(Number).filter(m => m >= 1 && m <= 12).sort((a, b) => a - b);
+        }
+        if (h.frequency === 'monthly') return [1,2,3,4,5,6,7,8,9,10,11,12];
+        if (h.frequency === 'semiannual') return [2, 8];
+        if (h.frequency === 'annual') return [12];
+        return [3, 6, 9, 12];
+      }
+
+      function getPerPayoutAmount(h) {
+        const months = getPayMonths(h);
+        if (!months.length) return 0;
+        return getHoldingAnnualIncome(h) / months.length;
+      }
+
+      function matchesGlobalFilter(h) {
+        if (!h) return false;
+        if (state.assetFilter !== 'all' && h.assetType !== state.assetFilter) return false;
+        if (state.accountFilter !== 'All Accounts' && h.account !== state.accountFilter) return false;
+        return true;
+      }
+
+      function getFilteredHoldings() {
+        return state.holdings.filter(matchesGlobalFilter);
+      }
+
+      function findHoldingById(id) {
+        return state.holdings.find(h => h.id === id) || null;
+      }
+
+      function getFilteredLogs() {
+        return state.logs.filter(log => {
+          const h = findHoldingById(log.holdingId);
+          const assetType = log.assetType || (h ? h.assetType : 'equity');
+          const account = log.account || (h ? h.account : 'Primary');
+          if (state.assetFilter !== 'all' && assetType !== state.assetFilter) return false;
+          if (state.accountFilter !== 'All Accounts' && account !== state.accountFilter) return false;
+          return true;
+        });
+      }
+
+      function normalizeHolding(raw) {
+        const assetType = raw.assetType === 'bond' ? 'bond' : 'equity';
+        const freq = raw.frequency || (assetType === 'bond' ? 'semiannual' : 'quarterly');
+        const payMonths = Array.isArray(raw.payMonths) && raw.payMonths.length
+          ? raw.payMonths.map(Number).filter(m => m >= 1 && m <= 12)
+          : (freq === 'monthly' ? [1,2,3,4,5,6,7,8,9,10,11,12] : freq === 'semiannual' ? [2,8] : freq === 'annual' ? [12] : [3,6,9,12]);
+        return {
+          id: raw.id || uid('h'),
+          symbol: String(raw.symbol || '').trim().toUpperCase(),
+          name: String(raw.name || raw.symbol || '').trim(),
+          account: String(raw.account || 'Primary').trim(),
+          assetType: assetType,
+          shares: Number(raw.shares) || 0,
+          price: Number(raw.price) || 0,
+          costBasis: Number(raw.costBasis) || Number(raw.price) || 0,
+          annualDiv: Number(raw.annualDiv) || 0,
+          growth: Number(raw.growth) || 0,
+          frequency: freq,
+          payMonths: payMonths,
+          payDay: Math.min(31, Math.max(1, Number(raw.payDay) || 15)),
+          drip: assetType === 'bond' ? Boolean(raw.drip) : (raw.drip !== false),
+          maturity: String(raw.maturity || '').trim(),
+          firstPayDate: String(raw.firstPayDate || '').trim(),
+          note: String(raw.note || '').trim()
+        };
+      }
+
+      // =========================================================================
+      // GENERIC DEMO PORTFOLIO (ZERO PERSONAL DATA COMMITTED TO PUBLIC GITHUB)
+      // =========================================================================
+      function buildDemoHoldings() {
+        const list = [
+          {
+            id: 'demo_schd',
+            symbol: 'SCHD',
+            name: 'Schwab U.S. Dividend Equity ETF',
+            account: 'ROTH IRA',
+            assetType: 'equity',
+            shares: 350,
+            price: 34.50,
+            costBasis: 31.00,
+            annualDiv: 1.12,
+            growth: 8.0,
+            frequency: 'quarterly',
+            payMonths: [3, 6, 9, 12],
+            payDay: 24,
+            drip: true,
+            note: 'Sample holding'
+          },
+          {
+            id: 'demo_hdv',
+            symbol: 'HDV',
+            name: 'iShares Core High Dividend ETF',
+            account: 'Primary',
+            assetType: 'equity',
+            shares: 400,
+            price: 30.10,
+            costBasis: 29.50,
+            annualDiv: 0.96,
+            growth: 4.5,
+            frequency: 'monthly',
+            payMonths: [1,2,3,4,5,6,7,8,9,10,11,12],
+            payDay: 18,
+            drip: true,
+            note: 'Sample monthly ETF'
+          },
+          {
+            id: 'demo_bond',
+            symbol: 'CORPBOND',
+            name: 'Sample 6.00% Corporate Bond \'55',
+            account: 'Individual - TOD',
+            assetType: 'bond',
+            shares: 25000,
+            price: 98.50,
+            costBasis: 97.25,
+            annualDiv: 6.00,
+            growth: 0.0,
+            frequency: 'semiannual',
+            payMonths: [2, 8],
+            payDay: 15,
+            drip: false,
+            maturity: '08/15/2055',
+            note: 'Sample semi-annual bond'
+          }
+        ];
+        return list.map(normalizeHolding);
+      }
+
+      function buildDemoLogs(holdings) {
+        const logs = [];
+        holdings.forEach(h => {
+          const perPay = getPerPayoutAmount(h);
+          if (perPay <= 0) return;
+          const months = getPayMonths(h);
+          months.forEach(m => {
+            const d = clampDay(TODAY_YEAR, m, h.payDay);
+            const dtStr = TODAY_YEAR + '-' + pad2(m) + '-' + pad2(d);
+            if (dtStr > TODAY_STR) return;
+            if (m === TODAY_MONTH && d > Math.max(1, TODAY_DAY - 5)) return;
+            logs.push({
+              id: 'lg_' + h.id + '_' + TODAY_YEAR + '_' + pad2(m),
+              holdingId: h.id,
+              symbol: h.symbol,
+              account: h.account,
+              assetType: h.assetType,
+              date: dtStr,
+              scheduledMonth: TODAY_YEAR + '-' + pad2(m),
+              amount: Number(perPay.toFixed(2)),
+              drip: Boolean(h.drip),
+              note: 'Sample payout'
+            });
+          });
+        });
+        logs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        return logs;
+      }
+
+      // =========================================================================
+      // PERSISTENCE & OPTIONAL DEVICE-ONLY CLOUD SYNC
+      // =========================================================================
+      function isAppsScriptHost() {
+        return typeof window.google !== 'undefined' &&
+          Boolean(window.google && window.google.script && window.google.script.run);
+      }
+
+      function hasCloudBackend() {
+        return isAppsScriptHost() || Boolean(state.cloudUrl && state.cloudUrl.trim());
+      }
+
+      function runAppsScript(methodName, arg) {
+        return new Promise((resolve, reject) => {
+          try {
+            const runner = window.google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler((err) => {
+                reject(new Error((err && err.message) ? err.message : String(err || 'Apps Script error')));
+              });
+            if (typeof arg !== 'undefined') {
+              runner[methodName](arg);
+            } else {
+              runner[methodName]();
+            }
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function loadCloudConfig() {
+        state.cloudUrl = DEFAULT_CLOUD_SYNC_URL;
+        state.cloudToken = DEFAULT_CLOUD_SYNC_TOKEN;
+        const savedRaw = safeGetItem(CLOUD_CFG_KEY);
+        if (savedRaw) {
+          try {
+            const parsed = JSON.parse(savedRaw);
+            if (parsed && typeof parsed.cloudUrl === 'string') {
+              state.cloudUrl = parsed.cloudUrl.trim();
+              state.cloudToken = String(parsed.cloudToken || '').trim();
+            }
+          } catch (err) {
+            // Ignore malformed local cloud config
+          }
+        }
+      }
+
+      function saveCloudConfig(url, token) {
+        state.cloudUrl = String(url || '').trim();
+        state.cloudToken = String(token || '').trim();
+        safeSetItem(CLOUD_CFG_KEY, JSON.stringify({
+          cloudUrl: state.cloudUrl,
+          cloudToken: state.cloudToken
+        }));
+      }
+
+      function buildCloudEndpoint() {
+        const base = (state.cloudUrl || '').trim();
+        if (!base) return '';
+        if (!state.cloudToken) return base;
+        const sep = base.indexOf('?') >= 0 ? '&' : '?';
+        return base + sep + 'token=' + encodeURIComponent(state.cloudToken);
+      }
+
+      function loadState() {
+        const raw = safeGetItem(STORAGE_KEY);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.holdings)) {
+              state.holdings = parsed.holdings.map(normalizeHolding);
+              state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+              return;
+            }
+          } catch (err) {
+            // Fall through to clean empty state
+          }
+        }
+        // Start empty so public GitHub Pages contains zero private financial data
+        state.holdings = [];
+        state.logs = [];
+      }
+
+      function saveState(triggerCloud) {
+        const payload = {
+          holdings: state.holdings,
+          logs: state.logs,
+          updatedAt: new Date().toISOString()
+        };
+        safeSetItem(STORAGE_KEY, JSON.stringify(payload));
+        if (triggerCloud !== false && hasCloudBackend()) {
+          scheduleCloudPush();
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (cloudPushTimer) clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(() => {
+          pushToCloud(true);
+        }, 600);
+      }
+
+      function renderSyncStatusUI() {
+        const dot = document.getElementById('syncStatusDot');
+        const txt = document.getElementById('syncStatusText');
+        const badge = document.getElementById('cloudBadge');
+        const lastInfo = document.getElementById('cloudLastSyncInfo');
+        const actions = document.getElementById('cloudConnectedActions');
+        const disconnectBtn = document.getElementById('btnDisconnectCloud');
+        const urlIn = document.getElementById('inputCloudUrl');
+        const tokIn = document.getElementById('inputCloudToken');
+        if (!dot || !txt) return;
+
+        const hasCloud = hasCloudBackend();
+        if (actions) actions.classList.toggle('hidden', !hasCloud);
+        if (disconnectBtn) disconnectBtn.classList.toggle('hidden', !state.cloudUrl);
+        if (urlIn && document.activeElement !== urlIn) urlIn.value = state.cloudUrl || '';
+        if (tokIn && document.activeElement !== tokIn) tokIn.value = state.cloudToken || '';
+
+        if (hasCloud) {
+          if (state.syncState === 'syncing') {
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse';
+            txt.textContent = 'Syncing';
+            if (badge) {
+              badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400';
+              badge.textContent = 'Syncing...';
+            }
+          } else if (state.syncState === 'synced') {
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+            txt.textContent = 'Synced';
+            if (badge) {
+              badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400';
+              badge.textContent = 'Synced';
+            }
+          } else if (state.syncState === 'error') {
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
+            txt.textContent = 'Retry';
+            if (badge) {
+              badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400';
+              badge.textContent = 'Sync Error';
+            }
+          } else {
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+            txt.textContent = 'Cloud';
+            if (badge) {
+              badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400';
+              badge.textContent = 'Connected';
+            }
+          }
+
+          if (lastInfo) {
+            if (state.syncState === 'error') {
+              lastInfo.textContent = 'Could not reach Google Sheet — check URL/Token or tap Refresh.';
+            } else if (state.lastSyncedAt) {
+              const dt = new Date(state.lastSyncedAt);
+              lastInfo.textContent = 'Last synced: ' + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            } else {
+              lastInfo.textContent = 'Auto-saving to your Google Sheet (credentials stored on-device only).';
+            }
+          }
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+          txt.textContent = localStorageAvailable ? 'Device' : 'Session';
+          if (badge) {
+            badge.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-700 text-slate-300';
+            badge.textContent = 'Device Only';
+          }
+          if (lastInfo) {
+            lastInfo.textContent = 'Saved permanently on this device. Connect Google Sheet only if you want cloud backup.';
+          }
+        }
+      }
+
+      async function pushToCloud(silent) {
+        if (!hasCloudBackend()) {
+          if (!silent) showToast('Device-only mode (no Google Sheet connected)');
+          return false;
+        }
+        state.lastSyncAction = 'push';
+        state.syncState = 'syncing';
+        renderSyncStatusUI();
+
+        try {
+          const bodyObj = {
+            holdings: state.holdings,
+            logs: state.logs,
+            updatedAt: new Date().toISOString()
+          };
+
+          let json = null;
+          if (isAppsScriptHost()) {
+            json = await runAppsScript('savePortfolioData', JSON.stringify(bodyObj));
+          } else {
+            const endpoint = buildCloudEndpoint();
+            if (state.cloudToken) bodyObj.token = state.cloudToken;
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(bodyObj)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const text = await res.text();
+            try { json = JSON.parse(text); } catch (e) { json = null; }
+          }
+
+          if (json && json.ok === false) {
+            throw new Error(json.error || 'Sync rejected');
+          }
+
+          state.syncState = 'synced';
+          state.lastSyncedAt = Date.now();
+          renderSyncStatusUI();
+          if (!silent) showToast('Saved to Google Sheet');
+          return true;
+        } catch (err) {
+          state.syncState = 'error';
+          renderSyncStatusUI();
+          if (!silent) showToast('Cloud save failed: ' + (err.message || 'Network error'), true);
+          return false;
+        }
+      }
+
+      async function pullFromCloud(silent, initIfEmpty) {
+        if (!hasCloudBackend()) {
+          if (!silent) showToast('Device-only mode (no Google Sheet connected)');
+          return false;
+        }
+        state.lastSyncAction = 'pull';
+        state.syncState = 'syncing';
+        renderSyncStatusUI();
+
+        try {
+          let json = null;
+          if (isAppsScriptHost()) {
+            json = await runAppsScript('loadPortfolioData');
+          } else {
+            const endpoint = buildCloudEndpoint();
+            const sep = endpoint.indexOf('?') >= 0 ? '&' : '?';
+            const res = await fetch(endpoint + sep + '_ts=' + Date.now(), {
+              method: 'GET',
+              cache: 'no-store'
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const text = await res.text();
+            json = text ? JSON.parse(text) : null;
+          }
+
+          if (json && json.ok === false) {
+            throw new Error(json.error || 'Pull rejected');
+          }
+
+          let payload = json && json.data !== undefined ? json.data : json;
+          if (typeof payload === 'string' && payload.trim()) {
+            payload = JSON.parse(payload);
+          }
+
+          if (payload && Array.isArray(payload.holdings) && payload.holdings.length > 0) {
+            state.holdings = payload.holdings.map(normalizeHolding);
+            state.logs = Array.isArray(payload.logs) ? payload.logs : [];
+            saveState(false);
+            state.syncState = 'synced';
+            state.lastSyncedAt = Date.now();
+            renderAll();
+            if (!silent) showToast('Refreshed from Google Sheet');
+            return true;
+          } else if (initIfEmpty) {
+            await pushToCloud(true);
+            return true;
+          } else {
+            state.syncState = 'synced';
+            state.lastSyncedAt = Date.now();
+            renderSyncStatusUI();
+            if (!silent) showToast('Google Sheet is up to date');
+            return true;
+          }
+        } catch (err) {
+          state.syncState = 'error';
+          renderSyncStatusUI();
+          if (!silent) showToast('Refresh failed: ' + (err.message || 'Network error'), true);
+          return false;
+        }
+      }
+
+      // =========================================================================
+      // NAVIGATION & GLOBAL FILTER UI
+      // =========================================================================
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        const tabs = ['dashboard', 'calendar', 'allocations', 'holdings', 'data'];
+        tabs.forEach(t => {
+          const sec = document.getElementById('tab-' + t);
+          if (sec) sec.classList.toggle('hidden', t !== tabName);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.classList.toggle('text-emerald-400', isActive);
+          btn.classList.toggle('bg-emerald-500/10', isActive);
+          btn.classList.toggle('text-slate-400', !isActive);
+        });
+
+        if (tabName === 'dashboard') renderDashboard();
+        else if (tabName === 'calendar') renderCalendar();
+        else if (tabName === 'allocations') renderAllocations();
+        else if (tabName === 'holdings') renderHoldings();
+        else if (tabName === 'data') renderIncomeLog();
+      }
+
+      function renderHeaderFilters() {
+        const acctSel = document.getElementById('accountFilterSelect');
+        if (acctSel) {
+          const accounts = ['All Accounts'];
+          const seen = new Set(accounts);
+          ['ROTH IRA', 'Individual - TOD', 'Primary', 'Traditional IRA'].forEach(a => {
+            if (!seen.has(a)) { seen.add(a); accounts.push(a); }
+          });
+          state.holdings.forEach(h => {
+            if (h.account && !seen.has(h.account)) {
+              seen.add(h.account);
+              accounts.push(h.account);
+            }
+          });
+          acctSel.innerHTML = accounts.map(a =>
+            '<option value="' + escHtml(a) + '">' + escHtml(a) + '</option>'
+          ).join('');
+          if (!seen.has(state.accountFilter)) state.accountFilter = 'All Accounts';
+          acctSel.value = state.accountFilter;
+        }
+
+        document.querySelectorAll('.asset-pill').forEach(btn => {
+          const active = btn.dataset.asset === state.assetFilter;
+          if (active) {
+            btn.className = btn.dataset.asset === 'bond'
+              ? 'asset-pill py-1.5 text-[11px] font-bold rounded-lg transition bg-amber-500 text-slate-950 shadow'
+              : 'asset-pill py-1.5 text-[11px] font-bold rounded-lg transition bg-emerald-500 text-slate-950 shadow';
+          } else {
+            btn.className = 'asset-pill py-1.5 text-[11px] font-bold rounded-lg transition text-slate-400 hover:text-slate-200';
+          }
+        });
+      }
+
+      function renderAll() {
+        renderSyncStatusUI();
+        renderHeaderFilters();
+        renderDashboard();
+        renderCalendar();
+        renderAllocations();
+        renderHoldings();
+        renderIncomeLog();
+      }
+
+      // =========================================================================
+      // DASHBOARD & STACKED CHARTS (WITH NATIVE CANVAS FALLBACK)
+      // =========================================================================
+      function computeMonthlySeries(holdings, logs, mode) {
+        const labels = [];
+        const divData = [];
+        const bondData = [];
+        let dripCount = 0;
+
+        holdings.forEach(h => {
+          if (h.assetType === 'equity' && h.drip) dripCount++;
+        });
+
+        if (mode === 'ttm') {
+          for (let offset = -11; offset <= 0; offset++) {
+            const dt = new Date(TODAY_YEAR, TODAY_MONTH - 1 + offset, 1);
+            const y = dt.getFullYear();
+            const m = dt.getMonth() + 1;
+            const ym = y + '-' + pad2(m);
+            labels.push(MONTH_SHORT[m - 1] + (y !== TODAY_YEAR ? ' \'' + String(y).slice(-2) : ''));
+
+            let dSum = 0;
+            let bSum = 0;
+            logs.forEach(l => {
+              if ((l.date || '').slice(0, 7) === ym) {
+                const h = findHoldingById(l.holdingId);
+                const type = l.assetType || (h ? h.assetType : 'equity');
+                if (type === 'bond') bSum += Number(l.amount) || 0;
+                else dSum += Number(l.amount) || 0;
+              }
+            });
+            divData.push(Number(dSum.toFixed(2)));
+            bondData.push(Number(bSum.toFixed(2)));
+          }
+        } else {
+          const simHoldings = holdings.map(h => ({
+            ref: h,
+            shares: Number(h.shares) || 0,
+            price: Number(h.price) || 0,
+            annualDiv: Number(h.annualDiv) || 0,
+            months: getPayMonths(h)
+          }));
+
+          for (let offset = 1; offset <= 12; offset++) {
+            const dt = new Date(TODAY_YEAR, TODAY_MONTH - 1 + offset, 1);
+            const y = dt.getFullYear();
+            const m = dt.getMonth() + 1;
+            const ym = y + '-' + pad2(m);
+            labels.push(MONTH_SHORT[m - 1] + ' \'' + String(y).slice(-2));
+
+            let dSum = 0;
+            let bSum = 0;
+
+            simHoldings.forEach(sh => {
+              const h = sh.ref;
+              if (sh.months.indexOf(m) === -1) return;
+              const d = clampDay(y, m, h.payDay);
+              const dtStr = ym + '-' + pad2(d);
+              if (h.firstPayDate && dtStr < h.firstPayDate) return;
+
+              if (h.assetType === 'bond') {
+                const payout = (sh.shares * (sh.annualDiv / 100)) / sh.months.length;
+                bSum += payout;
+              } else {
+                const payout = (sh.shares * sh.annualDiv) / sh.months.length;
+                dSum += payout;
+                if (h.drip && sh.price > 0) {
+                  sh.shares += payout / sh.price;
+                }
+              }
+            });
+
+            divData.push(Number(dSum.toFixed(2)));
+            bondData.push(Number(bSum.toFixed(2)));
+          }
+        }
+
+        return { labels, divData, bondData, dripCount };
+      }
+
+      function computeYearlySeries(holdings, logs, mode) {
+        const labels = [];
+        const divData = [];
+        const bondData = [];
+        let dripCount = 0;
+
+        let baseDivAnnual = 0;
+        let baseBondAnnual = 0;
+        let weightedGrowthNum = 0;
+
+        holdings.forEach(h => {
+          const inc = getHoldingAnnualIncome(h);
+          if (h.assetType === 'bond') {
+            baseBondAnnual += inc;
+          } else {
+            baseDivAnnual += inc;
+            weightedGrowthNum += inc * ((Number(h.growth) || 0) / 100);
+            if (h.drip) dripCount++;
+          }
+        });
+
+        const avgDivGrowth = baseDivAnnual > 0 ? weightedGrowthNum / baseDivAnnual : 0.05;
+
+        if (mode === 'bwd') {
+          let logDivCur = 0;
+          let logBondCur = 0;
+          logs.forEach(l => {
+            if ((l.date || '').slice(0, 4) === String(TODAY_YEAR)) {
+              const h = findHoldingById(l.holdingId);
+              const type = l.assetType || (h ? h.assetType : 'equity');
+              if (type === 'bond') logBondCur += Number(l.amount) || 0;
+              else logDivCur += Number(l.amount) || 0;
+            }
+          });
+          const anchorDiv = logDivCur > 0 ? logDivCur : baseDivAnnual;
+          const backRate = Math.max(0.03, avgDivGrowth);
+
+          for (let y = TODAY_YEAR - 4; y <= TODAY_YEAR; y++) {
+            labels.push(String(y));
+            if (y === TODAY_YEAR) {
+              divData.push(Number(anchorDiv.toFixed(2)));
+              bondData.push(Number(logBondCur.toFixed(2)));
+            } else {
+              const yearsBack = TODAY_YEAR - y;
+              const estDiv = anchorDiv / Math.pow(1 + backRate, yearsBack);
+              divData.push(Number(estDiv.toFixed(2)));
+              bondData.push(0);
+            }
+          }
+        } else {
+          const simHoldings = holdings.map(h => ({
+            ref: h,
+            shares: Number(h.shares) || 0,
+            price: Number(h.price) || 0,
+            annualDiv: Number(h.annualDiv) || 0,
+            growth: (Number(h.growth) || 0) / 100
+          }));
+
+          for (let i = 0; i < 5; i++) {
+            const yr = TODAY_YEAR + 1 + i;
+            labels.push(String(yr));
+            let dSum = 0;
+            let bSum = 0;
+
+            simHoldings.forEach(sh => {
+              const h = sh.ref;
+              if (h.assetType === 'bond') {
+                bSum += sh.shares * (sh.annualDiv / 100);
+              } else {
+                const divRate = sh.annualDiv * Math.pow(1 + sh.growth, i);
+                const inc = sh.shares * divRate;
+                dSum += inc;
+                if (h.drip && sh.price > 0) {
+                  const projPrice = sh.price * Math.pow(1.03, i);
+                  sh.shares += inc / projPrice;
+                }
+              }
+            });
+
+            divData.push(Number(dSum.toFixed(2)));
+            bondData.push(Number(bSum.toFixed(2)));
+          }
+        }
+
+        return { labels, divData, bondData, dripCount };
+      }
+
+      function drawFallbackStackedBar(canvas, labels, divData, bondData) {
+        if (!canvas) return;
+        const parent = canvas.parentElement;
+        const width = (parent ? parent.clientWidth : 320) || 320;
+        const height = (parent ? parent.clientHeight : 200) || 200;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const padL = 42;
+        const padR = 8;
+        const padT = 14;
+        const padB = 24;
+        const plotW = Math.max(10, width - padL - padR);
+        const plotH = Math.max(10, height - padT - padB);
+
+        const totals = labels.map((_, i) => (divData[i] || 0) + (bondData[i] || 0));
+        const maxVal = Math.max(10, ...totals) * 1.12;
+
+        ctx.font = '10px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let g = 0; g <= 3; g++) {
+          const frac = g / 3;
+          const y = padT + plotH * (1 - frac);
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(width - padR, y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#64748B';
+          ctx.fillText(fmtCompact(maxVal * frac), padL - 6, y);
+        }
+
+        const n = labels.length || 1;
+        const slotW = plotW / n;
+        const barW = Math.max(6, Math.min(28, slotW * 0.62));
+
+        labels.forEach((lbl, i) => {
+          const dVal = divData[i] || 0;
+          const bVal = bondData[i] || 0;
+          const x = padL + i * slotW + (slotW - barW) / 2;
+
+          const dH = (dVal / maxVal) * plotH;
+          const bH = (bVal / maxVal) * plotH;
+          const baseY = padT + plotH;
+
+          if (dH > 0) {
+            ctx.fillStyle = '#10B981';
+            ctx.fillRect(x, baseY - dH, barW, dH);
+          }
+          if (bH > 0) {
+            ctx.fillStyle = '#F59E0B';
+            ctx.fillRect(x, baseY - dH - bH, barW, bH);
+          }
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          const shortLbl = n > 8 ? lbl.split(' ')[0] : lbl;
+          ctx.fillText(shortLbl, x + barW / 2, baseY + 6);
+        });
+      }
+
+      function drawFallbackDoughnut(canvas, values, colors) {
+        if (!canvas) return;
+        const parent = canvas.parentElement;
+        const width = (parent ? parent.clientWidth : 220) || 220;
+        const height = (parent ? parent.clientHeight : 220) || 220;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const total = values.reduce((a, b) => a + b, 0);
+        const cx = width / 2;
+        const cy = height / 2;
+        const outerR = Math.min(width, height) * 0.44;
+        const innerR = outerR * 0.66;
+
+        if (total <= 0) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+          ctx.arc(cx, cy, innerR, 0, Math.PI * 2, true);
+          ctx.fillStyle = '#1E293B';
+          ctx.fill();
+          return;
+        }
+
+        let start = -Math.PI / 2;
+        values.forEach((v, idx) => {
+          const slice = (v / total) * Math.PI * 2;
+          if (slice <= 0) return;
+          ctx.beginPath();
+          ctx.arc(cx, cy, outerR, start, start + slice);
+          ctx.arc(cx, cy, innerR, start + slice, start, true);
+          ctx.closePath();
+          ctx.fillStyle = colors[idx % colors.length];
+          ctx.fill();
+          start += slice;
+        });
+      }
+
+      function renderMonthlyChart() {
+        const canvas = document.getElementById('monthlyChartCanvas');
+        if (!canvas) return;
+        const holdings = getFilteredHoldings();
+        const logs = getFilteredLogs();
+        const { labels, divData, bondData, dripCount } = computeMonthlySeries(holdings, logs, state.monthlyMode);
+
+        const sub = document.getElementById('monthlyChartSubtitle');
+        const dripBadge = document.getElementById('monthlyDripBadge');
+        if (sub) {
+          sub.textContent = state.monthlyMode === 'ttm'
+            ? ('Trailing 12M (' + labels[0] + ' – ' + labels[labels.length - 1] + ')')
+            : ('Forward 12M (' + labels[0] + ' – ' + labels[labels.length - 1] + ')');
+        }
+        if (dripBadge) {
+          dripBadge.textContent = state.monthlyMode === 'fwd' ? (dripCount + ' DRIP active') : '';
+        }
+
+        const btnTTM = document.getElementById('btnMonthlyTTM');
+        const btnFWD = document.getElementById('btnMonthlyFWD');
+        if (btnTTM && btnFWD) {
+          btnTTM.className = state.monthlyMode === 'ttm'
+            ? 'px-2.5 py-1 text-[11px] font-bold rounded-lg transition bg-emerald-500 text-slate-950'
+            : 'px-2.5 py-1 text-[11px] font-bold rounded-lg transition text-slate-400 hover:text-white';
+          btnFWD.className = state.monthlyMode === 'fwd'
+            ? 'px-2.5 py-1 text-[11px] font-bold rounded-lg transition bg-emerald-500 text-slate-950'
+            : 'px-2.5 py-1 text-[11px] font-bold rounded-lg transition text-slate-400 hover:text-white';
+        }
+
+        if (typeof window.Chart === 'undefined') {
+          drawFallbackStackedBar(canvas, labels, divData, bondData);
+          return;
+        }
+
+        if (charts.monthly) {
+          charts.monthly.destroy();
+          charts.monthly = null;
+        }
+
+        charts.monthly = new window.Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: 'Dividends',
+                data: divData,
+                backgroundColor: '#10B981',
+                borderRadius: 4,
+                stack: 'inc'
+              },
+              {
+                label: 'Bond Coupons',
+                data: bondData,
+                backgroundColor: '#F59E0B',
+                borderRadius: 4,
+                stack: 'inc'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                borderColor: '#334155',
+                borderWidth: 1,
+                titleColor: '#F8FAFC',
+                bodyColor: '#E2E8F0',
+                callbacks: {
+                  label: ctx => ' ' + ctx.dataset.label + ': ' + fmtMoneyExact(ctx.parsed.y),
+                  footer: items => {
+                    const tot = items.reduce((s, it) => s + (it.parsed.y || 0), 0);
+                    return 'Total: ' + fmtMoneyExact(tot);
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: '#94A3B8', font: { size: 10 }, maxRotation: 0 }
+              },
+              y: {
+                stacked: true,
+                grid: { color: 'rgba(148,163,184,0.12)' },
+                ticks: {
+                  color: '#64748B',
+                  font: { size: 10 },
+                  callback: v => fmtCompact(v)
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderYearlyChart() {
+        const canvas = document.getElementById('yearlyChartCanvas');
+        if (!canvas) return;
+        const holdings = getFilteredHoldings();
+        const logs = getFilteredLogs();
+        const { labels, divData, bondData, dripCount } = computeYearlySeries(holdings, logs, state.yearlyMode);
+
+        const sub = document.getElementById('yearlyChartSubtitle');
+        const dripBadge = document.getElementById('yearlyDripBadge');
+        if (sub) {
+          sub.textContent = state.yearlyMode === 'bwd'
+            ? ((TODAY_YEAR - 4) + ' – ' + TODAY_YEAR + ' (Historical & Actual)')
+            : ((TODAY_YEAR + 1) + ' – ' + (TODAY_YEAR + 5) + ' (DRIP + Div Growth)');
+        }
+        if (dripBadge) {
+          dripBadge.textContent = state.yearlyMode === 'fwd'
+            ? (dripCount + ' DRIP compounding')
+            : 'Est. backward';
+        }
+
+        const btnBWD = document.getElementById('btnYearlyBWD');
+        const btnFWD = document.getElementById('btnYearlyFWD');
+        if (btnBWD && btnFWD) {
+          btnBWD.className = state.yearlyMode === 'bwd'
+            ? 'px-2.5 py-1 text-[11px] font-bold rounded-lg transition bg-sky-500 text-slate-950'
+            : 'px-2.5 py-1 text-[11px] font-bold rounded-lg transition text-slate-400 hover:text-white';
+          btnFWD.className = state.yearlyMode === 'fwd'
+            ? 'px-2.5 py-1 text-[11px] font-bold rounded-lg transition bg-sky-500 text-slate-950'
+            : 'px-2.5 py-1 text-[11px] font-bold rounded-lg transition text-slate-400 hover:text-white';
+        }
+
+        if (typeof window.Chart === 'undefined') {
+          drawFallbackStackedBar(canvas, labels, divData, bondData);
+          return;
+        }
+
+        if (charts.yearly) {
+          charts.yearly.destroy();
+          charts.yearly = null;
+        }
+
+        charts.yearly = new window.Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: 'Dividends',
+                data: divData,
+                backgroundColor: '#10B981',
+                borderRadius: 5,
+                stack: 'yr'
+              },
+              {
+                label: 'Bond Coupons',
+                data: bondData,
+                backgroundColor: '#F59E0B',
+                borderRadius: 5,
+                stack: 'yr'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                borderColor: '#334155',
+                borderWidth: 1,
+                titleColor: '#F8FAFC',
+                bodyColor: '#E2E8F0',
+                callbacks: {
+                  label: ctx => ' ' + ctx.dataset.label + ': ' + fmtMoney(ctx.parsed.y, 0),
+                  footer: items => {
+                    const tot = items.reduce((s, it) => s + (it.parsed.y || 0), 0);
+                    return 'Total: ' + fmtMoney(tot, 0);
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: '#94A3B8', font: { size: 11 } }
+              },
+              y: {
+                stacked: true,
+                grid: { color: 'rgba(148,163,184,0.12)' },
+                ticks: {
+                  color: '#64748B',
+                  font: { size: 10 },
+                  callback: v => fmtCompact(v)
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderDashboard() {
+        const emptyCard = document.getElementById('emptyStateCard');
+        if (emptyCard) {
+          emptyCard.classList.toggle('hidden', state.holdings.length > 0);
+        }
+
+        const holdings = getFilteredHoldings();
+        const logs = getFilteredLogs();
+
+        let divAnnual = 0;
+        let bondAnnual = 0;
+        let totalVal = 0;
+        let totalCost = 0;
+        let weightedGrowthNum = 0;
+
+        holdings.forEach(h => {
+          const inc = getHoldingAnnualIncome(h);
+          const val = getHoldingValue(h);
+          const cost = getHoldingCost(h);
+          totalVal += val;
+          totalCost += cost;
+          if (h.assetType === 'bond') {
+            bondAnnual += inc;
+          } else {
+            divAnnual += inc;
+            weightedGrowthNum += inc * (Number(h.growth) || 0);
+          }
+        });
+
+        const yearlyIncome = divAnnual + bondAnnual;
+        const monthlyAvg = yearlyIncome / 12;
+        const curYield = totalVal > 0 ? (yearlyIncome / totalVal) * 100 : 0;
+        const yoc = totalCost > 0 ? (yearlyIncome / totalCost) * 100 : 0;
+        const avgGrowth = yearlyIncome > 0 ? weightedGrowthNum / yearlyIncome : 0;
+
+        document.getElementById('kpiYearlyIncome').textContent = fmtMoney(yearlyIncome, 0);
+        document.getElementById('kpiMonthlyAvg').textContent = fmtMoney(monthlyAvg, 0);
+        document.getElementById('kpiDivSplit').textContent = fmtMoney(divAnnual, 0);
+        document.getElementById('kpiBondSplit').textContent = fmtMoney(bondAnnual, 0);
+
+        document.getElementById('kpiYield').textContent = fmtPct(curYield, 2);
+        document.getElementById('kpiTotalValSub').textContent = fmtCompact(totalVal) + ' val';
+        document.getElementById('kpiYoC').textContent = fmtPct(yoc, 2);
+        document.getElementById('kpiTotalCostSub').textContent = fmtCompact(totalCost) + ' cost';
+        document.getElementById('kpiGrowth').textContent = (avgGrowth >= 0 ? '+' : '') + fmtPct(avgGrowth, 1);
+
+        // Actual Received Income (MTD or YTD)
+        const curYm = TODAY_YEAR + '-' + pad2(TODAY_MONTH);
+        const curYr = String(TODAY_YEAR);
+        let actualSum = 0;
+        logs.forEach(l => {
+          const dt = String(l.date || '');
+          if (state.actualMode === 'mtd') {
+            if (dt.slice(0, 7) === curYm) actualSum += Number(l.amount) || 0;
+          } else {
+            if (dt.slice(0, 4) === curYr) actualSum += Number(l.amount) || 0;
+          }
+        });
+
+        document.getElementById('kpiActualIncome').textContent = fmtMoneyExact(actualSum);
+        document.getElementById('kpiActualSub').textContent = state.actualMode === 'mtd'
+          ? (MONTH_SHORT[TODAY_MONTH - 1] + ' ' + TODAY_YEAR)
+          : ('Full Year ' + TODAY_YEAR);
+
+        const btnMTD = document.getElementById('btnActualMTD');
+        const btnYTD = document.getElementById('btnActualYTD');
+        btnMTD.className = state.actualMode === 'mtd'
+          ? 'px-2.5 py-1 text-xs font-bold rounded-lg transition bg-emerald-500 text-slate-950'
+          : 'px-2.5 py-1 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white';
+        btnYTD.className = state.actualMode === 'ytd'
+          ? 'px-2.5 py-1 text-xs font-bold rounded-lg transition bg-emerald-500 text-slate-950'
+          : 'px-2.5 py-1 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white';
+
+        // Next upcoming bond coupon banner (calculated dynamically)
+        const bonds = holdings.filter(h => h.assetType === 'bond');
+        const bondPill = document.getElementById('bondUpcomingPill');
+        const bondText = document.getElementById('bondUpcomingText');
+        if (bonds.length > 0 && bondPill && bondText) {
+          let nextDate = null;
+          let nextSum = 0;
+          for (let offset = 0; offset <= 12; offset++) {
+            const dt = new Date(TODAY_YEAR, TODAY_MONTH - 1 + offset, 1);
+            const y = dt.getFullYear();
+            const m = dt.getMonth() + 1;
+            let monthBondSum = 0;
+            let sampleDay = 15;
+            bonds.forEach(b => {
+              if (getPayMonths(b).indexOf(m) === -1) return;
+              const d = clampDay(y, m, b.payDay);
+              const dStr = y + '-' + pad2(m) + '-' + pad2(d);
+              if (dStr < TODAY_STR) return;
+              if (b.firstPayDate && dStr < b.firstPayDate) return;
+              monthBondSum += getPerPayoutAmount(b);
+              sampleDay = d;
+            });
+            if (monthBondSum > 0) {
+              nextDate = MONTH_SHORT[m - 1] + ' ' + sampleDay + ', ' + y;
+              nextSum = monthBondSum;
+              break;
+            }
+          }
+          if (nextDate) {
+            bondText.textContent = 'Next Bond Coupon: ' + nextDate + ' (' + fmtMoney(nextSum, 0) + ' est.)';
+            bondPill.classList.remove('hidden');
+          } else {
+            bondPill.classList.add('hidden');
+          }
+        } else if (bondPill) {
+          bondPill.classList.add('hidden');
+        }
+
+        renderMonthlyChart();
+        renderYearlyChart();
+      }
+
+      // =========================================================================
+      // CALENDAR TAB (COLOR-CODED SCHEDULE & CLICK-TO-LOG)
+      // =========================================================================
+      function getMonthScheduleItems(year, month) {
+        const holdings = getFilteredHoldings();
+        const logs = getFilteredLogs();
+        const ym = year + '-' + pad2(month);
+        const items = [];
+        const matchedLogIds = new Set();
+
+        holdings.forEach(h => {
+          const months = getPayMonths(h);
+          if (months.indexOf(month) === -1) return;
+          const day = clampDay(year, month, h.payDay);
+          const dateStr = ym + '-' + pad2(day);
+          if (h.firstPayDate && dateStr < h.firstPayDate) return;
+
+          const expectedAmt = getPerPayoutAmount(h);
+          const match = logs.find(l => {
+            if (matchedLogIds.has(l.id)) return false;
+            if (l.holdingId !== h.id) return false;
+            const logYm = l.scheduledMonth || String(l.date || '').slice(0, 7);
+            return logYm === ym;
+          });
+
+          if (match) {
+            matchedLogIds.add(match.id);
+            const logDay = Number(String(match.date || '').slice(8, 10)) || day;
+            items.push({
+              kind: 'scheduled',
+              status: 'logged',
+              holding: h,
+              log: match,
+              day: logDay,
+              date: match.date,
+              scheduledMonth: ym,
+              amount: Number(match.amount) || 0,
+              expectedAmount: expectedAmt
+            });
+          } else {
+            items.push({
+              kind: 'scheduled',
+              status: dateStr <= TODAY_STR ? 'due' : 'upcoming',
+              holding: h,
+              log: null,
+              day: day,
+              date: dateStr,
+              scheduledMonth: ym,
+              amount: expectedAmt,
+              expectedAmount: expectedAmt
+            });
+          }
+        });
+
+        // Include any extra logs in this month not tied to a scheduled item
+        logs.forEach(l => {
+          if (matchedLogIds.has(l.id)) return;
+          if ((l.date || '').slice(0, 7) !== ym) return;
+          const h = findHoldingById(l.holdingId);
+          const day = Number((l.date || '').slice(8, 10)) || 1;
+          items.push({
+            kind: 'extra',
+            status: 'logged',
+            holding: h || {
+              id: l.holdingId || '',
+              symbol: l.symbol || 'EXTRA',
+              name: l.note || 'Extra Payout',
+              account: l.account || 'Primary',
+              assetType: l.assetType || 'equity',
+              drip: Boolean(l.drip)
+            },
+            log: l,
+            day: day,
+            date: l.date,
+            scheduledMonth: ym,
+            amount: Number(l.amount) || 0,
+            expectedAmount: Number(l.amount) || 0
+          });
+        });
+
+        items.sort((a, b) => (a.day - b.day) || (b.amount - a.amount));
+        return items;
+      }
+
+      function renderCalendar() {
+        const year = state.calYear;
+        const month = state.calMonth;
+        const items = getMonthScheduleItems(year, month);
+
+        document.getElementById('calMonthLabel').textContent = MONTH_FULL[month - 1] + ' ' + year;
+        document.getElementById('calSubLabel').textContent = 'Today: ' + MONTH_SHORT[TODAY_MONTH - 1] + ' ' + TODAY_DAY + ', ' + TODAY_YEAR;
+
+        const dt1 = new Date(TODAY_YEAR, TODAY_MONTH, 1);
+        const dt2 = new Date(TODAY_YEAR, TODAY_MONTH + 1, 1);
+        const btnToday = document.getElementById('btnCalToday');
+        const btnN1 = document.getElementById('btnCalNext1');
+        const btnN2 = document.getElementById('btnCalNext2');
+        if (btnToday) btnToday.textContent = 'Today (' + MONTH_SHORT[TODAY_MONTH - 1] + ' \'' + String(TODAY_YEAR).slice(-2) + ')';
+        if (btnN1) btnN1.textContent = MONTH_SHORT[dt1.getMonth()] + ' \'' + String(dt1.getFullYear()).slice(-2);
+        if (btnN2) btnN2.textContent = MONTH_SHORT[dt2.getMonth()] + ' \'' + String(dt2.getFullYear()).slice(-2);
+
+        let loggedTotal = 0;
+        let expectedTotal = 0;
+        let loggedCount = 0;
+        items.forEach(it => {
+          expectedTotal += it.expectedAmount;
+          if (it.status === 'logged') {
+            loggedTotal += it.amount;
+            loggedCount += 1;
+          }
+        });
+        const remainingTotal = Math.max(0, expectedTotal - loggedTotal);
+        const pct = items.length > 0 ? Math.round((loggedCount / items.length) * 100) : 0;
+
+        document.getElementById('calLoggedTotal').textContent = fmtMoneyExact(loggedTotal);
+        document.getElementById('calExpectedTotal').textContent = fmtMoneyExact(expectedTotal);
+        document.getElementById('calRemainingTotal').textContent = fmtMoneyExact(remainingTotal);
+        document.getElementById('calProgressText').textContent = loggedCount + ' of ' + items.length + ' payouts logged';
+        document.getElementById('calProgressPct').textContent = pct + '%';
+        document.getElementById('calProgressBar').style.width = pct + '%';
+
+        // Group items by day
+        const byDay = {};
+        items.forEach(it => {
+          if (!byDay[it.day]) byDay[it.day] = [];
+          byDay[it.day].push(it);
+        });
+
+        // Build Sun-Sat calendar grid
+        const grid = document.getElementById('calGrid');
+        const firstDow = new Date(year, month - 1, 1).getDay();
+        const daysInMo = getDaysInMonth(year, month);
+        let gridHtml = '';
+
+        for (let blank = 0; blank < firstDow; blank++) {
+          gridHtml += '<div class="h-12 rounded-xl bg-transparent"></div>';
+        }
+
+        for (let d = 1; d <= daysInMo; d++) {
+          const dayItems = byDay[d] || [];
+          const dtStr = year + '-' + pad2(month) + '-' + pad2(d);
+          const isToday = dtStr === TODAY_STR;
+          const isSelected = state.calSelectedDay === d;
+
+          let cellCls = 'h-12 rounded-xl flex flex-col items-center justify-between py-1.5 px-1 border transition cursor-pointer ';
+          if (isSelected) {
+            cellCls += 'bg-sky-500/20 border-sky-400 text-white';
+          } else if (isToday) {
+            cellCls += 'bg-emerald-500/10 border-emerald-400/60 text-emerald-200';
+          } else if (dayItems.length > 0) {
+            cellCls += 'bg-[#0B1120] border-[#1E293B] hover:border-slate-500 text-slate-200';
+          } else {
+            cellCls += 'bg-[#0B1120]/40 border-transparent text-slate-500 hover:border-[#1E293B]';
+          }
+
+          let dotsHtml = '';
+          if (dayItems.length > 0) {
+            const visible = dayItems.slice(0, 4);
+            dotsHtml = '<div class="flex items-center justify-center gap-0.5 flex-wrap">' +
+              visible.map(it => {
+                if (it.holding.assetType === 'bond') {
+                  return '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>';
+                }
+                if (it.status === 'logged') return '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>';
+                if (it.status === 'due') return '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>';
+                return '<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>';
+              }).join('') +
+              (dayItems.length > 4 ? '<span class="text-[8px] leading-none text-slate-400">+</span>' : '') +
+              '</div>';
+          } else {
+            dotsHtml = '<div class="h-1.5"></div>';
+          }
+
+          gridHtml += '<button type="button" data-calday="' + d + '" class="' + cellCls + '">' +
+            '<span class="text-[11px] font-bold leading-none">' + d + '</span>' +
+            dotsHtml +
+            '</button>';
+        }
+        grid.innerHTML = gridHtml;
+
+        // Selected day banner
+        const selBar = document.getElementById('calSelectedDayBar');
+        const selTxt = document.getElementById('calSelectedDayText');
+        if (state.calSelectedDay) {
+          selBar.classList.remove('hidden');
+          selTxt.textContent = 'Showing ' + MONTH_SHORT[month - 1] + ' ' + state.calSelectedDay + ', ' + year;
+        } else {
+          selBar.classList.add('hidden');
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.cal-filter-btn').forEach(btn => {
+          const active = btn.dataset.calfilter === state.calStatusFilter;
+          btn.className = active
+            ? 'cal-filter-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition bg-emerald-500 text-slate-950'
+            : 'cal-filter-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition text-slate-400 hover:text-white';
+        });
+
+        // Filter schedule list
+        let filtered = items;
+        if (state.calSelectedDay) {
+          filtered = filtered.filter(it => it.day === state.calSelectedDay);
+        }
+        if (state.calStatusFilter === 'logged') {
+          filtered = filtered.filter(it => it.status === 'logged');
+        } else if (state.calStatusFilter === 'unlogged') {
+          filtered = filtered.filter(it => it.status !== 'logged');
+        }
+
+        const listEl = document.getElementById('calPayoutList');
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-5 text-center text-xs text-slate-400">' +
+            'No payouts match this view for ' + MONTH_FULL[month - 1] + ' ' + year + '.' +
+            '</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(it => {
+          const h = it.holding;
+          const isBond = h.assetType === 'bond';
+          let borderCls = 'border-[#1E293B]';
+          let statusBadge = '';
+          let actionHint = '';
+
+          if (it.status === 'logged') {
+            borderCls = 'border-emerald-500/35';
+            statusBadge = '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-400">Logged</span>';
+            actionHint = '<span class="text-[10px] text-slate-400">Tap to edit</span>';
+          } else if (it.status === 'due') {
+            borderCls = 'border-rose-500/45';
+            statusBadge = '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/15 text-rose-400">Unlogged</span>';
+            actionHint = '<span class="text-[10px] font-bold text-rose-300">Tap to log +</span>';
+          } else {
+            borderCls = 'border-sky-500/35';
+            statusBadge = '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-300">Upcoming</span>';
+            actionHint = '<span class="text-[10px] font-semibold text-sky-300">Tap to log +</span>';
+          }
+
+          const bondTag = isBond
+            ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-500/20 text-amber-300">BOND</span>'
+            : '';
+
+          const dataAttrs = it.log
+            ? 'data-log-id="' + escHtml(it.log.id) + '"'
+            : 'data-holding-id="' + escHtml(h.id) + '" data-date="' + escHtml(it.date) + '" data-amount="' + it.expectedAmount.toFixed(2) + '" data-sched-month="' + escHtml(it.scheduledMonth) + '"';
+
+          return '<button type="button" ' + dataAttrs + ' class="cal-payout-card w-full text-left bg-[#131C31] hover:bg-[#18233C] border ' + borderCls + ' rounded-2xl p-3.5 transition active:scale-[0.99]">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<div class="w-10 h-10 rounded-xl bg-[#0B1120] border border-[#1E293B] flex flex-col items-center justify-center flex-shrink-0">' +
+                  '<span class="text-[9px] uppercase font-bold text-slate-400 leading-none">' + MONTH_SHORT[month - 1] + '</span>' +
+                  '<span class="text-sm font-extrabold text-white leading-tight">' + it.day + '</span>' +
+                '</div>' +
+                '<div class="min-w-0">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="text-sm font-extrabold text-white">' + escHtml(h.symbol) + '</span>' +
+                    bondTag +
+                    statusBadge +
+                  '</div>' +
+                  '<p class="text-[11px] text-slate-400 truncate mt-0.5">' + escHtml(h.name) + ' · ' + escHtml(h.account) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="text-right flex-shrink-0">' +
+                '<p class="text-sm font-extrabold ' + (it.status === 'logged' ? 'text-emerald-400' : isBond ? 'text-amber-300' : 'text-white') + '">' + fmtMoneyExact(it.amount) + '</p>' +
+                '<div class="mt-0.5">' + actionHint + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      // =========================================================================
+      // ALLOCATIONS TAB
+      // =========================================================================
+      function renderAllocations() {
+        const holdings = getFilteredHoldings();
+        const isIncome = state.allocMode === 'income';
+
+        const btnInc = document.getElementById('btnAllocIncome');
+        const btnVal = document.getElementById('btnAllocValue');
+        btnInc.className = isIncome
+          ? 'py-2 text-xs font-bold rounded-xl transition bg-emerald-500 text-slate-950'
+          : 'py-2 text-xs font-bold rounded-xl transition text-slate-400 hover:text-white';
+        btnVal.className = !isIncome
+          ? 'py-2 text-xs font-bold rounded-xl transition bg-emerald-500 text-slate-950'
+          : 'py-2 text-xs font-bold rounded-xl transition text-slate-400 hover:text-white';
+
+        document.getElementById('allocChartTitle').textContent = isIncome ? 'Income Distribution' : 'Portfolio Value';
+        document.getElementById('allocCenterLabel').textContent = isIncome ? 'Annual Inc.' : 'Total Value';
+
+        const map = new Map();
+        holdings.forEach(h => {
+          const key = state.groupByTicker ? (h.symbol + '|' + h.assetType) : h.id;
+          const inc = getHoldingAnnualIncome(h);
+          const val = getHoldingValue(h);
+          if (!map.has(key)) {
+            map.set(key, {
+              symbol: h.symbol,
+              name: h.name,
+              account: h.account,
+              assetType: h.assetType,
+              income: 0,
+              value: 0,
+              count: 0
+            });
+          }
+          const item = map.get(key);
+          item.income += inc;
+          item.value += val;
+          item.count += 1;
+          if (item.count > 1) item.account = item.count + ' accounts';
+        });
+
+        const ranked = Array.from(map.values())
+          .map(it => ({ ...it, metric: isIncome ? it.income : it.value }))
+          .filter(it => it.metric > 0)
+          .sort((a, b) => b.metric - a.metric);
+
+        const total = ranked.reduce((s, it) => s + it.metric, 0);
+        document.getElementById('allocCenterValue').textContent = isIncome ? fmtMoney(total, 0) : fmtCompact(total);
+        document.getElementById('allocCountBadge').textContent = ranked.length + ' items';
+
+        const topSlices = ranked.slice(0, 10);
+        const otherSum = ranked.slice(10).reduce((s, it) => s + it.metric, 0);
+        const chartLabels = topSlices.map(it => it.symbol);
+        const chartValues = topSlices.map(it => it.metric);
+        const chartColors = topSlices.map((it, i) => it.assetType === 'bond' ? '#F59E0B' : ALLOC_PALETTE[i % ALLOC_PALETTE.length]);
+        if (otherSum > 0) {
+          chartLabels.push('Other');
+          chartValues.push(otherSum);
+          chartColors.push('#475569');
+        }
+
+        const canvas = document.getElementById('allocChartCanvas');
+        if (canvas) {
+          if (typeof window.Chart === 'undefined') {
+            drawFallbackDoughnut(canvas, chartValues, chartColors);
+          } else {
+            if (charts.alloc) {
+              charts.alloc.destroy();
+              charts.alloc = null;
+            }
+            charts.alloc = new window.Chart(canvas.getContext('2d'), {
+              type: 'doughnut',
+              data: {
+                labels: chartLabels,
+                datasets: [{
+                  data: chartValues,
+                  backgroundColor: chartColors,
+                  borderColor: '#131C31',
+                  borderWidth: 2,
+                  hoverOffset: 6
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                    backgroundColor: '#0F172A',
+                    borderColor: '#334155',
+                    borderWidth: 1,
+                    callbacks: {
+                      label: ctx => {
+                        const v = ctx.parsed || 0;
+                        const p = total > 0 ? (v / total) * 100 : 0;
+                        return ' ' + ctx.label + ': ' + fmtMoney(v, 0) + ' (' + p.toFixed(1) + '%)';
+                      }
+                    }
+                  }
+                }
+              }
+            });
+          }
+        }
+
+        const listEl = document.getElementById('allocRankedList');
+        if (ranked.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">No holdings match the active filters.</p>';
+          return;
+        }
+
+        listEl.innerHTML = ranked.map((it, idx) => {
+          const pct = total > 0 ? (it.metric / total) * 100 : 0;
+          const color = it.assetType === 'bond' ? '#F59E0B' : ALLOC_PALETTE[idx % ALLOC_PALETTE.length];
+          const bondTag = it.assetType === 'bond'
+            ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-500/20 text-amber-300">BOND</span>'
+            : '';
+          return '<div class="space-y-1.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="text-[11px] font-bold text-slate-500 w-5">#' + (idx + 1) + '</span>' +
+                '<span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:' + color + '"></span>' +
+                '<div class="min-w-0">' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<span class="text-xs font-extrabold text-white">' + escHtml(it.symbol) + '</span>' +
+                    bondTag +
+                  '</div>' +
+                  '<p class="text-[10px] text-slate-400 truncate">' + escHtml(it.name) + ' · ' + escHtml(it.account) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="text-right flex-shrink-0">' +
+                '<p class="text-xs font-extrabold text-white">' + fmtMoney(it.metric, 0) + '</p>' +
+                '<p class="text-[10px] font-bold text-emerald-400">' + pct.toFixed(1) + '%</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="w-full h-1.5 bg-[#0B1120] rounded-full overflow-hidden">' +
+              '<div class="h-full rounded-full" style="width:' + Math.min(100, pct).toFixed(1) + '%; background:' + color + '"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // =========================================================================
+      // HOLDINGS TAB
+      // =========================================================================
+      function renderHoldings() {
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        let list = getFilteredHoldings();
+        if (q) {
+          list = list.filter(h =>
+            h.symbol.toLowerCase().includes(q) ||
+            h.name.toLowerCase().includes(q) ||
+            h.account.toLowerCase().includes(q)
+          );
+        }
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'valDesc') return getHoldingValue(b) - getHoldingValue(a);
+          if (state.sortBy === 'yieldDesc') return getHoldingYield(b) - getHoldingYield(a);
+          if (state.sortBy === 'symAsc') return a.symbol.localeCompare(b.symbol);
+          return getHoldingAnnualIncome(b) - getHoldingAnnualIncome(a);
+        });
+
+        const totalInc = list.reduce((s, h) => s + getHoldingAnnualIncome(h), 0);
+        document.getElementById('holdingsSummaryText').textContent =
+          list.length + ' positions · ' + fmtMoney(totalInc, 0) + '/yr';
+
+        const container = document.getElementById('holdingsList');
+        if (list.length === 0) {
+          container.innerHTML = '<div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-6 text-center text-xs text-slate-400">No holdings found. Tap "+ Add" or import a CSV in Data.</div>';
+          return;
+        }
+
+        container.innerHTML = list.map(h => {
+          const isBond = h.assetType === 'bond';
+          const inc = getHoldingAnnualIncome(h);
+          const val = getHoldingValue(h);
+          const yld = getHoldingYield(h);
+          const yoc = getHoldingYoC(h);
+          const bondBadge = isBond
+            ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-500/20 text-amber-300">BOND</span>'
+            : '';
+          const qtyMeta = isBond
+            ? (fmtMoney(h.shares, 0) + ' par @ ' + h.price.toFixed(2) + '%')
+            : (Number(h.shares).toLocaleString('en-US', { maximumFractionDigits: 3 }) + ' sh @ ' + fmtMoneyExact(h.price));
+
+          return '<div class="holding-card bg-[#131C31] border ' + (isBond ? 'border-amber-500/30' : 'border-[#1E293B]') + ' rounded-2xl p-3.5 space-y-2.5">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="holding-edit-trigger min-w-0 flex-1 cursor-pointer" data-id="' + escHtml(h.id) + '">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="text-sm font-extrabold text-white">' + escHtml(h.symbol) + '</span>' +
+                  bondBadge +
+                  '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#0B1120] text-slate-300 border border-[#1E293B]">' + escHtml(h.account) + '</span>' +
+                '</div>' +
+                '<p class="text-[11px] text-slate-400 truncate mt-0.5">' + escHtml(h.name) + '</p>' +
+                '<p class="text-[10px] text-slate-500 mt-0.5">' + qtyMeta + ' · Val ' + fmtMoney(val, 0) + '</p>' +
+              '</div>' +
+              '<div class="text-right flex-shrink-0">' +
+                '<p class="text-sm font-extrabold ' + (isBond ? 'text-amber-300' : 'text-emerald-400') + '">' + fmtMoney(inc, 0) + '/yr</p>' +
+                '<p class="text-[10px] text-slate-400 mt-0.5">Yld ' + fmtPct(yld, 2) + ' · YoC ' + fmtPct(yoc, 2) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between pt-2 border-t border-[#1E293B]/80">' +
+              '<button type="button" class="holding-edit-trigger text-[11px] font-semibold text-sky-400 hover:text-sky-300" data-id="' + escHtml(h.id) + '">' +
+                'Edit · ' + escHtml(h.frequency) + (h.maturity ? ' · Mat ' + escHtml(h.maturity) : '') +
+              '</button>' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="text-[10px] font-bold ' + (h.drip ? 'text-emerald-400' : 'text-slate-500') + '">DRIP ' + (h.drip ? 'ON' : 'OFF') + '</span>' +
+                '<label class="ios-switch">' +
+                  '<input type="checkbox" class="drip-toggle" data-id="' + escHtml(h.id) + '" ' + (h.drip ? 'checked' : '') + ' />' +
+                  '<span class="ios-slider"></span>' +
+                '</label>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // =========================================================================
+      // DATA & RECEIVED PAYOUTS LOG TAB
+      // =========================================================================
+      function renderIncomeLog() {
+        const logs = getFilteredLogs().slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        const listEl = document.getElementById('incomeLogList');
+        if (!listEl) return;
+
+        if (logs.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">No payouts logged yet for this filter.</p>';
+          return;
+        }
+
+        listEl.innerHTML = logs.slice(0, 60).map(l => {
+          const h = findHoldingById(l.holdingId);
+          const sym = l.symbol || (h ? h.symbol : 'PAY');
+          const acct = l.account || (h ? h.account : '');
+          const isBond = (l.assetType || (h ? h.assetType : 'equity')) === 'bond';
+          const bondTag = isBond ? '<span class="px-1 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300">BOND</span>' : '';
+          const dripTag = l.drip ? '<span class="px-1 py-0.5 rounded text-[9px] font-bold bg-emerald-500/15 text-emerald-400">DRIP</span>' : '';
+
+          return '<button type="button" data-log-id="' + escHtml(l.id) + '" class="log-entry-btn w-full text-left bg-[#0B1120] hover:bg-slate-900 border border-[#1E293B] rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 transition">' +
+            '<div class="min-w-0">' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="text-xs font-extrabold text-white">' + escHtml(sym) + '</span>' +
+                bondTag +
+                dripTag +
+              '</div>' +
+              '<p class="text-[10px] text-slate-400 truncate mt-0.5">' + escHtml(l.date) + (acct ? ' · ' + escHtml(acct) : '') + (l.note ? ' · ' + escHtml(l.note) : '') + '</p>' +
+            '</div>' +
+            '<span class="text-xs font-extrabold ' + (isBond ? 'text-amber-300' : 'text-emerald-400') + ' flex-shrink-0">' + fmtMoneyExact(l.amount) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      // =========================================================================
+      // MODALS: TOAST, CONFIRM, HOLDING, LOG PAYOUT
+      // =========================================================================
+      function showToast(message, isError) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.className = isError
+          ? 'fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-rose-500/50 text-rose-300 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl transition-all max-w-[90vw] text-center'
+          : 'fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl transition-all max-w-[90vw] text-center';
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        confirmCallback = onConfirm;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        confirmCallback = null;
+        document.getElementById('confirmModal').classList.add('hidden');
+      }
+
+      function syncHoldingModalAssetLabels() {
+        const isBond = document.getElementById('fAssetType').value === 'bond';
+        document.getElementById('lblShares').textContent = isBond ? 'Par Value ($)' : 'Shares';
+        document.getElementById('lblPrice').textContent = isBond ? 'Quote (% Par)' : 'Price ($)';
+        document.getElementById('lblCost').textContent = isBond ? 'Cost (% Par)' : 'Cost Basis ($)';
+        document.getElementById('lblAnnualDiv').textContent = isBond ? 'Coupon Rate (%)' : 'Annual Div / Sh ($)';
+        document.getElementById('bondExtraFields').classList.toggle('hidden', !isBond);
+      }
+
+      function renderPayMonthsGrid(selectedMonths) {
+        const set = new Set((selectedMonths || []).map(Number));
+        const grid = document.getElementById('payMonthsGrid');
+        grid.innerHTML = MONTH_SHORT.map((lbl, idx) => {
+          const m = idx + 1;
+          const active = set.has(m);
+          return '<button type="button" data-month="' + m + '" class="pm-btn py-1.5 rounded-lg text-[11px] font-bold border transition ' +
+            (active ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-[#0B1120] text-slate-400 border-[#1E293B]') +
+            '">' + lbl + '</button>';
+        }).join('');
+      }
+
+      function getSelectedPayMonthsFromModal() {
+        const arr = [];
+        document.querySelectorAll('#payMonthsGrid .pm-btn').forEach(btn => {
+          if (btn.classList.contains('bg-emerald-500')) {
+            arr.push(Number(btn.dataset.month));
+          }
+        });
+        return arr.length ? arr : [3, 6, 9, 12];
+      }
+
+      function openHoldingModal(holdingId) {
+        const h = holdingId ? findHoldingById(holdingId) : null;
+        document.getElementById('holdingModalTitle').textContent = h ? 'Edit ' + h.symbol : 'Add Holding';
+        document.getElementById('editHoldingId').value = h ? h.id : '';
+        document.getElementById('fAssetType').value = h ? h.assetType : 'equity';
+        document.getElementById('fAccount').value = h ? h.account : (state.accountFilter !== 'All Accounts' ? state.accountFilter : 'ROTH IRA');
+        document.getElementById('fSymbol').value = h ? h.symbol : '';
+        document.getElementById('fName').value = h ? h.name : '';
+        document.getElementById('fFreq').value = h ? h.frequency : 'quarterly';
+        document.getElementById('fPayDay').value = h ? h.payDay : 15;
+        document.getElementById('fNote').value = h ? h.note : '';
+        document.getElementById('fShares').value = h ? h.shares : '';
+        document.getElementById('fPrice').value = h ? h.price : '';
+        document.getElementById('fCostBasis').value = h ? h.costBasis : '';
+        document.getElementById('fAnnualDiv').value = h ? h.annualDiv : '';
+        document.getElementById('fGrowth').value = h ? h.growth : 5.0;
+        document.getElementById('fMaturity').value = h ? (h.maturity || '') : '';
+        document.getElementById('fFirstPayDate').value = h ? (h.firstPayDate || '') : '';
+        document.getElementById('fDrip').checked = h ? Boolean(h.drip) : true;
+        document.getElementById('btnDeleteHolding').classList.toggle('hidden', !h);
+
+        syncHoldingModalAssetLabels();
+        renderPayMonthsGrid(h ? getPayMonths(h) : [3, 6, 9, 12]);
+        document.getElementById('holdingModal').classList.remove('hidden');
+      }
+
+      function closeHoldingModal() {
+        document.getElementById('holdingModal').classList.add('hidden');
+      }
+
+      function saveHoldingForm(e) {
+        e.preventDefault();
+        const editId = document.getElementById('editHoldingId').value;
+        const assetType = document.getElementById('fAssetType').value === 'bond' ? 'bond' : 'equity';
+        const data = normalizeHolding({
+          id: editId || uid('h'),
+          symbol: document.getElementById('fSymbol').value,
+          name: document.getElementById('fName').value || document.getElementById('fSymbol').value,
+          account: document.getElementById('fAccount').value,
+          assetType: assetType,
+          shares: Number(document.getElementById('fShares').value),
+          price: Number(document.getElementById('fPrice').value),
+          costBasis: Number(document.getElementById('fCostBasis').value),
+          annualDiv: Number(document.getElementById('fAnnualDiv').value),
+          growth: Number(document.getElementById('fGrowth').value),
+          frequency: document.getElementById('fFreq').value,
+          payMonths: getSelectedPayMonthsFromModal(),
+          payDay: Number(document.getElementById('fPayDay').value),
+          drip: document.getElementById('fDrip').checked,
+          maturity: document.getElementById('fMaturity').value,
+          firstPayDate: document.getElementById('fFirstPayDate').value,
+          note: document.getElementById('fNote').value
+        });
+
+        if (!data.symbol) {
+          showToast('Symbol is required', true);
+          return;
+        }
+
+        if (editId) {
+          const idx = state.holdings.findIndex(x => x.id === editId);
+          if (idx >= 0) state.holdings[idx] = data;
+          showToast('Updated ' + data.symbol);
+        } else {
+          state.holdings.push(data);
+          showToast('Added ' + data.symbol);
+        }
+
+        saveState(true);
+        closeHoldingModal();
+        renderAll();
+      }
+
+      function populateLogHoldingSelect(selectedId) {
+        const sel = document.getElementById('lHoldingSelect');
+        const sorted = state.holdings.slice().sort((a, b) => a.symbol.localeCompare(b.symbol));
+        sel.innerHTML = sorted.map(h =>
+          '<option value="' + escHtml(h.id) + '">' + escHtml(h.symbol + ' — ' + h.account + (h.assetType === 'bond' ? ' [BOND]' : '')) + '</option>'
+        ).join('');
+        if (selectedId && sorted.some(h => h.id === selectedId)) {
+          sel.value = selectedId;
+        }
+      }
+
+      function updateEstDripShares() {
+        const editId = document.getElementById('editLogId').value;
+        const dripOn = document.getElementById('lDrip').checked;
+        const h = findHoldingById(document.getElementById('lHoldingSelect').value);
+        const amt = Number(document.getElementById('lAmount').value) || 0;
+        const row = document.getElementById('lAddSharesRow');
+        const estEl = document.getElementById('lEstDripShares');
+
+        const canAddShares = !editId && dripOn && h && h.assetType === 'equity' && h.price > 0 && amt > 0;
+        row.classList.toggle('hidden', !canAddShares);
+        if (canAddShares) {
+          estEl.textContent = '+' + (amt / h.price).toFixed(3) + ' sh';
+        }
+      }
+
+      function openLogModal(opts) {
+        if (state.holdings.length === 0) {
+          showToast('Add or import holdings before logging payouts', true);
+          return;
+        }
+        const o = opts || {};
+        const existing = o.logId ? state.logs.find(l => l.id === o.logId) : null;
+
+        populateLogHoldingSelect(existing ? existing.holdingId : o.holdingId);
+
+        document.getElementById('logModalTitle').textContent = existing ? 'Edit Payout Entry' : 'Log Received Payout';
+        document.getElementById('logModalSub').textContent = existing ? 'Update or delete this recorded payout' : 'Record actual dividend or bond coupon';
+        document.getElementById('editLogId').value = existing ? existing.id : '';
+        document.getElementById('lScheduledMonth').value = existing ? (existing.scheduledMonth || '') : (o.scheduledMonth || '');
+        document.getElementById('lDate').value = existing ? existing.date : (o.date || TODAY_STR);
+
+        const selHolding = findHoldingById(document.getElementById('lHoldingSelect').value);
+        const defaultAmt = existing
+          ? existing.amount
+          : (o.amount != null ? Number(o.amount) : (selHolding ? Number(getPerPayoutAmount(selHolding).toFixed(2)) : ''));
+        document.getElementById('lAmount').value = defaultAmt;
+
+        const defaultDrip = existing ? Boolean(existing.drip) : (selHolding ? Boolean(selHolding.drip) : false);
+        document.getElementById('lDrip').checked = defaultDrip;
+        document.getElementById('lAddDripShares').checked = false;
+        document.getElementById('lNote').value = existing ? (existing.note || '') : '';
+        document.getElementById('btnDeleteLog').classList.toggle('hidden', !existing);
+
+        updateEstDripShares();
+        document.getElementById('logModal').classList.remove('hidden');
+      }
+
+      function closeLogModal() {
+        document.getElementById('logModal').classList.add('hidden');
+      }
+
+      function saveLogForm(e) {
+        e.preventDefault();
+        const editId = document.getElementById('editLogId').value;
+        const holdingId = document.getElementById('lHoldingSelect').value;
+        const h = findHoldingById(holdingId);
+        const date = document.getElementById('lDate').value;
+        const amount = Number(document.getElementById('lAmount').value);
+        const drip = document.getElementById('lDrip').checked;
+        const addShares = document.getElementById('lAddDripShares').checked;
+        const note = document.getElementById('lNote').value.trim();
+        const schedMonth = document.getElementById('lScheduledMonth').value || (date ? date.slice(0, 7) : '');
+
+        if (!date || !(amount > 0)) {
+          showToast('Please enter a valid date and amount', true);
+          return;
+        }
+
+        const entry = {
+          id: editId || uid('lg'),
+          holdingId: holdingId,
+          symbol: h ? h.symbol : 'PAY',
+          account: h ? h.account : 'Primary',
+          assetType: h ? h.assetType : 'equity',
+          date: date,
+          scheduledMonth: schedMonth,
+          amount: Number(amount.toFixed(2)),
+          drip: drip,
+          note: note
+        };
+
+        if (editId) {
+          const idx = state.logs.findIndex(l => l.id === editId);
+          if (idx >= 0) state.logs[idx] = entry;
+          showToast('Updated payout for ' + entry.symbol);
+        } else {
+          state.logs.unshift(entry);
+          if (drip && addShares && h && h.assetType === 'equity' && h.price > 0) {
+            const addedSh = amount / h.price;
+            h.shares = Number((h.shares + addedSh).toFixed(4));
+            showToast('Logged ' + fmtMoneyExact(amount) + ' (+' + addedSh.toFixed(3) + ' sh)');
+          } else {
+            showToast('Logged ' + fmtMoneyExact(amount) + ' for ' + entry.symbol);
+          }
+        }
+
+        saveState(true);
+        closeLogModal();
+        renderAll();
+      }
+
+      // =========================================================================
+      // CSV IMPORT & BACKUP / EXPORT
+      // =========================================================================
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field.trim());
+              field = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field.trim());
+          rows.push(row);
+        }
+        return rows.filter(r => r.some(c => c !== ''));
+      }
+
+      function parseNum(str) {
+        if (str == null) return 0;
+        const cleaned = String(str).replace(/[$,%+\s,]/g, '');
+        const n = Number(cleaned);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function processCSVImport(text) {
+        const rows = parseCSV(text);
+        if (rows.length < 2) {
+          showToast('CSV appears empty or invalid', true);
+          return;
+        }
+
+        const header = rows[0].map(h => h.toLowerCase());
+        const findCol = (candidates) => header.findIndex(h => candidates.some(c => h.includes(c)));
+
+        const colSym = findCol(['symbol', 'ticker', 'cusip']);
+        const colName = findCol(['description', 'name']);
+        const colAcct = findCol(['account name', 'account']);
+        const colQty = findCol(['quantity', 'shares', 'par']);
+        const colPrice = findCol(['last price', 'price']);
+        const colCostAvg = findCol(['average cost', 'cost basis per', 'cost_basis', 'costbasis']);
+        const colCostTot = findCol(['cost basis total']);
+        const colDiv = findCol(['annual div', 'annualdiv', 'dividend', 'coupon']);
+        const colFreq = findCol(['frequency', 'freq']);
+        const colDrip = findCol(['drip']);
+        const colType = findCol(['assettype', 'asset type']);
+
+        if (colSym < 0) {
+          showToast('Could not find Symbol column in CSV', true);
+          return;
+        }
+
+        const modeEl = document.querySelector('input[name="importMode"]:checked');
+        const replaceAll = modeEl && modeEl.value === 'replace';
+        const imported = [];
+
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const rawSym = (r[colSym] || '').replace(/\*+/g, '').trim().toUpperCase();
+          if (!rawSym || rawSym.includes('PENDING') || rawSym === 'FCASH' || rawSym === 'SPAXX' || rawSym === 'FDRXX') continue;
+
+          const qty = colQty >= 0 ? parseNum(r[colQty]) : 0;
+          if (qty <= 0) continue;
+
+          const desc = colName >= 0 ? (r[colName] || rawSym) : rawSym;
+          const acct = colAcct >= 0 && r[colAcct] ? r[colAcct] : 'Primary';
+          const price = colPrice >= 0 ? parseNum(r[colPrice]) : 0;
+
+          const couponMatch = desc.match(/(\d+(?:\.\d+)?)\s*%/);
+          const matMatch = desc.match(/(\d{2}\/\d{2}\/\d{4})/);
+          const isBond = (colType >= 0 && (r[colType] || '').toLowerCase() === 'bond') ||
+            (/^[0-9A-Z]{9}$/.test(rawSym) && Boolean(couponMatch));
+
+          let costBasis = colCostAvg >= 0 ? parseNum(r[colCostAvg]) : 0;
+          if (costBasis <= 0 && colCostTot >= 0) {
+            const totCost = parseNum(r[colCostTot]);
+            if (totCost > 0) {
+              costBasis = isBond ? (totCost / qty) * 100 : (totCost / qty);
+            }
+          }
+          if (costBasis <= 0) costBasis = price;
+
+          let annualDiv = colDiv >= 0 ? parseNum(r[colDiv]) : 0;
+          let freq = colFreq >= 0 && r[colFreq] ? r[colFreq].toLowerCase() : '';
+          let payMonths = null;
+          let payDay = 15;
+          let growth = 5.0;
+
+          if (isBond) {
+            if (annualDiv <= 0 && couponMatch) annualDiv = Number(couponMatch[1]);
+            freq = freq || 'semiannual';
+            payMonths = [2, 8];
+            growth = 0;
+          } else {
+            const known = KNOWN_DIV_MAP[rawSym];
+            if (known) {
+              if (annualDiv <= 0) annualDiv = known.div;
+              freq = freq || known.freq;
+              payMonths = known.months;
+              payDay = known.day;
+              growth = known.growth;
+            } else {
+              freq = freq || 'quarterly';
+            }
+          }
+
+          if (!isBond && annualDiv <= 0 && colDiv < 0) continue;
+
+          const dripVal = colDrip >= 0 && r[colDrip] !== ''
+            ? /^(true|yes|1|on)$/i.test(r[colDrip])
+            : !isBond;
+
+          imported.push(normalizeHolding({
+            symbol: rawSym,
+            name: desc,
+            account: acct,
+            assetType: isBond ? 'bond' : 'equity',
+            shares: qty,
+            price: price,
+            costBasis: Number(costBasis.toFixed(4)),
+            annualDiv: annualDiv,
+            growth: growth,
+            frequency: freq,
+            payMonths: payMonths,
+            payDay: payDay,
+            drip: dripVal,
+            maturity: matMatch ? matMatch[1] : ''
+          }));
+        }
+
+        if (imported.length === 0) {
+          showToast('No dividend or bond positions found in CSV', true);
+          return;
+        }
+
+        if (replaceAll) {
+          state.holdings = imported;
+        } else {
+          imported.forEach(item => {
+            const idx = state.holdings.findIndex(h => h.symbol === item.symbol && h.account === item.account);
+            if (idx >= 0) {
+              state.holdings[idx] = { ...state.holdings[idx], ...item, id: state.holdings[idx].id };
+            } else {
+              state.holdings.push(item);
+            }
+          });
+        }
+
+        saveState(true);
+        renderAll();
+        showToast('Imported ' + imported.length + ' holdings');
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportCSV() {
+        const cols = ['Symbol', 'Name', 'Account', 'AssetType', 'Shares', 'Price', 'CostBasis', 'AnnualDiv', 'Growth', 'Frequency', 'PayDay', 'DRIP', 'Maturity'];
+        const lines = [cols.join(',')];
+        state.holdings.forEach(h => {
+          const vals = [
+            h.symbol, '"' + h.name.replace(/"/g, '""') + '"', '"' + h.account.replace(/"/g, '""') + '"',
+            h.assetType, h.shares, h.price, h.costBasis, h.annualDiv, h.growth,
+            h.frequency, h.payDay, h.drip ? 'true' : 'false', h.maturity || ''
+          ];
+          lines.push(vals.join(','));
+        });
+        downloadFile('divpulse_holdings.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+        showToast('Exported CSV');
+      }
+
+      function exportJSON() {
+        const data = JSON.stringify({ holdings: state.holdings, logs: state.logs, exportedAt: new Date().toISOString() }, null, 2);
+        downloadFile('divpulse_backup.json', data, 'application/json;charset=utf-8');
+        showToast('Downloaded JSON backup');
+      }
+
+      function downloadTemplate() {
+        const sample = [
+          'Symbol,Name,Account,AssetType,Shares,Price,CostBasis,AnnualDiv,Frequency,DRIP',
+          'SCHD,Schwab US Dividend Equity ETF,ROTH IRA,equity,100,34.50,31.00,1.12,quarterly,true',
+          'CORPBOND,Sample 6.00% Corporate Bond 08/15/2055,Individual - TOD,bond,25000,98.50,97.25,6.00,semiannual,false'
+        ].join('\n');
+        downloadFile('divpulse_template.csv', sample, 'text/csv;charset=utf-8');
+        showToast('Downloaded CSV template');
+      }
+
+      // =========================================================================
+      // EVENT BINDING
+      // =========================================================================
+      function bindEvents() {
+        const onById = (id, eventName, handler) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener(eventName, handler);
+        };
+
+        // Bottom Nav
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Header Global Filters & Quick Add
+        onById('accountFilterSelect', 'change', (e) => {
+          state.accountFilter = e.target.value;
+          renderAll();
+        });
+
+        document.querySelectorAll('.asset-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.assetFilter = btn.dataset.asset;
+            renderAll();
+          });
+        });
+
+        onById('btnQuickAdd', 'click', () => openHoldingModal(null));
+
+        // Header Sync Pill & Optional Cloud Sync Controls
+        onById('syncStatusPill', 'click', () => {
+          if (hasCloudBackend()) {
+            if (state.syncState === 'error' && state.lastSyncAction === 'push') pushToCloud(false);
+            else pullFromCloud(false, false);
+          } else {
+            switchTab('data');
+          }
+        });
+
+        onById('btnCloudPull', 'click', () => pullFromCloud(false, false));
+        onById('btnCloudPush', 'click', () => pushToCloud(false));
+
+        onById('btnToggleCloudConfig', 'click', () => {
+          const panel = document.getElementById('cloudConfigPanel');
+          const chev = document.getElementById('cloudConfigChevron');
+          if (!panel) return;
+          const hidden = panel.classList.toggle('hidden');
+          if (chev) chev.textContent = hidden ? '▾' : '▴';
+        });
+
+        onById('btnSaveCloudConfig', 'click', async () => {
+          const url = document.getElementById('inputCloudUrl').value.trim();
+          const token = document.getElementById('inputCloudToken').value.trim();
+          if (!url || !/^https?:\/\//i.test(url)) {
+            showToast('Enter a valid https:// Apps Script URL', true);
+            return;
+          }
+          saveCloudConfig(url, token);
+          renderSyncStatusUI();
+          const ok = await pullFromCloud(false, state.holdings.length > 0);
+          if (ok) {
+            document.getElementById('cloudConfigPanel').classList.add('hidden');
+            document.getElementById('cloudConfigChevron').textContent = '▾';
+          }
+        });
+
+        onById('btnDisconnectCloud', 'click', () => {
+          saveCloudConfig('', '');
+          state.syncState = 'idle';
+          state.lastSyncedAt = null;
+          renderSyncStatusUI();
+          showToast('Disconnected cloud sync (data kept on device)');
+        });
+
+        // Android PWA Install & Companion File Kit Buttons
+        onById('btnInstallPwaHeader', 'click', triggerPwaInstall);
+        onById('btnInstallPwaCard', 'click', triggerPwaInstall);
+        onById('btnTogglePwaKit', 'click', () => {
+          const panel = document.getElementById('pwaKitPanel');
+          const chev = document.getElementById('pwaKitChevron');
+          if (!panel) return;
+          const hidden = panel.classList.toggle('hidden');
+          if (chev) chev.textContent = hidden ? '▾' : '▴';
+        });
+        onById('btnDlManifest', 'click', () => {
+          downloadFile('manifest.json', buildManifestJson(), 'application/manifest+json;charset=utf-8');
+          showToast('Downloaded manifest.json');
+        });
+        onById('btnDlSw', 'click', () => {
+          downloadFile('sw.js', buildServiceWorkerJs(), 'application/javascript;charset=utf-8');
+          showToast('Downloaded sw.js');
+        });
+        onById('btnDlIcon192', 'click', () => {
+          downloadGeneratedPngIcon(192);
+          showToast('Downloaded icon-192.png');
+        });
+        onById('btnDlIcon512', 'click', () => {
+          downloadGeneratedPngIcon(512);
+          showToast('Downloaded icon-512.png');
+        });
+        onById('btnDlAllPwaKit', 'click', () => {
+          downloadFile('manifest.json', buildManifestJson(), 'application/manifest+json;charset=utf-8');
+          setTimeout(() => downloadFile('sw.js', buildServiceWorkerJs(), 'application/javascript;charset=utf-8'), 250);
+          setTimeout(() => downloadGeneratedPngIcon(192), 500);
+          setTimeout(() => downloadGeneratedPngIcon(512), 750);
+          showToast('Downloading 4 PWA files...');
+        });
+
+        // First-Run Onboarding Card Actions
+        onById('btnEmptyImportCsv', 'click', () => {
+          switchTab('data');
+          const pasteEl = document.getElementById('csvPasteArea');
+          if (pasteEl) {
+            pasteEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            pasteEl.focus();
+          }
+        });
+
+        onById('btnEmptyRestoreJson', 'click', () => {
+          const inp = document.getElementById('jsonRestoreInput');
+          if (inp) inp.click();
+        });
+
+        onById('btnEmptyConnectCloud', 'click', () => {
+          switchTab('data');
+          const panel = document.getElementById('cloudConfigPanel');
+          const chev = document.getElementById('cloudConfigChevron');
+          if (panel) panel.classList.remove('hidden');
+          if (chev) chev.textContent = '▴';
+          const urlIn = document.getElementById('inputCloudUrl');
+          if (urlIn) {
+            urlIn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            urlIn.focus();
+          }
+        });
+
+        onById('btnEmptyLoadDemo', 'click', () => {
+          state.holdings = buildDemoHoldings();
+          state.logs = buildDemoLogs(state.holdings);
+          saveState(true);
+          renderAll();
+          showToast('Loaded sample demo portfolio');
+        });
+
+        // Dashboard Toggles & Quick Log Shortcut
+        onById('btnActualMTD', 'click', () => {
+          state.actualMode = 'mtd';
+          renderDashboard();
+        });
+        onById('btnActualYTD', 'click', () => {
+          state.actualMode = 'ytd';
+          renderDashboard();
+        });
+        onById('btnShortcutLog', 'click', () => openLogModal({}));
+
+        onById('btnMonthlyTTM', 'click', () => {
+          state.monthlyMode = 'ttm';
+          renderMonthlyChart();
+        });
+        onById('btnMonthlyFWD', 'click', () => {
+          state.monthlyMode = 'fwd';
+          renderMonthlyChart();
+        });
+
+        onById('btnYearlyBWD', 'click', () => {
+          state.yearlyMode = 'bwd';
+          renderYearlyChart();
+        });
+        onById('btnYearlyFWD', 'click', () => {
+          state.yearlyMode = 'fwd';
+          renderYearlyChart();
+        });
+
+        // Calendar Navigation, Quick Jumps & Click-to-Log
+        onById('btnCalPrev', 'click', () => {
+          state.calMonth -= 1;
+          if (state.calMonth < 1) {
+            state.calMonth = 12;
+            state.calYear -= 1;
+          }
+          state.calSelectedDay = null;
+          renderCalendar();
+        });
+
+        onById('btnCalNext', 'click', () => {
+          state.calMonth += 1;
+          if (state.calMonth > 12) {
+            state.calMonth = 1;
+            state.calYear += 1;
+          }
+          state.calSelectedDay = null;
+          renderCalendar();
+        });
+
+        onById('btnCalToday', 'click', () => {
+          state.calYear = TODAY_YEAR;
+          state.calMonth = TODAY_MONTH;
+          state.calSelectedDay = null;
+          renderCalendar();
+        });
+
+        onById('btnCalNext1', 'click', () => {
+          const dt = new Date(TODAY_YEAR, TODAY_MONTH, 1);
+          state.calYear = dt.getFullYear();
+          state.calMonth = dt.getMonth() + 1;
+          state.calSelectedDay = null;
+          renderCalendar();
+        });
+
+        onById('btnCalNext2', 'click', () => {
+          const dt = new Date(TODAY_YEAR, TODAY_MONTH + 1, 1);
+          state.calYear = dt.getFullYear();
+          state.calMonth = dt.getMonth() + 1;
+          state.calSelectedDay = null;
+          renderCalendar();
+        });
+
+        onById('btnCalClearDay', 'click', () => {
+          state.calSelectedDay = null;
+          renderCalendar();
+        });
+
+        onById('btnCalLogExtra', 'click', () => {
+          const d = state.calSelectedDay || Math.min(TODAY_DAY, getDaysInMonth(state.calYear, state.calMonth));
+          openLogModal({
+            date: state.calYear + '-' + pad2(state.calMonth) + '-' + pad2(d),
+            scheduledMonth: state.calYear + '-' + pad2(state.calMonth)
+          });
+        });
+
+        document.querySelectorAll('.cal-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.calStatusFilter = btn.dataset.calfilter;
+            renderCalendar();
+          });
+        });
+
+        onById('calGrid', 'click', (e) => {
+          const btn = e.target.closest('[data-calday]');
+          if (!btn) return;
+          const dayNum = Number(btn.dataset.calday);
+          state.calSelectedDay = (state.calSelectedDay === dayNum) ? null : dayNum;
+          renderCalendar();
+        });
+
+        onById('calPayoutList', 'click', (e) => {
+          const card = e.target.closest('.cal-payout-card');
+          if (!card) return;
+          if (card.dataset.logId) {
+            openLogModal({ logId: card.dataset.logId });
+          } else {
+            openLogModal({
+              holdingId: card.dataset.holdingId,
+              date: card.dataset.date,
+              amount: Number(card.dataset.amount),
+              scheduledMonth: card.dataset.schedMonth
+            });
+          }
+        });
+
+        // Allocations Controls
+        onById('btnAllocIncome', 'click', () => {
+          state.allocMode = 'income';
+          renderAllocations();
+        });
+        onById('btnAllocValue', 'click', () => {
+          state.allocMode = 'value';
+          renderAllocations();
+        });
+        onById('chkGroupTicker', 'change', (e) => {
+          state.groupByTicker = Boolean(e.target.checked);
+          renderAllocations();
+        });
+
+        // Holdings Search, Sort, Bulk DRIP & Card Actions
+        onById('holdingSearch', 'input', (e) => {
+          state.searchQuery = e.target.value;
+          renderHoldings();
+        });
+        onById('holdingSort', 'change', (e) => {
+          state.sortBy = e.target.value;
+          renderHoldings();
+        });
+        onById('btnAllEqDripOn', 'click', () => {
+          state.holdings.forEach(h => {
+            if (h.assetType === 'equity') h.drip = true;
+          });
+          saveState(true);
+          renderAll();
+          showToast('DRIP enabled for all equities');
+        });
+        onById('btnAllDripOff', 'click', () => {
+          state.holdings.forEach(h => { h.drip = false; });
+          saveState(true);
+          renderAll();
+          showToast('DRIP disabled for all holdings');
+        });
+
+        onById('holdingsList', 'change', (e) => {
+          const toggle = e.target.closest('.drip-toggle');
+          if (!toggle) return;
+          const h = findHoldingById(toggle.dataset.id);
+          if (!h) return;
+          h.drip = Boolean(toggle.checked);
+          saveState(true);
+          renderAll();
+          showToast(h.symbol + ' DRIP ' + (h.drip ? 'ON' : 'OFF'));
+        });
+
+        onById('holdingsList', 'click', (e) => {
+          const trig = e.target.closest('.holding-edit-trigger');
+          if (!trig) return;
+          openHoldingModal(trig.dataset.id);
+        });
+
+        // Data Tab: Income Log, CSV Import & Backup / Restore
+        onById('btnOpenLogModal', 'click', () => openLogModal({}));
+
+        onById('incomeLogList', 'click', (e) => {
+          const btn = e.target.closest('.log-entry-btn');
+          if (!btn) return;
+          openLogModal({ logId: btn.dataset.logId });
+        });
+
+        onById('csvFileInput', 'change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            processCSVImport(String(reader.result || ''));
+            e.target.value = '';
+          };
+          reader.onerror = () => showToast('Failed to read CSV file', true);
+          reader.readAsText(file);
+        });
+
+        onById('btnImportPasted', 'click', () => {
+          const area = document.getElementById('csvPasteArea');
+          const txt = area ? area.value.trim() : '';
+          if (!txt) {
+            showToast('Paste CSV text first', true);
+            return;
+          }
+          processCSVImport(txt);
+          area.value = '';
+        });
+
+        onById('btnDownloadTemplate', 'click', downloadTemplate);
+        onById('btnExportCSV', 'click', exportCSV);
+        onById('btnExportJSON', 'click', exportJSON);
+
+        onById('jsonRestoreInput', 'change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ''));
+              if (!parsed || !Array.isArray(parsed.holdings)) {
+                throw new Error('Invalid DivPulse JSON backup');
+              }
+              state.holdings = parsed.holdings.map(normalizeHolding);
+              state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+              saveState(true);
+              renderAll();
+              showToast('Restored ' + state.holdings.length + ' holdings');
+            } catch (err) {
+              showToast('Restore failed: ' + (err.message || 'Invalid JSON'), true);
+            }
+            e.target.value = '';
+          };
+          reader.onerror = () => showToast('Failed to read JSON file', true);
+          reader.readAsText(file);
+        });
+
+        onById('btnResetStarter', 'click', () => {
+          openConfirm(
+            'Load Sample Demo?',
+            'This will replace your current portfolio with generic sample holdings and demo payouts.',
+            () => {
+              state.holdings = buildDemoHoldings();
+              state.logs = buildDemoLogs(state.holdings);
+              saveState(true);
+              renderAll();
+              showToast('Loaded sample demo portfolio');
+            }
+          );
+        });
+
+        onById('btnClearAll', 'click', () => {
+          openConfirm(
+            'Clear All Data?',
+            'This removes all holdings and logged payouts from this device (and synced sheet if connected).',
+            () => {
+              state.holdings = [];
+              state.logs = [];
+              saveState(true);
+              renderAll();
+              showToast('Cleared all portfolio data');
+            }
+          );
+        });
+
+        // Holding Modal Events
+        onById('btnCloseHoldingModal', 'click', closeHoldingModal);
+        onById('holdingModal', 'click', (e) => {
+          if (e.target && e.target.id === 'holdingModal') closeHoldingModal();
+        });
+
+        onById('fAssetType', 'change', () => {
+          syncHoldingModalAssetLabels();
+          const isNew = !document.getElementById('editHoldingId').value;
+          const isBond = document.getElementById('fAssetType').value === 'bond';
+          if (isNew && isBond) {
+            document.getElementById('fFreq').value = 'semiannual';
+            document.getElementById('fGrowth').value = 0;
+            document.getElementById('fDrip').checked = false;
+            renderPayMonthsGrid([2, 8]);
+          }
+        });
+
+        onById('fFreq', 'change', (e) => {
+          const val = e.target.value;
+          if (val === 'monthly') renderPayMonthsGrid([1,2,3,4,5,6,7,8,9,10,11,12]);
+          else if (val === 'semiannual') renderPayMonthsGrid([2, 8]);
+          else if (val === 'annual') renderPayMonthsGrid([12]);
+          else renderPayMonthsGrid([3, 6, 9, 12]);
+        });
+
+        onById('payMonthsGrid', 'click', (e) => {
+          const btn = e.target.closest('.pm-btn');
+          if (!btn) return;
+          const isActive = btn.classList.contains('bg-emerald-500');
+          btn.className = 'pm-btn py-1.5 rounded-lg text-[11px] font-bold border transition ' +
+            (!isActive ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-[#0B1120] text-slate-400 border-[#1E293B]');
+        });
+
+        onById('holdingForm', 'submit', saveHoldingForm);
+
+        onById('btnDeleteHolding', 'click', () => {
+          const id = document.getElementById('editHoldingId').value;
+          const h = findHoldingById(id);
+          if (!h) return;
+          openConfirm(
+            'Delete ' + h.symbol + '?',
+            'Remove this holding from your portfolio? Existing payout logs will be kept.',
+            () => {
+              state.holdings = state.holdings.filter(x => x.id !== id);
+              saveState(true);
+              closeHoldingModal();
+              renderAll();
+              showToast('Deleted ' + h.symbol);
+            }
+          );
+        });
+
+        // Log Payout Modal Events
+        onById('btnCloseLogModal', 'click', closeLogModal);
+        onById('logModal', 'click', (e) => {
+          if (e.target && e.target.id === 'logModal') closeLogModal();
+        });
+
+        onById('lHoldingSelect', 'change', () => {
+          const editId = document.getElementById('editLogId').value;
+          if (!editId) {
+            const h = findHoldingById(document.getElementById('lHoldingSelect').value);
+            if (h) {
+              document.getElementById('lAmount').value = Number(getPerPayoutAmount(h).toFixed(2));
+              document.getElementById('lDrip').checked = Boolean(h.drip);
+            }
+          }
+          updateEstDripShares();
+        });
+
+        onById('lDrip', 'change', updateEstDripShares);
+        onById('lAmount', 'input', updateEstDripShares);
+        onById('logForm', 'submit', saveLogForm);
+
+        onById('btnDeleteLog', 'click', () => {
+          const id = document.getElementById('editLogId').value;
+          if (!id) return;
+          openConfirm(
+            'Delete Payout Entry?',
+            'Remove this logged dividend or coupon payout?',
+            () => {
+              state.logs = state.logs.filter(l => l.id !== id);
+              saveState(true);
+              closeLogModal();
+              renderAll();
+              showToast('Deleted payout entry');
+            }
+          );
+        });
+
+        // Confirmation Modal Events
+        onById('btnConfirmCancel', 'click', closeConfirm);
+        onById('confirmModal', 'click', (e) => {
+          if (e.target && e.target.id === 'confirmModal') closeConfirm();
+        });
+        onById('btnConfirmOk', 'click', () => {
+          const cb = confirmCallback;
+          closeConfirm();
+          if (typeof cb === 'function') cb();
+        });
+
+        // Android / Chrome PWA Install Lifecycle Hooks
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          updatePwaInstallUI();
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          isStandalonePwa = true;
+          updatePwaInstallUI();
+          showToast('DivPulse installed to home screen!');
+        });
+      }
+
+      // Hook for Chart.js CDN fallback re-render
+      window.__divpulseRerender = function () {
+        if (state.activeTab === 'dashboard') {
+          renderMonthlyChart();
+          renderYearlyChart();
+        } else if (state.activeTab === 'allocations') {
+          renderAllocations();
+        }
+      };
+
+      // =========================================================================
+      // BOOTSTRAP APP
+      // =========================================================================
+      function init() {
+        detectEnvironment();
+        requestPersistentStorage();
+        registerServiceWorker();
+        loadCloudConfig();
+        loadState();
+        bindEvents();
+        updatePwaInstallUI();
+        renderHeaderFilters();
+        renderSyncStatusUI();
+        switchTab('dashboard');
+
+        if (hasCloudBackend()) {
+          pullFromCloud(true, state.holdings.length > 0);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
