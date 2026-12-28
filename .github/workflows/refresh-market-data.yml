@@ -2,8 +2,8 @@ name: Refresh Market Data
 
 on:
   schedule:
-    # Runs weekly every Sunday at 23:00 UTC (3:00 PM PST / 4:00 PM PDT)
-    - cron: '0 23 * * 0'
+    # Runs every weekday (Mon-Fri) at 22:00 UTC (2:00 PM PST / 3:00 PM PDT, after market close)
+    - cron: '0 22 * * 1-5'
   workflow_dispatch:
 
 permissions:
