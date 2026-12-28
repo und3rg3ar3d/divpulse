@@ -202,7 +202,14 @@ def compute_metrics(
     asset_class: str,
     merged_rows: List[Dict[str, Any]],
     today_iso: str,
+    perf_1y: Optional[float] = None,
+    perf_5y: Optional[float] = None,
+    payout_ratio: Optional[float] = None,
 ) -> Dict[str, Any]:
+    """
+    Compute clean forward annual rate, TTM rate, YoY/3Y/5Y growth, pay months,
+    median pay day, 1Y/5Y price performance, payout ratio, 5-year history,
+    and upcoming declared payouts.
     """
     Compute clean forward annual rate, TTM rate, YoY/3Y growth, pay months,
     median pay day, 5-year history, and upcoming declared payouts.
@@ -270,6 +277,8 @@ def compute_metrics(
     prev_ttm_start = today_dt - timedelta(days=730)
     three_yr_start = today_dt - timedelta(days=365 * 4)
     three_yr_end = today_dt - timedelta(days=365 * 3)
+    five_yr_start = today_dt - timedelta(days=365 * 6)
+    five_yr_end = today_dt - timedelta(days=365 * 5)
 
     ttm_rate = sum(
         r["amount"] for r in regular_all
@@ -282,6 +291,10 @@ def compute_metrics(
     yr_minus_3_rate = sum(
         r["amount"] for r in regular_all
         if three_yr_start < datetime.strptime(r["exDate"], "%Y-%m-%d").date() <= three_yr_end
+    )
+    yr_minus_5_rate = sum(
+        r["amount"] for r in regular_all
+        if five_yr_start < datetime.strptime(r["exDate"], "%Y-%m-%d").date() <= five_yr_end
     )
 
     # Forward Annual Rate:
@@ -302,6 +315,11 @@ def compute_metrics(
     if yr_minus_3_rate > 0 and ttm_rate > 0:
         cagr = ((ttm_rate / yr_minus_3_rate) ** (1.0 / 3.0) - 1.0) * 100.0
         growth_3y = max(-30.0, min(30.0, cagr))
+
+    growth_5y = None
+    if yr_minus_5_rate > 0 and ttm_rate > 0:
+        cagr5 = ((ttm_rate / yr_minus_5_rate) ** (1.0 / 5.0) - 1.0) * 100.0
+        growth_5y = round(max(-30.0, min(30.0, cagr5)), 2)
 
     # Typical payout months and median pay day (from last 12 months of payouts)
     recent_pay_rows = [
@@ -335,6 +353,10 @@ def compute_metrics(
         "ttmRate": round(float(ttm_rate), 4),
         "growth1Y": round(float(growth_1y), 2),
         "growth3Y": round(float(growth_3y), 2),
+        "growth5Y": growth_5y,
+        "perf1Y": perf_1y,
+        "perf5Y": perf_5y,
+        "payoutRatio": payout_ratio,
         "payMonths": pay_months,
         "payDay": typical_pay_day,
         "typicalExToPayLag": typical_lag,
@@ -452,6 +474,39 @@ def fetch_single_ticker(symbol: str, today_iso: str) -> Optional[Dict[str, Any]]
     name = str(info.get("shortName") or info.get("longName") or symbol).strip()
     asset_class = detect_asset_class(info, symbol)
 
+    # Fetch 1Y and 5Y price performance from 5y closing history
+    perf_1y: Optional[float] = None
+    perf_5y: Optional[float] = None
+    try:
+        hist_5y = tk.history(period="5y", auto_adjust=False)
+        if hist_5y is not None and not hist_5y.empty and "Close" in hist_5y:
+            closes = hist_5y["Close"].dropna()
+            if len(closes) >= 2:
+                latest_c = float(closes.iloc[-1])
+                # 1Y (~252 trading days)
+                if len(closes) >= 250:
+                    c_1y = float(closes.iloc[-252 if len(closes) >= 252 else 0])
+                    if c_1y > 0 and math.isfinite(c_1y):
+                        perf_1y = round(((latest_c / c_1y) - 1.0) * 100.0, 2)
+                # 5Y (start of 5y window)
+                if len(closes) >= 1000:
+                    c_5y = float(closes.iloc[0])
+                    if c_5y > 0 and math.isfinite(c_5y):
+                        perf_5y = round(((latest_c / c_5y) - 1.0) * 100.0, 2)
+    except Exception:
+        pass
+
+    # Payout ratio (reported as decimal like 0.42 -> 42.0% for equities; N/A for most ETFs)
+    payout_ratio: Optional[float] = None
+    raw_pr = info.get("payoutRatio")
+    if raw_pr is not None:
+        try:
+            pr_val = float(raw_pr) * 100.0
+            if math.isfinite(pr_val) and 0 <= pr_val <= 300:
+                payout_ratio = round(pr_val, 1)
+        except (TypeError, ValueError):
+            pass
+
     # 1. Collect yfinance 5-year dividend history keyed by exDate
     merged_by_ex: Dict[str, Dict[str, Any]] = {}
     try:
@@ -494,6 +549,9 @@ def fetch_single_ticker(symbol: str, today_iso: str) -> Optional[Dict[str, Any]]
         asset_class=asset_class,
         merged_rows=list(merged_by_ex.values()),
         today_iso=today_iso,
+        perf_1y=perf_1y,
+        perf_5y=perf_5y,
+        payout_ratio=payout_ratio,
     )
 
 
