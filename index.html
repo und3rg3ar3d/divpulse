@@ -195,22 +195,31 @@
           </div>
         </div>
 
-        <!-- TTM Metrics Row -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Div Yield</p>
-            <p id="kpiYield" class="text-base font-extrabold text-white mt-1">0.00%</p>
-            <p id="kpiTotalValSub" class="text-[10px] text-slate-500 mt-0.5 truncate">$0 val</p>
+        <!-- TTM Metrics Row with Yield Basis Toggle -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Yield Basis</span>
+            <div class="inline-flex bg-[#131C31] p-0.5 rounded-xl border border-[#1E293B]">
+              <button id="btnYieldPayers" type="button" class="px-2.5 py-1 text-[10px] font-bold rounded-lg transition">Income-Paying</button>
+              <button id="btnYieldAll" type="button" class="px-2.5 py-1 text-[10px] font-bold rounded-lg transition">All Holdings</button>
+            </div>
           </div>
-          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Yield on Cost</p>
-            <p id="kpiYoC" class="text-base font-extrabold text-emerald-400 mt-1">0.00%</p>
-            <p id="kpiTotalCostSub" class="text-[10px] text-slate-500 mt-0.5 truncate">$0 cost</p>
-          </div>
-          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Div Growth</p>
-            <p id="kpiGrowth" class="text-base font-extrabold text-amber-400 mt-1">+0.0%</p>
-            <p class="text-[10px] text-slate-500 mt-0.5">Weighted YoY</p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Div Yield</p>
+              <p id="kpiYield" class="text-base font-extrabold text-white mt-1">0.00%</p>
+              <p id="kpiTotalValSub" class="text-[10px] text-slate-500 mt-0.5 truncate">$0 paying</p>
+            </div>
+            <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Yield on Cost</p>
+              <p id="kpiYoC" class="text-base font-extrabold text-emerald-400 mt-1">0.00%</p>
+              <p id="kpiTotalCostSub" class="text-[10px] text-slate-500 mt-0.5 truncate">$0 cost</p>
+            </div>
+            <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3 text-center">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Div Growth</p>
+              <p id="kpiGrowth" class="text-base font-extrabold text-amber-400 mt-1">+0.0%</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Weighted YoY</p>
+            </div>
           </div>
         </div>
 
@@ -896,6 +905,7 @@
         assetFilter: 'all',        // 'all' | 'equity' | 'bond'
         accountFilter: 'All Accounts',
         actualMode: 'mtd',         // 'mtd' | 'ytd'
+        yieldBasis: 'payers',      // 'payers' | 'all'
         monthlyMode: 'ttm',        // 'ttm' | 'fwd'
         yearlyMode: 'bwd',         // 'bwd' | 'fwd'
         allocMode: 'income',       // 'income' | 'value'
@@ -1805,41 +1815,56 @@
         byId('btnActualYTD').className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition ' + (state.actualMode === 'ytd' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
       }
 
+      function renderYieldMetrics(list) {
+        const isPayers = state.yieldBasis === 'payers';
+        let basisVal = 0, basisCost = 0, totalInc = 0, weightedGrowthSum = 0;
+
+        list.forEach(h => {
+          const inc = holdingAnnualIncome(h);
+          totalInc += inc;
+          if (h.assetType !== 'bond') weightedGrowthSum += inc * (Number(h.growth) || 0);
+          if (!isPayers || inc > 0) {
+            basisVal += holdingValue(h);
+            basisCost += holdingCost(h);
+          }
+        });
+
+        const yieldPct = basisVal > 0 ? (totalInc / basisVal) * 100 : 0;
+        const yocPct = basisCost > 0 ? (totalInc / basisCost) * 100 : 0;
+        const avgGrowth = totalInc > 0 ? (weightedGrowthSum / totalInc) : 0;
+
+        byId('kpiYield').textContent = yieldPct.toFixed(2) + '%';
+        byId('kpiYoC').textContent = yocPct.toFixed(2) + '%';
+        byId('kpiGrowth').textContent = (avgGrowth >= 0 ? '+' : '') + avgGrowth.toFixed(1) + '%';
+        byId('kpiTotalValSub').textContent = fmtShort(basisVal) + (isPayers ? ' paying' : ' total');
+        byId('kpiTotalCostSub').textContent = fmtShort(basisCost) + (isPayers ? ' cost' : ' total');
+        byId('btnYieldPayers').className = 'px-2.5 py-1 text-[10px] font-bold rounded-lg transition ' + (isPayers ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
+        byId('btnYieldAll').className = 'px-2.5 py-1 text-[10px] font-bold rounded-lg transition ' + (!isPayers ? 'bg-sky-500 text-slate-950' : 'text-slate-400');
+      }
+
       function renderDashboard() {
         const emptyCard = byId('emptyStateCard');
         if (emptyCard) emptyCard.classList.toggle('hidden', state.transactions.length > 0);
 
         const list = getFilteredHoldings(false);
         const logs = getFilteredLogs();
-        let totalVal = 0, totalCost = 0, divInc = 0, bondInc = 0, weightedGrowthSum = 0;
+        let divInc = 0, bondInc = 0;
 
         list.forEach(h => {
-          const val = holdingValue(h);
-          const cost = holdingCost(h);
           const inc = holdingAnnualIncome(h);
-          totalVal += val;
-          totalCost += cost;
           if (h.assetType === 'bond') bondInc += inc;
-          else { divInc += inc; weightedGrowthSum += inc * (Number(h.growth) || 0); }
+          else divInc += inc;
         });
 
         const totalInc = divInc + bondInc;
-        const yieldPct = totalVal > 0 ? (totalInc / totalVal) * 100 : 0;
-        const yocPct = totalCost > 0 ? (totalInc / totalCost) * 100 : 0;
-        const avgGrowth = totalInc > 0 ? (weightedGrowthSum / totalInc) : 0;
-
         byId('kpiYearlyIncome').textContent = fmtMoney(totalInc);
         byId('kpiMonthlyAvg').textContent = fmtMoney(totalInc / 12);
         byId('kpiDivSplit').textContent = fmtMoney(divInc);
         byId('kpiBondSplit').textContent = fmtMoney(bondInc);
-        byId('kpiYield').textContent = yieldPct.toFixed(2) + '%';
-        byId('kpiYoC').textContent = yocPct.toFixed(2) + '%';
-        byId('kpiGrowth').textContent = (avgGrowth >= 0 ? '+' : '') + avgGrowth.toFixed(1) + '%';
-        byId('kpiTotalValSub').textContent = fmtShort(totalVal) + ' val';
-        byId('kpiTotalCostSub').textContent = fmtShort(totalCost) + ' cost';
 
-        // Actual Received (MTD vs YTD)
+        // Actual Received (MTD vs YTD) & Yield Metrics (Income-Paying vs All Holdings)
         renderActualIncomeCard(logs);
+        renderYieldMetrics(list);
 
         // Next Bond Coupon Pill
         const bondPill = byId('bondUpcomingPill');
@@ -2880,6 +2905,16 @@
           if (state.actualMode === 'ytd') return;
           state.actualMode = 'ytd';
           renderActualIncomeCard(getFilteredLogs());
+        });
+        onById('btnYieldPayers', 'click', () => {
+          if (state.yieldBasis === 'payers') return;
+          state.yieldBasis = 'payers';
+          renderYieldMetrics(getFilteredHoldings(false));
+        });
+        onById('btnYieldAll', 'click', () => {
+          if (state.yieldBasis === 'all') return;
+          state.yieldBasis = 'all';
+          renderYieldMetrics(getFilteredHoldings(false));
         });
         onById('btnMonthlyTTM', 'click', () => {
           if (state.monthlyMode === 'ttm') return;
