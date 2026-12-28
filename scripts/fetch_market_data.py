@@ -226,7 +226,8 @@ def compute_metrics(
             delta = (pay_d - ex_d).days
             if 0 <= delta <= 60:
                 lags.append(delta)
-    typical_lag = int(round(statistics.median(lags))) if lags else 14
+    default_lag = 5 if asset_class == "etf" else 14
+    typical_lag = int(round(statistics.median(lags))) if lags else default_lag
 
     # Fill missing payDate values using the ticker's typical ex-to-pay lag
     for r in rows:
@@ -264,23 +265,23 @@ def compute_metrics(
     regular_hist = [r for r in history if not r["isSpecial"]]
     freq_label, pay_per_year = infer_frequency(regular_all, today_iso)
 
-    # TTM sum (last 365 days based on payDate <= today)
+    # TTM sum (last 365 days based on exDate <= today so late-December payouts aren't dropped)
     ttm_start = today_dt - timedelta(days=365)
     prev_ttm_start = today_dt - timedelta(days=730)
     three_yr_start = today_dt - timedelta(days=365 * 4)
     three_yr_end = today_dt - timedelta(days=365 * 3)
 
     ttm_rate = sum(
-        r["amount"] for r in regular_hist
-        if ttm_start < datetime.strptime(r["payDate"], "%Y-%m-%d").date() <= today_dt
+        r["amount"] for r in regular_all
+        if ttm_start < datetime.strptime(r["exDate"], "%Y-%m-%d").date() <= today_dt
     )
     prev_ttm_rate = sum(
-        r["amount"] for r in regular_hist
-        if prev_ttm_start < datetime.strptime(r["payDate"], "%Y-%m-%d").date() <= ttm_start
+        r["amount"] for r in regular_all
+        if prev_ttm_start < datetime.strptime(r["exDate"], "%Y-%m-%d").date() <= ttm_start
     )
     yr_minus_3_rate = sum(
-        r["amount"] for r in regular_hist
-        if three_yr_start < datetime.strptime(r["payDate"], "%Y-%m-%d").date() <= three_yr_end
+        r["amount"] for r in regular_all
+        if three_yr_start < datetime.strptime(r["exDate"], "%Y-%m-%d").date() <= three_yr_end
     )
 
     # Forward Annual Rate:
@@ -361,21 +362,24 @@ def enrich_from_yahoo_calendar(
     info: Dict[str, Any],
     merged_by_ex: Dict[str, Dict[str, Any]],
     today_iso: str,
+    asset_class: str = "stock",
 ) -> None:
     """
     Attach upcoming/recent ex-dividend and payment dates from Yahoo Finance
-    (Ticker.calendar + Ticker.info) so exact pay dates populate even if Nasdaq is blocked.
+    (Ticker.calendar for equities + Ticker.info) so exact pay dates populate even if Nasdaq is blocked.
     """
     ex_iso = None
     pay_iso = None
 
-    try:
-        cal = tk.calendar
-        if isinstance(cal, dict):
-            ex_iso = to_iso_date(cal.get("Ex-Dividend Date"))
-            pay_iso = to_iso_date(cal.get("Dividend Date"))
-    except Exception:
-        pass
+    # Yahoo's calendarEvents endpoint only supports individual equities and returns 404 on ETFs/funds
+    if asset_class == "stock" and str(info.get("quoteType") or "").upper() == "EQUITY":
+        try:
+            cal = tk.calendar
+            if isinstance(cal, dict):
+                ex_iso = to_iso_date(cal.get("Ex-Dividend Date"))
+                pay_iso = to_iso_date(cal.get("Dividend Date"))
+        except Exception:
+            pass
 
     if not ex_iso:
         ex_iso = to_iso_date(info.get("exDividendDate"))
@@ -467,8 +471,8 @@ def fetch_single_ticker(symbol: str, today_iso: str) -> Optional[Dict[str, Any]]
     except Exception:
         pass
 
-    # 2. Enrich with Yahoo Finance calendar ex-date / pay-date
-    enrich_from_yahoo_calendar(tk, info, merged_by_ex, today_iso)
+    # 2. Enrich with Yahoo Finance calendar ex-date / pay-date (equities only; avoids ETF 404s)
+    enrich_from_yahoo_calendar(tk, info, merged_by_ex, today_iso, asset_class)
 
     # 3. Enrich with Nasdaq exact payDates + newly declared upcoming dividends (auto-skips if blocked)
     nasdaq_rows = fetch_nasdaq_dividends(symbol, asset_class)
