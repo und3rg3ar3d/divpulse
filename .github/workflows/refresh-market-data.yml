@@ -12,6 +12,7 @@ permissions:
 jobs:
   update-market-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,7 +28,7 @@ jobs:
           pip install yfinance requests
 
       - name: Fetch latest prices and dividend schedules
-        run: python scripts/fetch_market_data.py
+        run: python -u scripts/fetch_market_data.py
 
       - name: Commit updated market-data.json
         run: |
