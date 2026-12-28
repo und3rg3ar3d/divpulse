@@ -1751,6 +1751,14 @@
           drawFallbackStackedBar(canvas, labels, divData, bondData);
           return;
         }
+        // Update existing chart in place to avoid flicker and unnecessary re-mounting
+        if (charts[key] && charts[key].canvas === canvas) {
+          charts[key].data.labels = labels;
+          charts[key].data.datasets[0].data = divData;
+          charts[key].data.datasets[1].data = bondData;
+          charts[key].update();
+          return;
+        }
         if (charts[key]) { charts[key].destroy(); charts[key] = null; }
         charts[key] = new Chart(canvas, {
           type: 'bar',
@@ -1782,6 +1790,21 @@
       // =======================================================================
       // 9. RENDERERS: DASHBOARD, CALENDAR, ALLOCATIONS, HOLDINGS, LEDGER, DATA
       // =======================================================================
+      function renderActualIncomeCard(logs) {
+        const curYm = ymKey(TODAY_YEAR, TODAY_MONTH);
+        const actualSum = logs.reduce((s, l) => {
+          const dt = String(l.date || '');
+          if (state.actualMode === 'mtd' ? dt.startsWith(curYm) : dt.startsWith(String(TODAY_YEAR))) {
+            return s + (Number(l.amount) || 0);
+          }
+          return s;
+        }, 0);
+        byId('kpiActualIncome').textContent = fmtMoneyExact(actualSum);
+        byId('kpiActualSub').textContent = state.actualMode === 'mtd' ? (MONTH_SHORT[TODAY_MONTH - 1] + ' ' + TODAY_YEAR) : ('YTD ' + TODAY_YEAR);
+        byId('btnActualMTD').className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition ' + (state.actualMode === 'mtd' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
+        byId('btnActualYTD').className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition ' + (state.actualMode === 'ytd' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
+      }
+
       function renderDashboard() {
         const emptyCard = byId('emptyStateCard');
         if (emptyCard) emptyCard.classList.toggle('hidden', state.transactions.length > 0);
@@ -1816,18 +1839,7 @@
         byId('kpiTotalCostSub').textContent = fmtShort(totalCost) + ' cost';
 
         // Actual Received (MTD vs YTD)
-        const curYm = ymKey(TODAY_YEAR, TODAY_MONTH);
-        const actualSum = logs.reduce((s, l) => {
-          const dt = String(l.date || '');
-          if (state.actualMode === 'mtd' ? dt.startsWith(curYm) : dt.startsWith(String(TODAY_YEAR))) {
-            return s + (Number(l.amount) || 0);
-          }
-          return s;
-        }, 0);
-        byId('kpiActualIncome').textContent = fmtMoneyExact(actualSum);
-        byId('kpiActualSub').textContent = state.actualMode === 'mtd' ? (MONTH_SHORT[TODAY_MONTH - 1] + ' ' + TODAY_YEAR) : ('YTD ' + TODAY_YEAR);
-        byId('btnActualMTD').className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition ' + (state.actualMode === 'mtd' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
-        byId('btnActualYTD').className = 'px-2.5 py-1 text-xs font-bold rounded-lg transition ' + (state.actualMode === 'ytd' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
+        renderActualIncomeCard(logs);
 
         // Next Bond Coupon Pill
         const bondPill = byId('bondUpcomingPill');
@@ -2803,34 +2815,92 @@
       }
 
       // =======================================================================
-      // 13. EVENT BINDING & STARTUP
+      // 13. EVENT BINDING & BOOTSTRAP
       // =======================================================================
       function bindEvents() {
-        // Bottom Nav
+        // Bottom Navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; renderAll(); });
+          btn.addEventListener('click', () => {
+            state.activeTab = btn.dataset.tab;
+            renderAll();
+          });
         });
-        // Global Filters
-        document.querySelectorAll('.asset-pill').forEach(p => {
-          p.addEventListener('click', () => { state.assetFilter = p.dataset.asset; renderAll(); });
+
+        // Global Asset Filter Pills & Account Filter
+        document.querySelectorAll('.asset-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            state.assetFilter = pill.dataset.asset;
+            renderAll();
+          });
         });
-        onById('accountFilterSelect', 'change', e => { state.accountFilter = e.target.value; renderAll(); });
+        onById('accountFilterSelect', 'change', e => {
+          state.accountFilter = e.target.value;
+          renderAll();
+        });
+
+        // Header Quick Trade & Sync Status Pill
         onById('btnQuickTrade', 'click', () => openTradeModal());
-        onById('syncStatusPill', 'click', () => { state.activeTab = 'data'; renderAll(); });
+        onById('syncStatusPill', 'click', () => {
+          state.activeTab = 'data';
+          renderAll();
+        });
 
-        // Empty State Shortcuts
-        onById('btnEmptyImportCsv', 'click', () => { state.activeTab = 'data'; renderAll(); });
+        // Empty-State Onboarding Buttons
+        onById('btnEmptyImportCsv', 'click', () => {
+          state.activeTab = 'data';
+          renderAll();
+          byId('csvPasteArea')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
         onById('btnEmptyAddTrade', 'click', () => openTradeModal());
-        onById('btnEmptyConnectCloud', 'click', () => { state.activeTab = 'data'; byId('cloudConfigPanel').classList.remove('hidden'); renderAll(); });
-        onById('btnEmptyLoadDemo', 'click', () => { loadDemoPortfolio(); saveState(true); renderAll(); showToast('Loaded sample demo'); });
+        onById('btnEmptyConnectCloud', 'click', () => {
+          state.activeTab = 'data';
+          renderAll();
+          const p = byId('cloudConfigPanel');
+          if (p && p.classList.contains('hidden')) {
+            p.classList.remove('hidden');
+            byId('cloudConfigChevron').textContent = '▴';
+            byId('inputCloudUrl').value = state.cloudUrl;
+            byId('inputCloudToken').value = state.cloudToken;
+          }
+        });
+        onById('btnEmptyLoadDemo', 'click', () => {
+          loadDemoPortfolio();
+          saveState(true);
+          renderAll();
+          showToast('Loaded sample demo');
+        });
 
-        // Dashboard Toggles
-        onById('btnActualMTD', 'click', () => { state.actualMode = 'mtd'; renderDashboard(); });
-        onById('btnActualYTD', 'click', () => { state.actualMode = 'ytd'; renderDashboard(); });
-        onById('btnMonthlyTTM', 'click', () => { state.monthlyMode = 'ttm'; renderDashboard(); });
-        onById('btnMonthlyFWD', 'click', () => { state.monthlyMode = 'fwd'; renderDashboard(); });
-        onById('btnYearlyBWD', 'click', () => { state.yearlyMode = 'bwd'; renderDashboard(); });
-        onById('btnYearlyFWD', 'click', () => { state.yearlyMode = 'fwd'; renderDashboard(); });
+        // Dashboard Toggles (scoped so each control only updates its own card/chart)
+        onById('btnActualMTD', 'click', () => {
+          if (state.actualMode === 'mtd') return;
+          state.actualMode = 'mtd';
+          renderActualIncomeCard(getFilteredLogs());
+        });
+        onById('btnActualYTD', 'click', () => {
+          if (state.actualMode === 'ytd') return;
+          state.actualMode = 'ytd';
+          renderActualIncomeCard(getFilteredLogs());
+        });
+        onById('btnMonthlyTTM', 'click', () => {
+          if (state.monthlyMode === 'ttm') return;
+          state.monthlyMode = 'ttm';
+          renderMonthlyChart(getFilteredHoldings(false), getFilteredLogs());
+        });
+        onById('btnMonthlyFWD', 'click', () => {
+          if (state.monthlyMode === 'fwd') return;
+          state.monthlyMode = 'fwd';
+          renderMonthlyChart(getFilteredHoldings(false), getFilteredLogs());
+        });
+        onById('btnYearlyBWD', 'click', () => {
+          if (state.yearlyMode === 'bwd') return;
+          state.yearlyMode = 'bwd';
+          renderYearlyChart(getFilteredHoldings(false), getFilteredLogs());
+        });
+        onById('btnYearlyFWD', 'click', () => {
+          if (state.yearlyMode === 'fwd') return;
+          state.yearlyMode = 'fwd';
+          renderYearlyChart(getFilteredHoldings(false), getFilteredLogs());
+        });
         onById('btnShortcutLog', 'click', () => openLogModal());
 
         // Calendar Navigation & Click-to-Log
