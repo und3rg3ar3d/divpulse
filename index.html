@@ -394,6 +394,8 @@
             <option value="valDesc">Value High–Low</option>
             <option value="yieldDesc">Yield High–Low</option>
             <option value="symAsc">Symbol A–Z</option>
+            <option value="dateDesc">Newest First</option>
+            <option value="dateAsc">Oldest First</option>
           </select>
         </div>
 
@@ -577,14 +579,15 @@
         </button>
       </div>
     </nav>
-  </div>
-
-  <!-- ==================== MODAL: ADD / EDIT TRADE (BUY / SELL / DRIP / OPENING) ==================== -->
+  <!-- ==================== MODAL: ADD / EDIT TRADE (BUY / SELL / OPENING) ==================== -->
   <div id="tradeModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h3 id="tradeModalTitle" class="text-base font-extrabold text-white">Add Trade</h3>
+          <div class="flex items-center gap-2">
+            <h3 id="tradeModalTitle" class="text-base font-extrabold text-white">Add Trade</h3>
+            <button id="btnTradeViewHolding" type="button" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-500/25 transition">View Holding →</button>
+          </div>
           <p class="text-[11px] text-slate-400">Weighted Average Cost Basis updates automatically</p>
         </div>
         <button id="btnCloseTradeModal" type="button" class="text-slate-400 hover:text-white p-1">✕</button>
@@ -592,11 +595,10 @@
       <form id="tradeForm" class="space-y-3">
         <input type="hidden" id="editTradeId" />
 
-        <!-- Trade Type Segmented Buttons -->
-        <div class="grid grid-cols-4 gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]">
+        <!-- Simplified Trade Type Segmented Buttons (Buy / Sell / Opening) -->
+        <div class="grid grid-cols-3 gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]">
           <button type="button" data-txtype="buy" class="txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition">Buy</button>
           <button type="button" data-txtype="sell" class="txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition">Sell</button>
-          <button type="button" data-txtype="drip" class="txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition">DRIP</button>
           <button type="button" data-txtype="opening" class="txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition">Opening</button>
         </div>
 
@@ -633,7 +635,10 @@
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label id="lblTShares" class="block text-[11px] font-semibold text-slate-400 mb-1">Shares</label>
+            <div class="flex items-center justify-between mb-1">
+              <label id="lblTShares" class="block text-[11px] font-semibold text-slate-400">Shares</label>
+              <button id="btnSellMax" type="button" class="hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 transition">Max</button>
+            </div>
             <input id="tShares" type="number" step="any" min="0.000001" required placeholder="100" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
@@ -662,11 +667,11 @@
           </div>
         </div>
 
-        <!-- Per-Transaction DRIP Toggle (Defaults from Stock Setting) -->
-        <div class="flex items-center justify-between bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2.5">
+        <!-- Reinvested Dividend (DRIP) Toggle — shown on Buy only -->
+        <div id="tDripRow" class="flex items-center justify-between bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2.5">
           <div>
-            <p class="text-xs font-bold text-white">DRIP on this Transaction</p>
-            <p id="tDripHint" class="text-[10px] text-slate-400">Defaults from this stock's DRIP setting</p>
+            <p class="text-xs font-bold text-white">Reinvested Dividend (DRIP)</p>
+            <p id="tDripHint" class="text-[10px] text-slate-400">Saves as a DRIP reinvestment when checked</p>
           </div>
           <label class="ios-switch">
             <input id="tDrip" type="checkbox" checked />
@@ -677,120 +682,200 @@
         <div class="grid grid-cols-2 gap-3 items-center">
           <div>
             <label class="block text-[11px] font-semibold text-slate-400 mb-1">Note (Optional)</label>
-            <input id="tNote" type="text" placeholder="e.g. Limit order" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            <input id="tNote" type="text" placeholder="e.g. Limit order" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white" />
           </div>
           <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-right">
-            <p class="text-[10px] text-slate-400 font-semibold">Trade Total</p>
+            <p class="text-[10px] text-slate-400 font-semibold">Est. Total</p>
             <p id="tTotalPreview" class="text-sm font-extrabold text-emerald-400">$0.00</p>
           </div>
         </div>
 
         <div class="flex gap-2 pt-1">
           <button id="btnDeleteTrade" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-bold text-xs">Delete</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Save Transaction</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Save Trade</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: HOLDING DETAIL, SETTINGS & TRADE HISTORY ==================== -->
-  <div id="holdingDetailModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto space-y-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <div class="flex items-center gap-2">
-            <h3 id="hdTitle" class="text-lg font-extrabold text-white">SCHD</h3>
-            <span id="hdBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">ROTH IRA</span>
+  <!-- ==================== FULL-SCREEN PAGE: HOLDING DETAIL (MERGED VIEW) ==================== -->
+  <div id="holdingDetailModal" class="fixed inset-0 z-40 hidden bg-[#070B14] overflow-y-auto">
+    <div class="max-w-md mx-auto min-h-screen bg-[#0B1120] border-x border-[#1E293B]/70 flex flex-col">
+      <!-- Sticky Detail Header -->
+      <div class="sticky top-0 z-10 bg-[#0B1120]/95 backdrop-blur-md border-b border-[#1E293B] px-4 py-3 flex items-center justify-between gap-2">
+        <button id="btnCloseDetailModal" type="button" class="flex items-center gap-1 text-xs font-bold text-sky-400 hover:text-sky-300 px-2 py-1.5 rounded-xl bg-[#131C31] border border-[#1E293B] transition">
+          ← Back
+        </button>
+        <div class="text-center min-w-0 flex-1">
+          <div class="flex items-center justify-center gap-1.5">
+            <h3 id="hdTitle" class="text-base font-extrabold text-white truncate">SCHD</h3>
+            <span id="hdBadge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 flex-shrink-0">Combined</span>
           </div>
-          <p id="hdName" class="text-[11px] text-slate-400 mt-0.5">—</p>
+          <p id="hdName" class="text-[10px] text-slate-400 truncate mt-0.5">—</p>
         </div>
-        <button id="btnCloseDetailModal" type="button" class="text-slate-400 hover:text-white p-1">✕</button>
+        <button id="btnHdTrade" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl transition flex-shrink-0">
+          + Trade
+        </button>
       </div>
 
-      <!-- Calculated Position Summary (Weighted Avg Cost) -->
-      <div class="grid grid-cols-3 gap-2 text-center">
-        <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
-          <p class="text-[10px] text-slate-400">Shares / Par</p>
-          <p id="hdShares" class="text-xs font-extrabold text-white mt-0.5">0</p>
-        </div>
-        <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
-          <p class="text-[10px] text-slate-400">Wtd Avg Cost</p>
-          <p id="hdAvgCost" class="text-xs font-extrabold text-sky-400 mt-0.5">$0.00</p>
-        </div>
-        <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
-          <p class="text-[10px] text-slate-400">Market Value</p>
-          <p id="hdVal" class="text-xs font-extrabold text-emerald-400 mt-0.5">$0</p>
-        </div>
-      </div>
-
-      <!-- Quick Action Row -->
-      <div class="grid grid-cols-2 gap-2">
-        <button id="btnHdAddBuy" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition">+ Buy / DRIP</button>
-        <button id="btnHdAddSell" type="button" class="bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs py-2 rounded-xl transition">- Record Sell</button>
-      </div>
-
-      <!-- Stock Default Settings (DRIP + Optional Manual Override) -->
-      <form id="stockSettingsForm" class="bg-[#0B1120] border border-[#1E293B] rounded-2xl p-3 space-y-2.5">
+      <!-- Detail Body -->
+      <div class="p-4 space-y-4 pb-12">
         <input type="hidden" id="hdKey" />
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs font-bold text-white">Default DRIP for New Trades</p>
-            <p id="hdFeedSource" class="text-[10px] text-slate-400">Auto-populated from market-data.json</p>
-          </div>
-          <label class="ios-switch">
-            <input id="hdDefaultDrip" type="checkbox" />
-            <span class="ios-slider"></span>
-          </label>
-        </div>
-        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#1E293B]">
-          <div>
-            <label class="block text-[10px] text-slate-400 mb-0.5">Price ($)</label>
-            <input id="hdPrice" type="number" step="any" min="0" class="w-full bg-[#131C31] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
-          </div>
-          <div>
-            <label id="lblHdRate" class="block text-[10px] text-slate-400 mb-0.5">Ann Div ($)</label>
-            <input id="hdAnnualDiv" type="number" step="any" min="0" class="w-full bg-[#131C31] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
-          </div>
-          <div>
-            <label class="block text-[10px] text-slate-400 mb-0.5">Growth (%)</label>
-            <input id="hdGrowth" type="number" step="0.1" class="w-full bg-[#131C31] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
-          </div>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="block text-[10px] text-slate-400 mb-0.5">Frequency</label>
-            <select id="hdFreq" class="w-full bg-[#131C31] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white">
-              <option value="monthly">Monthly</option>
-              <option value="quarterly">Quarterly</option>
-              <option value="semiannual">Semi-Ann</option>
-              <option value="annual">Annual</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] text-slate-400 mb-0.5">Pay Months</label>
-            <input id="hdPayMonths" type="text" placeholder="3,6,9,12" class="w-full bg-[#131C31] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
-          </div>
-          <div>
-            <label class="block text-[10px] text-slate-400 mb-0.5">Pay Day</label>
-            <input id="hdPayDay" type="number" min="1" max="31" class="w-full bg-[#131C31] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
-          </div>
-        </div>
-        <div class="flex items-center justify-between pt-1">
-          <label class="flex items-center gap-1.5 text-[10px] text-slate-400 cursor-pointer">
-            <input id="hdManualLock" type="checkbox" class="accent-amber-400" />
-            Lock manual rate (ignore market-data.json)
-          </label>
-          <button type="submit" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-[11px]">Save</button>
-        </div>
-      </form>
+        <input type="hidden" id="hdSymbol" />
+        <input type="hidden" id="hdDefaultAccount" />
+        <input type="hidden" id="hdAssetType" />
 
-      <!-- Individual Transactions for this Holding -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Transactions (Tap to Edit)</h4>
-          <span id="hdRealizedPnL" class="text-[11px] font-semibold text-slate-400"></span>
+        <!-- Position Summary -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3">
+            <p class="text-[10px] text-slate-400 font-semibold">Shares / Par</p>
+            <p id="hdShares" class="text-sm font-extrabold text-white mt-0.5">0</p>
+          </div>
+          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3">
+            <p class="text-[10px] text-slate-400 font-semibold">Wtd Avg Cost</p>
+            <p id="hdAvgCost" class="text-sm font-extrabold text-sky-400 mt-0.5">$0.00</p>
+          </div>
+          <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-3">
+            <p class="text-[10px] text-slate-400 font-semibold">Market Value</p>
+            <p id="hdVal" class="text-sm font-extrabold text-emerald-400 mt-0.5">$0</p>
+          </div>
         </div>
-        <div id="hdTxList" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+
+        <!-- Performance & Returns -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4 space-y-3">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Performance &amp; Returns</h4>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">1Y Performance</p>
+              <p id="hdPerf1Y" class="text-sm font-extrabold text-white mt-0.5">—</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">5Y Performance</p>
+              <p id="hdPerf5Y" class="text-sm font-extrabold text-white mt-0.5">—</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">Total Contributions</p>
+              <p id="hdContrib" class="text-sm font-extrabold text-white mt-0.5">$0.00</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">Price Return (Unrealized)</p>
+              <p id="hdPriceReturn" class="text-sm font-extrabold text-white mt-0.5">$0.00</p>
+              <p id="hdPriceReturnPct" class="text-[10px] text-slate-400">0.00%</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">Total Actual Return</p>
+              <p id="hdActualReturn" class="text-sm font-extrabold text-emerald-400 mt-0.5">$0.00</p>
+              <p id="hdActualReturnPct" class="text-[10px] text-slate-400">Divs + Sold P&amp;L</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">Total Return (All-In)</p>
+              <p id="hdTotalReturn" class="text-sm font-extrabold text-emerald-400 mt-0.5">$0.00</p>
+              <p id="hdTotalReturnPct" class="text-[10px] text-slate-400">0.00%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dividend Profile -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4 space-y-3">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Dividend Profile</h4>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">All-Time Dividends</p>
+              <p id="hdAllTimeDivs" class="text-sm font-extrabold text-emerald-400 mt-0.5">$0.00</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">Est. Annual Dividends</p>
+              <p id="hdEstAnnualDivs" class="text-sm font-extrabold text-white mt-0.5">$0.00</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
+              <p class="text-[10px] text-slate-400">Yield</p>
+              <p id="hdYield" class="text-xs font-extrabold text-white mt-0.5">0.00%</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
+              <p class="text-[10px] text-slate-400">1Y Growth</p>
+              <p id="hdGrowth1Y" class="text-xs font-extrabold text-amber-400 mt-0.5">—</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
+              <p class="text-[10px] text-slate-400">5Y Growth</p>
+              <p id="hdGrowth5Y" class="text-xs font-extrabold text-amber-400 mt-0.5">—</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2 col-span-2">
+              <p class="text-[10px] text-slate-400">Frequency</p>
+              <p id="hdFrequency" class="text-xs font-extrabold text-sky-400 mt-0.5 capitalize">—</p>
+            </div>
+            <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-2">
+              <p class="text-[10px] text-slate-400">Payout Ratio</p>
+              <p id="hdPayoutRatio" class="text-xs font-extrabold text-white mt-0.5">N/A</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jump to Pre-Filtered Trade Ledger -->
+        <button id="btnHdViewLedger" type="button" class="w-full bg-[#131C31] hover:bg-slate-800 border border-[#1E293B] text-sky-400 font-bold text-xs py-3 rounded-2xl transition flex items-center justify-center gap-1.5">
+          View Trade History →
+        </button>
+
+        <!-- Collapsible Manual Rate & Dividend Settings (Minimized by default) -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl overflow-hidden">
+          <button id="btnToggleHdSettings" type="button" class="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-slate-300">
+            <span>Manual Rate &amp; Dividend Settings</span>
+            <span id="hdSettingsChevron" class="text-slate-400">▸</span>
+          </button>
+          <form id="stockSettingsForm" class="hidden px-4 pb-4 space-y-2.5 border-t border-[#1E293B] pt-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-white">Default DRIP for New Trades</p>
+                <p id="hdFeedSource" class="text-[10px] text-slate-400">Auto-populated from market-data.json</p>
+              </div>
+              <label class="ios-switch">
+                <input id="hdDefaultDrip" type="checkbox" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[#1E293B]">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Price ($)</label>
+                <input id="hdPrice" type="number" step="any" min="0" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label id="lblHdRate" class="block text-[10px] text-slate-400 mb-0.5">Ann Div ($)</label>
+                <input id="hdAnnualDiv" type="number" step="any" min="0" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Growth (%)</label>
+                <input id="hdGrowth" type="number" step="0.1" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Frequency</label>
+                <select id="hdFreq" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white">
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="semiannual">Semi-Ann</option>
+                  <option value="annual">Annual</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Pay Months</label>
+                <input id="hdPayMonths" type="text" placeholder="3,6,9,12" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">Pay Day</label>
+                <input id="hdPayDay" type="number" min="1" max="31" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-lg px-2 py-1.5 text-xs text-white" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <label class="flex items-center gap-1.5 text-[10px] text-slate-400 cursor-pointer">
+                <input id="hdManualLock" type="checkbox" class="accent-amber-400" />
+                Lock manual rate (ignore market-data.json)
+              </label>
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-[11px]">Save</button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </div>
@@ -2177,7 +2262,7 @@
         listEl.innerHTML = ranked.map((r, i) => {
           const pct = total > 0 ? (r.value / total) * 100 : 0;
           const color = ALLOC_PALETTE[i % ALLOC_PALETTE.length];
-          return '<div class="space-y-1">' +
+          return '<button type="button" data-opensym="' + escHtml(r.symbol) + '" class="alloc-item-btn w-full text-left space-y-1 hover:opacity-90 transition">' +
             '<div class="flex items-center justify-between text-xs">' +
               '<div class="flex items-center gap-2 min-w-0">' +
                 '<span class="text-[10px] font-bold text-slate-500 w-4">#' + (i + 1) + '</span>' +
@@ -2192,7 +2277,7 @@
               '</div>' +
             '</div>' +
             '<div class="w-full h-1.5 bg-[#0B1120] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:' + Math.min(100, pct) + '%;background:' + color + '"></div></div>' +
-          '</div>';
+          '</button>';
         }).join('');
       }
 
@@ -2276,7 +2361,8 @@
           if (state.assetFilter !== 'all' && tx.assetType !== state.assetFilter) return false;
           if (state.accountFilter !== 'All Accounts' && tx.account !== state.accountFilter) return false;
           return matchesSearch(tx);
-        })).reverse();
+        }));
+        if (state.sortBy !== 'dateAsc') txs.reverse();
         byId('ledgerSummaryText').textContent = txs.length + ' transaction' + (txs.length === 1 ? '' : 's');
         const allTxEl = byId('allTradesList');
         if (!txs.length) {
@@ -2378,10 +2464,13 @@
           const on = btn.dataset.txtype === type;
           let activeCls = 'bg-emerald-500 text-slate-950';
           if (type === 'sell') activeCls = 'bg-rose-500 text-white';
-          else if (type === 'drip') activeCls = 'bg-sky-500 text-slate-950';
           else if (type === 'opening') activeCls = 'bg-slate-600 text-white';
           btn.className = 'txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition ' + (on ? activeCls : 'text-slate-400');
         });
+        const isBuy = type === 'buy';
+        const isSell = type === 'sell';
+        byId('tDripRow').classList.toggle('hidden', !isBuy);
+        byId('btnSellMax').classList.toggle('hidden', !isSell);
         if (!state.tradeDripTouched) syncTradeDripDefault();
         updateTradePreview();
       }
@@ -2428,7 +2517,7 @@
         byId('editTradeId').value = editTx ? editTx.id : '';
         byId('tradeModalTitle').textContent = editTx ? ('Edit ' + editTx.symbol + ' Trade') : 'Add Trade';
         byId('btnDeleteTrade').classList.toggle('hidden', !editTx);
-
+        byId('btnTradeViewHolding').classList.toggle('hidden', !editTx);
         const acc = editTx ? editTx.account : (o.account || (state.accountFilter !== 'All Accounts' ? state.accountFilter : 'ROTH IRA'));
         const sym = editTx ? editTx.symbol : (o.symbol || '');
         const at = editTx ? editTx.assetType : (o.assetType || 'equity');
@@ -2452,12 +2541,12 @@
           byId('tBondMonths').value = '2,8';
           byId('tBondMaturity').value = '';
         }
-
-        setTradeTypeUI(editTx ? editTx.type : (o.type || 'buy'));
+        const uiType = editTx ? (editTx.type === 'drip' ? 'buy' : editTx.type) : (o.type === 'drip' ? 'buy' : (o.type || 'buy'));
+        setTradeTypeUI(uiType);
         syncTradeAssetUI();
         if (editTx) {
-          byId('tDrip').checked = Boolean(editTx.drip);
-          byId('tDripHint').textContent = 'Per-transaction DRIP setting';
+          byId('tDrip').checked = editTx.type === 'drip' || Boolean(editTx.drip);
+          byId('tDripHint').textContent = editTx.type === 'drip' ? 'Reinvested Dividend (DRIP)' : 'Per-transaction DRIP setting';
         } else {
           syncTradeDripDefault();
         }
@@ -2475,9 +2564,10 @@
         const price = Number(byId('tPrice').value) || 0;
         if (!symbol || shares <= 0) { showToast('Symbol and positive quantity are required', true); return; }
 
+        const isBuyAndDrip = state.tradeModalType === 'buy' && Boolean(byId('tDrip').checked);
         const txData = {
           date: byId('tDate').value || TODAY_STR,
-          type: state.tradeModalType,
+          type: isBuyAndDrip ? 'drip' : state.tradeModalType,
           account: account,
           symbol: symbol,
           assetType: assetType,
@@ -2488,69 +2578,134 @@
           note: byId('tNote').value.trim()
         };
 
-        const bondMeta = assetType === 'bond' ? {
-          annualDiv: Number(byId('tBondCoupon').value) || 0,
-          payMonths: parseMonthList(byId('tBondMonths').value, 'semiannual'),
-          frequency: 'semiannual',
-          maturity: byId('tBondMaturity').value.trim(),
-          growth: 0
-        } : null;
+        const metaOverrides = {};
+        if (assetType === 'bond') {
+          const cpn = parseNum(byId('tBondCoupon').value);
+          if (cpn > 0) metaOverrides.annualDiv = cpn;
+          metaOverrides.frequency = 'semiannual';
+          metaOverrides.payMonths = parseMonthList(byId('tBondMonths').value, 'semiannual');
+          metaOverrides.maturity = byId('tBondMaturity').value.trim();
+        }
 
         if (editId) {
           const idx = state.transactions.findIndex(t => t.id === editId);
           if (idx >= 0) {
-            state.transactions[idx] = normalizeTx({ ...state.transactions[idx], ...txData, id: editId });
-            if (bondMeta) {
-              const k = makePosKey(account, symbol);
-              state.stockSettings[k] = { ...(state.stockSettings[k] || {}), ...bondMeta };
-            }
-            rebuildHoldingsFromLedger();
+            state.transactions[idx] = normalizeTx({ ...state.transactions[idx], ...txData });
           }
+          const key = makePosKey(account, symbol);
+          if (state.stockSettings[key] && Object.keys(metaOverrides).length) {
+            state.stockSettings[key] = { ...state.stockSettings[key], ...metaOverrides };
+          }
+          rebuildHoldingsFromLedger();
           showToast('Updated ' + symbol + ' trade');
         } else {
-          addTransaction(txData, bondMeta);
-          showToast('Recorded ' + txData.type.toUpperCase() + ' for ' + symbol);
+          addTransaction(txData, metaOverrides);
+          showToast('Added ' + txData.type.toUpperCase() + ' for ' + symbol);
         }
 
         saveState(true);
         byId('tradeModal').classList.add('hidden');
         renderAll();
-        if (!byId('holdingDetailModal').classList.contains('hidden')) {
-          const openKey = byId('hdKey').value;
-          if (openKey) openHoldingDetail(openKey);
-        }
       }
 
-      function openHoldingDetail(key) {
-        const h = findHoldingByKey(key);
-        if (!h) return;
-        const isBond = h.assetType === 'bond';
+      function openHoldingDetail(keyOrSymbol) {
+        const raw = String(keyOrSymbol || '').trim();
+        const sym = raw.includes('::') ? raw.split('::')[1].toUpperCase() : raw.toUpperCase();
+        const matches = allHoldingsUnion().filter(h => h.symbol.toUpperCase() === sym);
+        if (!matches.length) return;
+
+        // Default account for +Trade & settings: largest active position by market value
+        const sortedMatches = matches.slice().sort((a, b) => holdingValue(b) - holdingValue(a));
+        const primary = sortedMatches[0];
+        const key = primary.key;
+        const isBond = primary.assetType === 'bond';
         const s = state.stockSettings[key] || {};
+        const mkt = !isBond ? getMarketRecord(sym) : null;
+
+        // Merge metrics across all accounts holding this ticker
+        const totalShares = matches.reduce((sum, h) => sum + (Number(h.shares) || 0), 0);
+        const totalVal = matches.reduce((sum, h) => sum + holdingValue(h), 0);
+        const totalCost = matches.reduce((sum, h) => sum + holdingCost(h), 0);
+        const totalRealized = matches.reduce((sum, h) => sum + (Number(h.realizedPnL) || 0), 0);
+        const totalAnnDiv = matches.reduce((sum, h) => sum + holdingAnnualIncome(h), 0);
+        const avgCost = totalShares > 0 ? (isBond ? (totalCost / totalShares) * 100 : (totalCost / totalShares)) : 0;
+
+        const symTxs = state.transactions.filter(t => t.symbol.toUpperCase() === sym);
+        const totalContrib = symTxs.reduce((sum, t) => {
+          if (t.type !== 'buy' && t.type !== 'opening') return sum;
+          const lot = t.assetType === 'bond' ? t.shares * (t.price / 100) : t.shares * t.price;
+          return sum + lot + (Number(t.fees) || 0);
+        }, 0);
+        const allTimeDivs = state.logs.filter(l => String(l.symbol || '').toUpperCase() === sym)
+          .reduce((sum, l) => sum + (Number(l.amount) || 0), 0);
+
+        const priceRet = totalVal - totalCost;
+        const priceRetPct = totalCost > 0 ? (priceRet / totalCost) * 100 : 0;
+        const actualRet = allTimeDivs + totalRealized;
+        const actualRetPct = totalContrib > 0 ? (actualRet / totalContrib) * 100 : 0;
+        const totalRet = priceRet + actualRet;
+        const totalRetPct = totalContrib > 0 ? (totalRet / totalContrib) * 100 : 0;
+        const yld = totalVal > 0 ? (totalAnnDiv / totalVal) * 100 : 0;
+
+        const fmtPct = (v) => (v == null || !isFinite(v)) ? '—' : ((v >= 0 ? '+' : '') + Number(v).toFixed(2) + '%');
+        const clsSign = (v) => v >= 0 ? 'text-emerald-400' : 'text-rose-400';
+
         byId('hdKey').value = key;
-        byId('hdTitle').textContent = h.symbol;
-        byId('hdBadge').textContent = h.account + (isBond ? ' · BOND' : '');
-        byId('hdName').textContent = h.name;
-        byId('hdShares').textContent = Number(h.shares).toLocaleString('en-US', { maximumFractionDigits: 4 });
-        byId('hdAvgCost').textContent = isBond ? h.costBasis.toFixed(2) : fmtMoneyExact(h.costBasis);
-        byId('hdVal').textContent = fmtMoney(holdingValue(h));
+        byId('hdSymbol').value = sym;
+        byId('hdDefaultAccount').value = primary.account;
+        byId('hdAssetType').value = primary.assetType;
 
-        byId('hdDefaultDrip').checked = Boolean(h.drip);
-        byId('hdFeedSource').textContent = h.fromMarketFeed ? 'Synced with market-data.json' : (isBond ? 'Fixed corporate bond schedule' : 'Manual rate (no feed match yet)');
+        byId('hdTitle').textContent = sym;
+        byId('hdBadge').textContent = (matches.length > 1 ? (matches.length + ' Accts') : primary.account) + (isBond ? ' · BOND' : '');
+        byId('hdName').textContent = primary.name;
+        byId('hdShares').textContent = Number(totalShares).toLocaleString('en-US', { maximumFractionDigits: 4 });
+        byId('hdAvgCost').textContent = isBond ? avgCost.toFixed(2) : fmtMoneyExact(avgCost);
+        byId('hdVal').textContent = fmtMoney(totalVal);
+
+        // Performance & Returns
+        const p1 = mkt && mkt.perf1Y != null ? mkt.perf1Y : null;
+        const p5 = mkt && mkt.perf5Y != null ? mkt.perf5Y : null;
+        byId('hdPerf1Y').textContent = fmtPct(p1);
+        byId('hdPerf1Y').className = 'text-sm font-extrabold mt-0.5 ' + (p1 == null ? 'text-slate-400' : clsSign(p1));
+        byId('hdPerf5Y').textContent = fmtPct(p5);
+        byId('hdPerf5Y').className = 'text-sm font-extrabold mt-0.5 ' + (p5 == null ? 'text-slate-400' : clsSign(p5));
+
+        byId('hdContrib').textContent = fmtMoneyExact(totalContrib);
+        byId('hdPriceReturn').textContent = fmtMoneyExact(priceRet);
+        byId('hdPriceReturn').className = 'text-sm font-extrabold mt-0.5 ' + clsSign(priceRet);
+        byId('hdPriceReturnPct').textContent = fmtPct(priceRetPct);
+
+        byId('hdActualReturn').textContent = fmtMoneyExact(actualRet);
+        byId('hdActualReturn').className = 'text-sm font-extrabold mt-0.5 ' + clsSign(actualRet);
+        byId('hdActualReturnPct').textContent = fmtPct(actualRetPct) + ' · Divs + Sold';
+
+        byId('hdTotalReturn').textContent = fmtMoneyExact(totalRet);
+        byId('hdTotalReturn').className = 'text-sm font-extrabold mt-0.5 ' + clsSign(totalRet);
+        byId('hdTotalReturnPct').textContent = fmtPct(totalRetPct);
+
+        // Dividend Profile
+        byId('hdAllTimeDivs').textContent = fmtMoneyExact(allTimeDivs);
+        byId('hdEstAnnualDivs').textContent = fmtMoneyExact(totalAnnDiv);
+        byId('hdYield').textContent = yld.toFixed(2) + '%';
+        byId('hdGrowth1Y').textContent = mkt && mkt.growth1Y != null ? fmtPct(mkt.growth1Y) : fmtPct(primary.growth);
+        byId('hdGrowth5Y').textContent = mkt && mkt.growth5Y != null ? fmtPct(mkt.growth5Y) : '—';
+        byId('hdFrequency').textContent = primary.frequency || 'quarterly';
+        byId('hdPayoutRatio').textContent = mkt && mkt.payoutRatio != null ? (Number(mkt.payoutRatio).toFixed(1) + '%') : 'N/A';
+
+        // Collapsed manual settings
+        byId('hdDefaultDrip').checked = Boolean(primary.drip);
+        byId('hdFeedSource').textContent = primary.fromMarketFeed ? 'Synced with market-data.json' : (isBond ? 'Fixed corporate bond schedule' : 'Manual rate (no feed match yet)');
         byId('lblHdRate').textContent = isBond ? 'Coupon (%)' : 'Ann Div ($)';
-        byId('hdPrice').value = h.price;
-        byId('hdAnnualDiv').value = h.annualDiv;
-        byId('hdGrowth').value = h.growth;
-        byId('hdFreq').value = h.frequency;
-        byId('hdPayMonths').value = (h.payMonths || []).join(',');
-        byId('hdPayDay').value = h.payDay;
+        byId('hdPrice').value = primary.price;
+        byId('hdAnnualDiv').value = primary.annualDiv;
+        byId('hdGrowth').value = primary.growth;
+        byId('hdFreq').value = primary.frequency;
+        byId('hdPayMonths').value = (primary.payMonths || []).join(',');
+        byId('hdPayDay').value = primary.payDay;
         byId('hdManualLock').checked = Boolean(s.manualOverride);
+        byId('stockSettingsForm').classList.add('hidden');
+        byId('hdSettingsChevron').textContent = '▸';
 
-        const pnlEl = byId('hdRealizedPnL');
-        pnlEl.textContent = h.realizedPnL !== 0 ? ('Realized P&L: ' + fmtMoneyExact(h.realizedPnL)) : '';
-        pnlEl.className = 'text-[11px] font-semibold ' + (h.realizedPnL >= 0 ? 'text-emerald-400' : 'text-rose-400');
-
-        const posTxs = sortTxChrono(state.transactions.filter(tx => makePosKey(tx.account, tx.symbol) === key)).reverse();
-        byId('hdTxList').innerHTML = posTxs.length ? posTxs.map(renderTxRowHtml).join('') : '<p class="text-xs text-slate-500">No trades.</p>';
         byId('holdingDetailModal').classList.remove('hidden');
       }
 
@@ -2974,6 +3129,10 @@
         onById('btnAllocIncome', 'click', () => { state.allocMode = 'income'; renderAllocations(); });
         onById('btnAllocValue', 'click', () => { state.allocMode = 'value'; renderAllocations(); });
         onById('chkGroupTicker', 'change', e => { state.groupByTicker = e.target.checked; renderAllocations(); });
+        onById('allocRankedList', 'click', e => {
+          const btn = e.target.closest('.alloc-item-btn');
+          if (btn) openHoldingDetail(btn.dataset.opensym);
+        });
 
         // Holdings & Ledger
         onById('btnViewPositions', 'click', () => { state.holdingsView = 'positions'; renderHoldingsAndLedger(); });
@@ -3014,6 +3173,22 @@
         // Trade Modal Events
         document.querySelectorAll('.txtype-btn').forEach(b => b.addEventListener('click', () => setTradeTypeUI(b.dataset.txtype)));
         onById('btnCloseTradeModal', 'click', () => byId('tradeModal').classList.add('hidden'));
+        onById('btnSellMax', 'click', () => {
+          const h = findHoldingByKey(makePosKey(byId('tAccount').value, byId('tSymbol').value));
+          if (h && h.shares > 0) {
+            byId('tShares').value = h.shares;
+            updateTradePreview();
+          } else {
+            showToast('No shares held in this account', true);
+          }
+        });
+        onById('btnTradeViewHolding', 'click', () => {
+          const sym = byId('tSymbol').value.trim().toUpperCase();
+          if (sym) {
+            byId('tradeModal').classList.add('hidden');
+            openHoldingDetail(sym);
+          }
+        });
         onById('tAssetType', 'change', syncTradeAssetUI);
         onById('tAccount', 'change', () => { if (!state.tradeDripTouched) syncTradeDripDefault(); });
         onById('tSymbol', 'input', () => {
@@ -3031,31 +3206,39 @@
           if (!id) return;
           openConfirm('Delete Trade?', 'Weighted Average Cost Basis will recalculate automatically.', () => {
             state.transactions = state.transactions.filter(t => t.id !== id);
-            rebuildHoldingsFromLedger(); saveState(true);
+            rebuildHoldingsFromLedger();
+            saveState(true);
             byId('tradeModal').classList.add('hidden');
             renderAll();
-            if (!byId('holdingDetailModal').classList.contains('hidden')) {
-              const k = byId('hdKey').value;
-              if (findHoldingByKey(k)) openHoldingDetail(k);
-              else byId('holdingDetailModal').classList.add('hidden');
-            }
-            showToast('Deleted transaction');
+            showToast('Deleted trade');
           });
         });
 
-        // Holding Detail & Settings Modal
+        // Holding Detail Full-Screen Page Events
         onById('btnCloseDetailModal', 'click', () => byId('holdingDetailModal').classList.add('hidden'));
-        onById('btnHdAddBuy', 'click', () => {
-          const h = findHoldingByKey(byId('hdKey').value);
-          if (h) openTradeModal({ account: h.account, symbol: h.symbol, assetType: h.assetType, type: 'buy' });
+        onById('btnHdTrade', 'click', () => {
+          openTradeModal({
+            account: byId('hdDefaultAccount').value,
+            symbol: byId('hdSymbol').value,
+            assetType: byId('hdAssetType').value,
+            type: 'buy'
+          });
         });
-        onById('btnHdAddSell', 'click', () => {
-          const h = findHoldingByKey(byId('hdKey').value);
-          if (h) openTradeModal({ account: h.account, symbol: h.symbol, assetType: h.assetType, type: 'sell' });
+        onById('btnHdViewLedger', 'click', () => {
+          const sym = byId('hdSymbol').value;
+          byId('holdingDetailModal').classList.add('hidden');
+          state.activeTab = 'holdings';
+          state.holdingsView = 'ledger';
+          state.searchQuery = sym;
+          state.sortBy = 'dateDesc';
+          if (byId('holdingSearch')) byId('holdingSearch').value = sym;
+          if (byId('holdingSort')) byId('holdingSort').value = 'dateDesc';
+          renderAll();
         });
-        onById('hdTxList', 'click', e => {
-          const btn = e.target.closest('.edit-tx-btn');
-          if (btn) openTradeModal({ txId: btn.dataset.txid });
+        onById('btnToggleHdSettings', 'click', () => {
+          const f = byId('stockSettingsForm');
+          f.classList.toggle('hidden');
+          byId('hdSettingsChevron').textContent = f.classList.contains('hidden') ? '▸' : '▾';
         });
         onById('stockSettingsForm', 'submit', e => {
           e.preventDefault();
