@@ -36,6 +36,14 @@ _nasdaq_lock = threading.Lock()
 _nasdaq_failures = 0
 _nasdaq_disabled = False
 MAX_WORKERS = 4
+
+
+def parse_us_date(val: Optional[str]) -> Optional[str]:
+    """Convert 'MM/DD/YYYY' or 'YYYY-MM-DD' into ISO 'YYYY-MM-DD'."""
+    if not val:
+        return None
+    s = str(val).strip()
+    if not s or s.upper() == "N/A":
         return None
     for fmt in ("%m/%d/%Y", "%Y-%m-%d"):
         try:
