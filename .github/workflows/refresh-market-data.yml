@@ -1,42 +1,42 @@
 name: Refresh Market Data
 
 on:
-schedule:
-# Runs weekly every Sunday at 23:00 UTC (3:00 PM PST / 4:00 PM PDT)
-- cron: '0 23 * * 0'
-workflow_dispatch:
+  schedule:
+    # Runs weekly every Sunday at 23:00 UTC (3:00 PM PST / 4:00 PM PDT)
+    - cron: '0 23 * * 0'
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-update-market-data:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repository
-uses: actions/checkout@v4
+  update-market-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Set up Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: '3.11'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-  - name: Install dependencies
-    run: |
-      python -m pip install --upgrade pip
-      pip install yfinance requests
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install yfinance requests
 
-  - name: Fetch latest prices and dividend schedules
-    run: python scripts/fetch_market_data.py
+      - name: Fetch latest prices and dividend schedules
+        run: python scripts/fetch_market_data.py
 
-  - name: Commit updated market-data.json
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      git add market-data.json
-      if git diff --staged --quiet; then
-        echo "No changes to market-data.json"
-      else
-        git commit -m "chore: refresh market-data.json"
-        git push
-      fi
+      - name: Commit updated market-data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-data.json
+          if git diff --staged --quiet; then
+            echo "No changes to market-data.json"
+          else
+            git commit -m "chore: refresh market-data.json"
+            git push
+          fi
