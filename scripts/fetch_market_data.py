@@ -2,15 +2,17 @@
 """
 DivPulse Market-Data Fetcher
 ----------------------------
-Reads tickers from market-data.json, fetches latest prices, 5-year dividend histories,
+Reads tickers from tickers.json, fetches latest prices, 5-year dividend histories,
 exact pay dates, and upcoming declared payouts using yfinance + Nasdaq's public
-dividend API, and writes a clean static tickers.json for GitHub Pages.
+dividend API, and writes a clean static market-data.json for GitHub Pages.
 """
 
 import json
 import math
 import statistics
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -29,13 +31,11 @@ NASDAQ_HEADERS = {
     "Referer": "https://www.nasdaq.com/",
 }
 
-
-def parse_us_date(val: Optional[str]) -> Optional[str]:
-    """Convert MM/DD/YYYY or YYYY-MM-DD strings into ISO YYYY-MM-DD."""
-    if not val:
-        return None
-    s = str(val).strip()
-    if not s or s.upper() in ("N/A", "--", "NONE"):
+# Thread-safe circuit breaker: if Nasdaq tarpits GitHub Actions IPs, skip it after 2 timeouts
+_nasdaq_lock = threading.Lock()
+_nasdaq_failures = 0
+_nasdaq_disabled = False
+MAX_WORKERS = 4
         return None
     for fmt in ("%m/%d/%Y", "%Y-%m-%d"):
         try:
@@ -57,18 +57,45 @@ def parse_money(val: Any) -> Optional[float]:
         return None
 
 
+def to_iso_date(val: Any) -> Optional[str]:
+    """Convert date, datetime, Unix epoch, or string values to YYYY-MM-DD."""
+    if val is None:
+        return None
+    if isinstance(val, datetime):
+        return val.strftime("%Y-%m-%d")
+    if isinstance(val, date):
+        return val.strftime("%Y-%m-%d")
+    if isinstance(val, (int, float)) and math.isfinite(val) and val > 0:
+        try:
+            return datetime.fromtimestamp(val, tz=timezone.utc).strftime("%Y-%m-%d")
+        except Exception:
+            return None
+    return parse_us_date(str(val))
+
+
 def fetch_nasdaq_dividends(symbol: str, asset_class: str) -> List[Dict[str, Any]]:
     """
     Fetch official ex-dividend dates, pay dates, and upcoming declared dividends
-    from Nasdaq's public dividend calendar endpoint.
+    from Nasdaq's public dividend calendar endpoint with a fast timeout and circuit breaker.
     """
+    global _nasdaq_failures, _nasdaq_disabled
+    with _nasdaq_lock:
+        if _nasdaq_disabled:
+            return []
+
     order = ["etf", "stocks"] if asset_class == "etf" else ["stocks", "etf"]
     for endpoint_cls in order:
+        with _nasdaq_lock:
+            if _nasdaq_disabled:
+                return []
         url = f"https://api.nasdaq.com/api/quote/{symbol}/dividends?assetclass={endpoint_cls}"
         try:
-            resp = requests.get(url, headers=NASDAQ_HEADERS, timeout=10)
+            # Fast connect/read timeout so blocked cloud IPs fail in seconds instead of hanging
+            resp = requests.get(url, headers=NASDAQ_HEADERS, timeout=(3.5, 4.5))
             if resp.status_code != 200:
                 continue
+            with _nasdaq_lock:
+                _nasdaq_failures = 0
             payload = resp.json()
             data = payload.get("data") or {}
             div_block = data.get("dividends") or {}
@@ -93,6 +120,13 @@ def fetch_nasdaq_dividends(symbol: str, asset_class: str) -> List[Dict[str, Any]
                 })
             if parsed:
                 return parsed
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+            with _nasdaq_lock:
+                _nasdaq_failures += 1
+                if _nasdaq_failures >= 2 and not _nasdaq_disabled:
+                    _nasdaq_disabled = True
+                    print("Notice: Nasdaq API timed out from runner IP; switching to Yahoo Finance only.", flush=True)
+            return []
         except Exception:
             continue
     return []
@@ -300,8 +334,89 @@ def compute_metrics(
     }
 
 
+def extract_price_from_info(info: Dict[str, Any]) -> Optional[float]:
+    """Read latest price from Ticker.info without calling deprecated Ticker.fast_info."""
+    for key in ("regularMarketPrice", "currentPrice", "navPrice", "previousClose", "regularMarketPreviousClose"):
+        val = info.get(key)
+        if val is not None:
+            try:
+                num = float(val)
+                if math.isfinite(num) and num > 0:
+                    return num
+            except (TypeError, ValueError):
+                continue
+    return None
+
+
+def enrich_from_yahoo_calendar(
+    tk: yf.Ticker,
+    info: Dict[str, Any],
+    merged_by_ex: Dict[str, Dict[str, Any]],
+    today_iso: str,
+) -> None:
+    """
+    Attach upcoming/recent ex-dividend and payment dates from Yahoo Finance
+    (Ticker.calendar + Ticker.info) so exact pay dates populate even if Nasdaq is blocked.
+    """
+    ex_iso = None
+    pay_iso = None
+
+    try:
+        cal = tk.calendar
+        if isinstance(cal, dict):
+            ex_iso = to_iso_date(cal.get("Ex-Dividend Date"))
+            pay_iso = to_iso_date(cal.get("Dividend Date"))
+    except Exception:
+        pass
+
+    if not ex_iso:
+        ex_iso = to_iso_date(info.get("exDividendDate"))
+    if not pay_iso:
+        pay_iso = to_iso_date(info.get("dividendDate"))
+
+    if not ex_iso:
+        return
+
+    # Only pair pay_iso with ex_iso when payDate falls reasonably after exDate (0-60 days)
+    valid_pay = None
+    if pay_iso:
+        try:
+            delta = (datetime.strptime(pay_iso, "%Y-%m-%d").date() - datetime.strptime(ex_iso, "%Y-%m-%d").date()).days
+            if 0 <= delta <= 60:
+                valid_pay = pay_iso
+        except ValueError:
+            valid_pay = None
+
+    if ex_iso in merged_by_ex:
+        if valid_pay and not merged_by_ex[ex_iso].get("payDate"):
+            merged_by_ex[ex_iso]["payDate"] = valid_pay
+        return
+
+    # If Yahoo reports an upcoming ex-date not yet in tk.dividends, estimate cash rate from lastDividendValue
+    if ex_iso >= today_iso:
+        est_amt = None
+        last_val = info.get("lastDividendValue")
+        if last_val is not None:
+            try:
+                v = float(last_val)
+                if math.isfinite(v) and v > 0:
+                    est_amt = v
+            except (TypeError, ValueError):
+                est_amt = None
+        if est_amt is None and merged_by_ex:
+            latest_key = max(merged_by_ex.keys())
+            est_amt = merged_by_ex[latest_key]["amount"]
+        if est_amt and est_amt > 0:
+            merged_by_ex[ex_iso] = {
+                "exDate": ex_iso,
+                "payDate": valid_pay,
+                "amount": round(float(est_amt), 6),
+                "isSpecial": False,
+            }
+
+
 def fetch_single_ticker(symbol: str, today_iso: str) -> Optional[Dict[str, Any]]:
-    """Fetch and merge yfinance + Nasdaq dividend data for one ticker."""
+    """Fetch and merge yfinance (+ optional Nasdaq) dividend data for one ticker."""
     tk = yf.Ticker(symbol)
     info: Dict[str, Any] = {}
     try:
@@ -309,15 +424,8 @@ def fetch_single_ticker(symbol: str, today_iso: str) -> Optional[Dict[str, Any]]
     except Exception:
         info = {}
 
-    # Latest closing price
-    price = None
-    try:
-        fi = tk.fast_info
-        if fi and fi.get("lastPrice"):
-            price = float(fi["lastPrice"])
-    except Exception:
-        price = None
-
+    # Latest closing price (using Ticker.info first, then 5d history fallback)
+    price = extract_price_from_info(info)
     if not price or not math.isfinite(price):
         try:
             hist = tk.history(period="5d")
@@ -351,7 +459,10 @@ def fetch_single_ticker(symbol: str, today_iso: str) -> Optional[Dict[str, Any]]
     except Exception:
         pass
 
-    # 2. Enrich with Nasdaq exact payDates + newly declared upcoming dividends
+    # 2. Enrich with Yahoo Finance calendar ex-date / pay-date
+    enrich_from_yahoo_calendar(tk, info, merged_by_ex, today_iso)
+
+    # 3. Enrich with Nasdaq exact payDates + newly declared upcoming dividends (auto-skips if blocked)
     nasdaq_rows = fetch_nasdaq_dividends(symbol, asset_class)
     for nr in nasdaq_rows:
         ex_iso = nr["exDate"]
@@ -360,7 +471,6 @@ def fetch_single_ticker(symbol: str, today_iso: str) -> Optional[Dict[str, Any]]
                 merged_by_ex[ex_iso]["payDate"] = nr["payDate"]
             if nr.get("isSpecial"):
                 merged_by_ex[ex_iso]["isSpecial"] = True
-            # Prefer Nasdaq exact unadjusted declared cash rate if present
             merged_by_ex[ex_iso]["amount"] = nr["amount"]
         else:
             merged_by_ex[ex_iso] = nr
@@ -399,41 +509,52 @@ def main() -> None:
     results: Dict[str, Any] = {}
     ok_count = 0
     fallback_count = 0
+    done_count = 0
+    total = len(tickers)
 
-    for idx, sym in enumerate(tickers, start=1):
+    print(f"Starting refresh for {total} tickers (workers={MAX_WORKERS})...", flush=True)
+
+    def worker(sym: str) -> Tuple[str, Optional[Dict[str, Any]], Optional[str]]:
         try:
-            record = fetch_single_ticker(sym, today_iso)
+            rec = fetch_single_ticker(sym, today_iso)
+            return sym, rec, None
+        except Exception as exc:
+            return sym, None, str(exc)
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {pool.submit(worker, sym): sym for sym in tickers}
+        for fut in as_completed(futures):
+            sym, record, err = fut.result()
+            done_count += 1
             if record:
                 results[sym] = record
                 ok_count += 1
-                print(f"[{idx}/{len(tickers)}] OK {sym}: ${record['price']} | ann=${record['annualRate']} | decl={len(record['declared'])}")
+                print(
+                    f"[{done_count}/{total}] OK {sym}: ${record['price']} | ann=${record['annualRate']} | decl={len(record['declared'])}",
+                    flush=True,
+                )
             elif sym in prev_map:
                 results[sym] = prev_map[sym]
                 fallback_count += 1
-                print(f"[{idx}/{len(tickers)}] FALLBACK {sym} (kept previous record)")
+                reason = err or "no price data"
+                print(f"[{done_count}/{total}] FALLBACK {sym} ({reason}) -> kept previous", flush=True)
             else:
-                print(f"[{idx}/{len(tickers)}] SKIP {sym} (no price data)")
-        except Exception as exc:
-            if sym in prev_map:
-                results[sym] = prev_map[sym]
-                fallback_count += 1
-                print(f"[{idx}/{len(tickers)}] ERROR {sym} ({exc}) -> kept previous")
-            else:
-                print(f"[{idx}/{len(tickers)}] ERROR {sym} ({exc})")
+                reason = err or "no price data"
+                print(f"[{done_count}/{total}] SKIP {sym} ({reason})", flush=True)
 
-        # Small polite delay to avoid rate limits
-        time.sleep(0.35)
+    # Sort alphabetically so git diffs stay clean
+    sorted_results = dict(sorted(results.items()))
 
     payload = {
         "schemaVersion": 1,
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "asOfDate": today_iso,
-        "tickerCount": len(results),
-        "tickers": results,
+        "tickerCount": len(sorted_results),
+        "tickers": sorted_results,
     }
 
     OUTPUT_FILE.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Done! Wrote {len(results)} tickers ({ok_count} fresh, {fallback_count} fallback) to {OUTPUT_FILE}")
+    print(f"Done! Wrote {len(sorted_results)} tickers ({ok_count} fresh, {fallback_count} fallback) to {OUTPUT_FILE}", flush=True)
 
 
 if __name__ == "__main__":
