@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T03:56:53Z",
+  "generatedAt": "2026-12-28T04:02:44Z",
   "asOfDate": "2026-12-28",
   "tickerCount": 108,
   "tickers": {
@@ -437,7 +437,7 @@
       "annualRate": 3.252,
       "ttmRate": 3.192,
       "growth1Y": 3.91,
-      "growth3Y": 3.11,
+      "growth3Y": 3.03,
       "payMonths": [
         1,
         2,
@@ -1127,8 +1127,8 @@
       "paymentsPerYear": 4,
       "annualRate": 7.16,
       "ttmRate": 7.07,
-      "growth1Y": 5.21,
-      "growth3Y": 3.86,
+      "growth1Y": 38.63,
+      "growth3Y": 3.11,
       "payMonths": [
         2,
         5,
@@ -1277,7 +1277,7 @@
       "paymentsPerYear": 4,
       "annualRate": 1.92,
       "ttmRate": 1.92,
-      "growth1Y": 33.33,
+      "growth1Y": 0.0,
       "growth3Y": 0.0,
       "payMonths": [
         3,
@@ -1426,9 +1426,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.88,
-      "ttmRate": 2.6,
-      "growth1Y": 10.17,
-      "growth3Y": 10.92,
+      "ttmRate": 2.67,
+      "growth1Y": 10.33,
+      "growth3Y": 11.91,
       "payMonths": [
         1,
         4,
@@ -2615,7 +2615,7 @@
       "annualRate": 3.72,
       "ttmRate": 3.45,
       "growth1Y": 8.49,
-      "growth3Y": -9.21,
+      "growth3Y": -4.09,
       "payMonths": [
         3,
         5,
@@ -3633,7 +3633,7 @@
       "annualRate": 6.48,
       "ttmRate": 6.48,
       "growth1Y": 0.0,
-      "growth3Y": 8.67,
+      "growth3Y": 6.8,
       "payMonths": [
         2,
         5,
@@ -3780,139 +3780,138 @@
       "price": 79.43,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 1.494,
-      "ttmRate": 1.494,
-      "growth1Y": 8.1,
-      "growth3Y": 16.45,
+      "annualRate": 1.576,
+      "ttmRate": 1.576,
+      "growth1Y": 8.61,
+      "growth3Y": 6.19,
       "payMonths": [
         3,
         6,
         9,
         12
       ],
-      "payDay": 29,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-15",
-          "payDate": "2026-12-29",
-          "amount": 0.529,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 20,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2022-03-24",
-          "payDate": "2022-04-07",
+          "payDate": "2022-03-29",
           "amount": 0.262,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-09",
-          "payDate": "2022-06-23",
+          "payDate": "2022-06-14",
           "amount": 0.235,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-26",
-          "payDate": "2022-10-10",
+          "payDate": "2022-10-01",
           "amount": 0.342,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-13",
-          "payDate": "2022-12-27",
+          "payDate": "2022-12-18",
           "amount": 0.329,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-23",
-          "payDate": "2023-04-06",
+          "payDate": "2023-03-28",
           "amount": 0.298,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-07",
-          "payDate": "2023-06-21",
+          "payDate": "2023-06-12",
           "amount": 0.26,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-26",
-          "payDate": "2023-10-10",
+          "payDate": "2023-10-01",
           "amount": 0.388,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-20",
-          "payDate": "2024-01-03",
+          "payDate": "2023-12-25",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-21",
-          "payDate": "2024-04-04",
+          "payDate": "2024-03-26",
           "amount": 0.311,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-11",
-          "payDate": "2024-06-25",
+          "payDate": "2024-06-16",
           "amount": 0.293,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-25",
-          "payDate": "2024-10-09",
+          "payDate": "2024-09-30",
           "amount": 0.403,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-17",
-          "payDate": "2024-12-31",
+          "payDate": "2024-12-22",
           "amount": 0.378,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-18",
-          "payDate": "2025-04-01",
+          "payDate": "2025-03-23",
           "amount": 0.311,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-16",
-          "payDate": "2025-06-30",
+          "payDate": "2025-06-21",
           "amount": 0.324,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-16",
-          "payDate": "2025-09-30",
+          "payDate": "2025-09-21",
           "amount": 0.369,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-16",
-          "payDate": "2025-12-30",
+          "payDate": "2025-12-21",
           "amount": 0.447,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-17",
-          "payDate": "2026-03-31",
+          "payDate": "2026-03-22",
           "amount": 0.331,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-15",
-          "payDate": "2026-06-29",
+          "payDate": "2026-06-20",
           "amount": 0.331,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-15",
-          "payDate": "2026-09-29",
+          "payDate": "2026-09-20",
           "amount": 0.385,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-15",
+          "payDate": "2026-12-20",
+          "amount": 0.529,
           "isSpecial": false
         }
       ]
@@ -3924,10 +3923,407 @@
       "price": 504.53,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 7.155,
-      "ttmRate": 7.155,
-      "growth1Y": 1.36,
-      "growth3Y": -1.79,
+      "annualRate": 7.249,
+      "ttmRate": 7.249,
+      "growth1Y": 5.36,
+      "growth3Y": 2.13,
+      "payMonths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "payDay": 23,
+      "typicalExToPayLag": 5,
+      "declared": [],
+      "divHistory": [
+        {
+          "exDate": "2021-12-17",
+          "payDate": "2021-12-22",
+          "amount": 0.662,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-01-21",
+          "payDate": "2022-01-26",
+          "amount": 0.258,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-02-18",
+          "payDate": "2022-02-23",
+          "amount": 0.519,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-03-18",
+          "payDate": "2022-03-23",
+          "amount": 0.772,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-04-14",
+          "payDate": "2022-04-19",
+          "amount": 0.126,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-05-20",
+          "payDate": "2022-05-25",
+          "amount": 0.745,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-06-17",
+          "payDate": "2022-06-22",
+          "amount": 0.692,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-07-15",
+          "payDate": "2022-07-20",
+          "amount": 0.128,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-08-19",
+          "payDate": "2022-08-24",
+          "amount": 0.656,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-09-16",
+          "payDate": "2022-09-21",
+          "amount": 0.823,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-10-21",
+          "payDate": "2022-10-26",
+          "amount": 0.182,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-11-18",
+          "payDate": "2022-11-23",
+          "amount": 0.681,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-12-16",
+          "payDate": "2022-12-21",
+          "amount": 0.75,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-01-20",
+          "payDate": "2023-01-25",
+          "amount": 0.28,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-02-17",
+          "payDate": "2023-02-22",
+          "amount": 0.552,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-03-17",
+          "payDate": "2023-03-22",
+          "amount": 0.858,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-04-21",
+          "payDate": "2023-04-26",
+          "amount": 0.184,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-05-19",
+          "payDate": "2023-05-24",
+          "amount": 0.726,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-06-16",
+          "payDate": "2023-06-21",
+          "amount": 0.776,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-07-21",
+          "payDate": "2023-07-26",
+          "amount": 0.268,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-08-18",
+          "payDate": "2023-08-23",
+          "amount": 0.51,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-09-15",
+          "payDate": "2023-09-20",
+          "amount": 0.923,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-10-20",
+          "payDate": "2023-10-25",
+          "amount": 0.187,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-11-17",
+          "payDate": "2023-11-22",
+          "amount": 0.707,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-12-15",
+          "payDate": "2023-12-20",
+          "amount": 0.833,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-01-19",
+          "payDate": "2024-01-24",
+          "amount": 0.213,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-02-16",
+          "payDate": "2024-02-21",
+          "amount": 0.612,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-03-15",
+          "payDate": "2024-03-20",
+          "amount": 0.933,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-04-19",
+          "payDate": "2024-04-24",
+          "amount": 0.198,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-05-17",
+          "payDate": "2024-05-22",
+          "amount": 0.594,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-06-21",
+          "payDate": "2024-06-26",
+          "amount": 0.874,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-07-19",
+          "payDate": "2024-07-24",
+          "amount": 0.194,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-08-16",
+          "payDate": "2024-08-21",
+          "amount": 0.327,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-09-20",
+          "payDate": "2024-09-25",
+          "amount": 1.248,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-10-18",
+          "payDate": "2024-10-23",
+          "amount": 0.149,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-11-15",
+          "payDate": "2024-11-20",
+          "amount": 0.266,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-12-20",
+          "payDate": "2024-12-25",
+          "amount": 1.223,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-01-17",
+          "payDate": "2025-01-22",
+          "amount": 0.162,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-02-21",
+          "payDate": "2025-02-26",
+          "amount": 0.659,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-03-21",
+          "payDate": "2025-03-26",
+          "amount": 0.801,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-04-17",
+          "payDate": "2025-04-22",
+          "amount": 0.197,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-05-16",
+          "payDate": "2025-05-21",
+          "amount": 0.322,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-06-20",
+          "payDate": "2025-06-25",
+          "amount": 1.199,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-07-18",
+          "payDate": "2025-07-23",
+          "amount": 0.181,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-08-15",
+          "payDate": "2025-08-20",
+          "amount": 0.266,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-09-19",
+          "payDate": "2025-09-24",
+          "amount": 1.318,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-10-17",
+          "payDate": "2025-10-22",
+          "amount": 0.155,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-11-21",
+          "payDate": "2025-11-26",
+          "amount": 0.576,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-12-19",
+          "payDate": "2025-12-24",
+          "amount": 1.044,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-01-16",
+          "payDate": "2026-01-21",
+          "amount": 0.179,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-02-20",
+          "payDate": "2026-02-25",
+          "amount": 0.613,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-03-20",
+          "payDate": "2026-03-25",
+          "amount": 0.994,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-04-17",
+          "payDate": "2026-04-22",
+          "amount": 0.206,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-05-15",
+          "payDate": "2026-05-20",
+          "amount": 0.276,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-06-18",
+          "payDate": "2026-06-23",
+          "amount": 1.405,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-07-17",
+          "payDate": "2026-07-22",
+          "amount": 0.149,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-08-21",
+          "payDate": "2026-08-26",
+          "amount": 0.437,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-09-18",
+          "payDate": "2026-09-23",
+          "amount": 1.192,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-10-16",
+          "payDate": "2026-10-21",
+          "amount": 0.114,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-11-20",
+          "payDate": "2026-11-25",
+          "amount": 0.546,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-18",
+          "payDate": "2026-12-23",
+          "amount": 1.138,
+          "isSpecial": false
+        }
+      ]
+    },
+    "DIVO": {
+      "symbol": "DIVO",
+      "name": "Amplify CWP Enhanced Dividend I",
+      "assetClass": "etf",
+      "price": 45.5,
+      "frequency": "monthly",
+      "paymentsPerYear": 12,
+      "annualRate": 2.993,
+      "ttmRate": 2.993,
+      "growth1Y": 44.1,
+      "growth3Y": 20.56,
       "payMonths": [
         1,
         2,
@@ -3943,764 +4339,366 @@
         12
       ],
       "payDay": 4,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-18",
-          "payDate": "2027-01-01",
-          "amount": 1.138,
-          "isSpecial": false
-        }
-      ],
-      "divHistory": [
-        {
-          "exDate": "2021-12-17",
-          "payDate": "2021-12-31",
-          "amount": 0.662,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-01-21",
-          "payDate": "2022-02-04",
-          "amount": 0.258,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-02-18",
-          "payDate": "2022-03-04",
-          "amount": 0.519,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-03-18",
-          "payDate": "2022-04-01",
-          "amount": 0.772,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-04-14",
-          "payDate": "2022-04-28",
-          "amount": 0.126,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-05-20",
-          "payDate": "2022-06-03",
-          "amount": 0.745,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-06-17",
-          "payDate": "2022-07-01",
-          "amount": 0.692,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-07-15",
-          "payDate": "2022-07-29",
-          "amount": 0.128,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-08-19",
-          "payDate": "2022-09-02",
-          "amount": 0.656,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-09-16",
-          "payDate": "2022-09-30",
-          "amount": 0.823,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-10-21",
-          "payDate": "2022-11-04",
-          "amount": 0.182,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-11-18",
-          "payDate": "2022-12-02",
-          "amount": 0.681,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2022-12-16",
-          "payDate": "2022-12-30",
-          "amount": 0.75,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-01-20",
-          "payDate": "2023-02-03",
-          "amount": 0.28,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-02-17",
-          "payDate": "2023-03-03",
-          "amount": 0.552,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-03-17",
-          "payDate": "2023-03-31",
-          "amount": 0.858,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-04-21",
-          "payDate": "2023-05-05",
-          "amount": 0.184,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-05-19",
-          "payDate": "2023-06-02",
-          "amount": 0.726,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-06-16",
-          "payDate": "2023-06-30",
-          "amount": 0.776,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-07-21",
-          "payDate": "2023-08-04",
-          "amount": 0.268,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-08-18",
-          "payDate": "2023-09-01",
-          "amount": 0.51,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-09-15",
-          "payDate": "2023-09-29",
-          "amount": 0.923,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-10-20",
-          "payDate": "2023-11-03",
-          "amount": 0.187,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-11-17",
-          "payDate": "2023-12-01",
-          "amount": 0.707,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2023-12-15",
-          "payDate": "2023-12-29",
-          "amount": 0.833,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-01-19",
-          "payDate": "2024-02-02",
-          "amount": 0.213,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-02-16",
-          "payDate": "2024-03-01",
-          "amount": 0.612,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-03-15",
-          "payDate": "2024-03-29",
-          "amount": 0.933,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-04-19",
-          "payDate": "2024-05-03",
-          "amount": 0.198,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-05-17",
-          "payDate": "2024-05-31",
-          "amount": 0.594,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-06-21",
-          "payDate": "2024-07-05",
-          "amount": 0.874,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-07-19",
-          "payDate": "2024-08-02",
-          "amount": 0.194,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-08-16",
-          "payDate": "2024-08-30",
-          "amount": 0.327,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-09-20",
-          "payDate": "2024-10-04",
-          "amount": 1.248,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-10-18",
-          "payDate": "2024-11-01",
-          "amount": 0.149,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-11-15",
-          "payDate": "2024-11-29",
-          "amount": 0.266,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2024-12-20",
-          "payDate": "2025-01-03",
-          "amount": 1.223,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-01-17",
-          "payDate": "2025-01-31",
-          "amount": 0.162,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-02-21",
-          "payDate": "2025-03-07",
-          "amount": 0.659,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-03-21",
-          "payDate": "2025-04-04",
-          "amount": 0.801,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-04-17",
-          "payDate": "2025-05-01",
-          "amount": 0.197,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-05-16",
-          "payDate": "2025-05-30",
-          "amount": 0.322,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-06-20",
-          "payDate": "2025-07-04",
-          "amount": 1.199,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-07-18",
-          "payDate": "2025-08-01",
-          "amount": 0.181,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-08-15",
-          "payDate": "2025-08-29",
-          "amount": 0.266,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-09-19",
-          "payDate": "2025-10-03",
-          "amount": 1.318,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-10-17",
-          "payDate": "2025-10-31",
-          "amount": 0.155,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-11-21",
-          "payDate": "2025-12-05",
-          "amount": 0.576,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2025-12-19",
-          "payDate": "2026-01-02",
-          "amount": 1.044,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-01-16",
-          "payDate": "2026-01-30",
-          "amount": 0.179,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-02-20",
-          "payDate": "2026-03-06",
-          "amount": 0.613,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-03-20",
-          "payDate": "2026-04-03",
-          "amount": 0.994,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-04-17",
-          "payDate": "2026-05-01",
-          "amount": 0.206,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-05-15",
-          "payDate": "2026-05-29",
-          "amount": 0.276,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-06-18",
-          "payDate": "2026-07-02",
-          "amount": 1.405,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-07-17",
-          "payDate": "2026-07-31",
-          "amount": 0.149,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-08-21",
-          "payDate": "2026-09-04",
-          "amount": 0.437,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-09-18",
-          "payDate": "2026-10-02",
-          "amount": 1.192,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-10-16",
-          "payDate": "2026-10-30",
-          "amount": 0.114,
-          "isSpecial": false
-        },
-        {
-          "exDate": "2026-11-20",
-          "payDate": "2026-12-04",
-          "amount": 0.546,
-          "isSpecial": false
-        }
-      ]
-    },
-    "DIVO": {
-      "symbol": "DIVO",
-      "name": "Amplify CWP Enhanced Dividend I",
-      "assetClass": "etf",
-      "price": 45.5,
-      "frequency": "monthly",
-      "paymentsPerYear": 12,
-      "annualRate": 2.993,
-      "ttmRate": 2.993,
-      "growth1Y": 44.1,
-      "growth3Y": 20.61,
-      "payMonths": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "payDay": 12,
-      "typicalExToPayLag": 14,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-29",
-          "payDate": "2022-01-12",
+          "payDate": "2022-01-03",
           "amount": 0.153,
           "isSpecial": false
         },
         {
           "exDate": "2022-01-27",
-          "payDate": "2022-02-10",
+          "payDate": "2022-02-01",
           "amount": 0.145,
           "isSpecial": false
         },
         {
           "exDate": "2022-02-24",
-          "payDate": "2022-03-10",
+          "payDate": "2022-03-01",
           "amount": 0.145,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-29",
-          "payDate": "2022-04-12",
+          "payDate": "2022-04-03",
           "amount": 0.151,
           "isSpecial": false
         },
         {
           "exDate": "2022-04-27",
-          "payDate": "2022-05-11",
+          "payDate": "2022-05-02",
           "amount": 0.147,
           "isSpecial": false
         },
         {
           "exDate": "2022-05-26",
-          "payDate": "2022-06-09",
+          "payDate": "2022-05-31",
           "amount": 0.141,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-28",
-          "payDate": "2022-07-12",
+          "payDate": "2022-07-03",
           "amount": 0.137,
           "isSpecial": false
         },
         {
           "exDate": "2022-07-27",
-          "payDate": "2022-08-10",
+          "payDate": "2022-08-01",
           "amount": 0.138,
           "isSpecial": false
         },
         {
           "exDate": "2022-08-29",
-          "payDate": "2022-09-12",
+          "payDate": "2022-09-03",
           "amount": 0.144,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-28",
-          "payDate": "2022-10-12",
+          "payDate": "2022-10-03",
           "amount": 0.13,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-27",
-          "payDate": "2022-11-10",
+          "payDate": "2022-11-01",
           "amount": 0.139,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-28",
-          "payDate": "2022-12-12",
+          "payDate": "2022-12-03",
           "amount": 0.147,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-28",
-          "payDate": "2023-01-11",
+          "payDate": "2023-01-02",
           "amount": 0.144,
           "isSpecial": false
         },
         {
           "exDate": "2023-01-27",
-          "payDate": "2023-02-10",
+          "payDate": "2023-02-01",
           "amount": 0.144,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-24",
-          "payDate": "2023-03-10",
+          "payDate": "2023-03-01",
           "amount": 0.141,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-29",
-          "payDate": "2023-04-12",
+          "payDate": "2023-04-03",
           "amount": 0.139,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-26",
-          "payDate": "2023-05-10",
+          "payDate": "2023-05-01",
           "amount": 0.145,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-26",
-          "payDate": "2023-06-09",
+          "payDate": "2023-05-31",
           "amount": 0.139,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-28",
-          "payDate": "2023-07-12",
+          "payDate": "2023-07-03",
           "amount": 0.142,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-27",
-          "payDate": "2023-08-10",
+          "payDate": "2023-08-01",
           "amount": 0.148,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-29",
-          "payDate": "2023-09-12",
+          "payDate": "2023-09-03",
           "amount": 0.143,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-27",
-          "payDate": "2023-10-11",
+          "payDate": "2023-10-02",
           "amount": 0.141,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-27",
-          "payDate": "2023-11-10",
+          "payDate": "2023-11-01",
           "amount": 0.138,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-28",
-          "payDate": "2023-12-12",
+          "payDate": "2023-12-03",
           "amount": 0.142,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-27",
-          "payDate": "2024-01-10",
+          "payDate": "2024-01-01",
           "amount": 0.146,
           "isSpecial": false
         },
         {
           "exDate": "2024-01-29",
-          "payDate": "2024-02-12",
+          "payDate": "2024-02-03",
           "amount": 0.149,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-27",
-          "payDate": "2024-03-12",
+          "payDate": "2024-03-03",
           "amount": 0.152,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-26",
-          "payDate": "2024-04-09",
+          "payDate": "2024-03-31",
           "amount": 0.155,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-26",
-          "payDate": "2024-05-10",
+          "payDate": "2024-05-01",
           "amount": 0.153,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-30",
-          "payDate": "2024-06-13",
+          "payDate": "2024-06-04",
           "amount": 0.154,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-27",
-          "payDate": "2024-07-11",
+          "payDate": "2024-07-02",
           "amount": 0.156,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-30",
-          "payDate": "2024-08-13",
+          "payDate": "2024-08-04",
           "amount": 0.158,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-29",
-          "payDate": "2024-09-12",
+          "payDate": "2024-09-03",
           "amount": 0.161,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-27",
-          "payDate": "2024-10-11",
+          "payDate": "2024-10-02",
           "amount": 0.163,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-30",
-          "payDate": "2024-11-13",
+          "payDate": "2024-11-04",
           "amount": 0.164,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-27",
-          "payDate": "2024-12-11",
+          "payDate": "2024-12-02",
           "amount": 0.171,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-30",
-          "payDate": "2025-01-13",
+          "payDate": "2025-01-04",
           "amount": 0.165,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-30",
-          "payDate": "2025-02-13",
+          "payDate": "2025-02-04",
           "amount": 0.169,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-27",
-          "payDate": "2025-03-13",
+          "payDate": "2025-03-04",
           "amount": 0.167,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-28",
-          "payDate": "2025-04-11",
+          "payDate": "2025-04-02",
           "amount": 0.165,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-29",
-          "payDate": "2025-05-13",
+          "payDate": "2025-05-04",
           "amount": 0.158,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-29",
-          "payDate": "2025-06-12",
+          "payDate": "2025-06-03",
           "amount": 0.165,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-27",
-          "payDate": "2025-07-11",
+          "payDate": "2025-07-02",
           "amount": 0.168,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-30",
-          "payDate": "2025-08-13",
+          "payDate": "2025-08-04",
           "amount": 0.172,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-28",
-          "payDate": "2025-09-11",
+          "payDate": "2025-09-02",
           "amount": 0.175,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-29",
-          "payDate": "2025-10-13",
+          "payDate": "2025-10-04",
           "amount": 0.177,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-30",
-          "payDate": "2025-11-13",
+          "payDate": "2025-11-04",
           "amount": 0.182,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-26",
-          "payDate": "2025-12-10",
+          "payDate": "2025-12-01",
           "amount": 0.214,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-30",
-          "payDate": "2026-01-13",
+          "payDate": "2026-01-04",
           "amount": 0.953,
           "isSpecial": false
         },
         {
           "exDate": "2026-01-29",
-          "payDate": "2026-02-12",
+          "payDate": "2026-02-03",
           "amount": 0.183,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-26",
-          "payDate": "2026-03-12",
+          "payDate": "2026-03-03",
           "amount": 0.186,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-30",
-          "payDate": "2026-04-13",
+          "payDate": "2026-04-04",
           "amount": 0.179,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-29",
-          "payDate": "2026-05-13",
+          "payDate": "2026-05-04",
           "amount": 0.181,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-28",
-          "payDate": "2026-06-11",
+          "payDate": "2026-06-02",
           "amount": 0.184,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-29",
-          "payDate": "2026-07-13",
+          "payDate": "2026-07-04",
           "amount": 0.183,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-30",
-          "payDate": "2026-08-13",
+          "payDate": "2026-08-04",
           "amount": 0.188,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-28",
-          "payDate": "2026-09-11",
+          "payDate": "2026-09-02",
           "amount": 0.195,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-29",
-          "payDate": "2026-10-13",
+          "payDate": "2026-10-04",
           "amount": 0.189,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-29",
-          "payDate": "2026-11-12",
+          "payDate": "2026-11-03",
           "amount": 0.191,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-27",
-          "payDate": "2026-12-11",
+          "payDate": "2026-12-02",
           "amount": 0.181,
           "isSpecial": false
         }
@@ -5428,137 +5426,137 @@
       "price": 60.3,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 1.714,
-      "ttmRate": 1.714,
-      "growth1Y": -0.46,
-      "growth3Y": -1.2,
+      "annualRate": 1.321,
+      "ttmRate": 1.321,
+      "growth1Y": -19.25,
+      "growth3Y": -6.03,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        3,
+        6,
+        9,
+        12
       ],
-      "payDay": 2,
-      "typicalExToPayLag": 14,
+      "payDay": 24,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-17",
-          "payDate": "2021-12-31",
+          "payDate": "2021-12-22",
           "amount": 0.207,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-18",
-          "payDate": "2022-04-01",
+          "payDate": "2022-03-23",
           "amount": 0.339,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-17",
-          "payDate": "2022-07-01",
+          "payDate": "2022-06-22",
           "amount": 0.376,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-16",
-          "payDate": "2022-09-30",
+          "payDate": "2022-09-21",
           "amount": 0.383,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-16",
-          "payDate": "2022-12-30",
+          "payDate": "2022-12-21",
           "amount": 0.185,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-17",
-          "payDate": "2023-03-31",
+          "payDate": "2023-03-22",
           "amount": 0.504,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-16",
-          "payDate": "2023-06-30",
+          "payDate": "2023-06-21",
           "amount": 0.361,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-15",
-          "payDate": "2023-09-29",
+          "payDate": "2023-09-20",
           "amount": 0.307,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-15",
-          "payDate": "2023-12-29",
+          "payDate": "2023-12-20",
           "amount": 0.42,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-15",
-          "payDate": "2024-03-29",
+          "payDate": "2024-03-20",
           "amount": 0.372,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-21",
-          "payDate": "2024-07-05",
+          "payDate": "2024-06-26",
           "amount": 0.319,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-20",
-          "payDate": "2024-10-04",
+          "payDate": "2024-09-25",
           "amount": 0.3,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-20",
-          "payDate": "2025-01-03",
+          "payDate": "2024-12-25",
           "amount": 0.479,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-21",
-          "payDate": "2025-04-04",
+          "payDate": "2025-03-26",
           "amount": 0.419,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-20",
-          "payDate": "2025-07-04",
+          "payDate": "2025-06-25",
           "amount": 0.447,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-19",
-          "payDate": "2025-10-03",
+          "payDate": "2025-09-24",
           "amount": 0.377,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-19",
-          "payDate": "2026-01-02",
+          "payDate": "2025-12-24",
           "amount": 0.393,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-20",
-          "payDate": "2026-04-03",
+          "payDate": "2026-03-25",
           "amount": 0.44,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-18",
-          "payDate": "2026-07-02",
+          "payDate": "2026-06-23",
           "amount": 0.519,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-18",
-          "payDate": "2026-10-02",
+          "payDate": "2026-09-23",
           "amount": 0.362,
           "isSpecial": false
         }
@@ -5571,85 +5569,84 @@
       "price": 28.63,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 2.73,
-      "ttmRate": 2.73,
-      "growth1Y": 42.19,
-      "growth3Y": 42.19,
+      "annualRate": 2.727,
+      "ttmRate": 2.727,
+      "growth1Y": 34.27,
+      "growth3Y": 34.27,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        3,
+        6,
+        9,
+        12
       ],
-      "payDay": 2,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-18",
-          "payDate": "2027-01-01",
-          "amount": 0.616,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 23,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2024-06-21",
-          "payDate": "2024-07-05",
+          "payDate": "2024-06-26",
           "amount": 0.451,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-20",
-          "payDate": "2024-10-04",
+          "payDate": "2024-09-25",
           "amount": 0.496,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-20",
-          "payDate": "2025-01-03",
+          "payDate": "2024-12-25",
           "amount": 0.508,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-21",
-          "payDate": "2025-04-04",
+          "payDate": "2025-03-26",
           "amount": 0.6,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-20",
-          "payDate": "2025-07-04",
+          "payDate": "2025-06-25",
           "amount": 0.52,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-19",
-          "payDate": "2025-10-03",
+          "payDate": "2025-09-24",
           "amount": 0.292,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-19",
-          "payDate": "2026-01-02",
+          "payDate": "2025-12-24",
           "amount": 0.619,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-20",
-          "payDate": "2026-04-03",
+          "payDate": "2026-03-25",
           "amount": 0.824,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-18",
-          "payDate": "2026-07-02",
+          "payDate": "2026-06-23",
           "amount": 0.732,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-18",
-          "payDate": "2026-10-02",
+          "payDate": "2026-09-23",
           "amount": 0.555,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-18",
+          "payDate": "2026-12-23",
+          "amount": 0.616,
           "isSpecial": false
         }
       ]
@@ -5664,47 +5661,47 @@
       "annualRate": 0.357,
       "ttmRate": 0.357,
       "growth1Y": -9.39,
-      "growth3Y": -15.7,
+      "growth3Y": 2.66,
       "payMonths": [
         12
       ],
-      "payDay": 26,
-      "typicalExToPayLag": 14,
+      "payDay": 16,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-28",
-          "payDate": "2022-01-11",
+          "payDate": "2022-01-02",
           "amount": 0.007,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-16",
-          "payDate": "2022-12-30",
+          "payDate": "2022-12-21",
           "amount": 0.266,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-15",
-          "payDate": "2023-12-29",
+          "payDate": "2023-12-20",
           "amount": 0.33,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-13",
-          "payDate": "2024-12-27",
+          "payDate": "2024-12-18",
           "amount": 0.34,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-12",
-          "payDate": "2025-12-26",
+          "payDate": "2025-12-17",
           "amount": 0.394,
           "isSpecial": false
         },
         {
           "exDate": "2026-12-11",
-          "payDate": "2026-12-25",
+          "payDate": "2026-12-16",
           "amount": 0.357,
           "isSpecial": false
         }
@@ -5717,52 +5714,51 @@
       "price": 77.72,
       "frequency": "semiannual",
       "paymentsPerYear": 2,
-      "annualRate": 0.633,
-      "ttmRate": 0.633,
-      "growth1Y": 50.0,
-      "growth3Y": 9.97,
+      "annualRate": 0.808,
+      "ttmRate": 0.808,
+      "growth1Y": 27.65,
+      "growth3Y": 17.35,
       "payMonths": [
-        1
+        12
       ],
-      "payDay": 4,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-21",
-          "payDate": "2027-01-04",
-          "amount": 0.808,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 26,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-20",
-          "payDate": "2022-01-03",
+          "payDate": "2021-12-25",
           "amount": 0.535,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-19",
-          "payDate": "2023-01-02",
+          "payDate": "2022-12-24",
           "amount": 0.476,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-18",
-          "payDate": "2024-01-01",
+          "payDate": "2023-12-23",
           "amount": 0.5,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 0.403,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-22",
-          "payDate": "2026-01-05",
+          "payDate": "2025-12-27",
           "amount": 0.633,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-21",
+          "payDate": "2026-12-26",
+          "amount": 0.808,
           "isSpecial": false
         }
       ]
@@ -6157,165 +6153,166 @@
       "price": 30.38,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 1.0232,
-      "ttmRate": 1.0232,
-      "growth1Y": 35.34,
-      "growth3Y": 20.61,
+      "annualRate": 0.9116,
+      "ttmRate": 0.9116,
+      "growth1Y": 16.54,
+      "growth3Y": 5.4,
       "payMonths": [
         3,
         6,
         7,
+        8,
         9,
+        10,
         11,
         12
       ],
-      "payDay": 29,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-15",
-          "payDate": "2026-12-29",
-          "amount": 0.139,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 21,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2022-03-24",
-          "payDate": "2022-04-07",
+          "payDate": "2022-03-29",
           "amount": 0.154,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-09",
-          "payDate": "2022-06-23",
+          "payDate": "2022-06-14",
           "amount": 0.114,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-26",
-          "payDate": "2022-10-10",
+          "payDate": "2022-10-01",
           "amount": 0.2462,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-13",
-          "payDate": "2022-12-27",
+          "payDate": "2022-12-18",
           "amount": 0.229,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-23",
-          "payDate": "2023-04-06",
+          "payDate": "2023-03-28",
           "amount": 0.2084,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-07",
-          "payDate": "2023-06-21",
+          "payDate": "2023-06-12",
           "amount": 0.1592,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-26",
-          "payDate": "2023-10-10",
+          "payDate": "2023-10-01",
           "amount": 0.2156,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-20",
-          "payDate": "2024-01-03",
+          "payDate": "2023-12-25",
           "amount": 0.1954,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-21",
-          "payDate": "2024-04-04",
+          "payDate": "2024-03-26",
           "amount": 0.167,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-11",
-          "payDate": "2024-06-25",
+          "payDate": "2024-06-16",
           "amount": 0.1856,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-25",
-          "payDate": "2024-10-09",
+          "payDate": "2024-09-30",
           "amount": 0.2458,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-17",
-          "payDate": "2024-12-31",
+          "payDate": "2024-12-22",
           "amount": 0.2244,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-18",
-          "payDate": "2025-04-01",
+          "payDate": "2025-03-23",
           "amount": 0.159,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-16",
-          "payDate": "2025-06-30",
+          "payDate": "2025-06-21",
           "amount": 0.1826,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-16",
-          "payDate": "2025-09-30",
+          "payDate": "2025-09-21",
           "amount": 0.19,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-16",
-          "payDate": "2025-12-30",
+          "payDate": "2025-12-21",
           "amount": 0.2506,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-17",
-          "payDate": "2026-03-31",
+          "payDate": "2026-03-22",
           "amount": 0.1686,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-15",
-          "payDate": "2026-06-29",
+          "payDate": "2026-06-20",
           "amount": 0.185,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-15",
-          "payDate": "2026-07-29",
+          "payDate": "2026-07-20",
           "amount": 0.087,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-19",
-          "payDate": "2026-09-02",
+          "payDate": "2026-08-24",
           "amount": 0.105,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-16",
-          "payDate": "2026-09-30",
+          "payDate": "2026-09-21",
           "amount": 0.056,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-21",
-          "payDate": "2026-11-04",
+          "payDate": "2026-10-26",
           "amount": 0.106,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-18",
-          "payDate": "2026-12-02",
+          "payDate": "2026-11-23",
           "amount": 0.065,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-15",
+          "payDate": "2026-12-20",
+          "amount": 0.139,
           "isSpecial": false
         }
       ]
@@ -6991,7 +6988,7 @@
       "annualRate": 4.602,
       "ttmRate": 4.602,
       "growth1Y": -1.86,
-      "growth3Y": -1.13,
+      "growth3Y": -0.11,
       "payMonths": [
         1,
         2,
@@ -7006,367 +7003,367 @@
         11,
         12
       ],
-      "payDay": 15,
-      "typicalExToPayLag": 14,
+      "payDay": 6,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-30",
-          "payDate": "2022-01-13",
+          "payDate": "2022-01-04",
           "amount": 0.459,
           "isSpecial": false
         },
         {
           "exDate": "2022-02-01",
-          "payDate": "2022-02-15",
+          "payDate": "2022-02-06",
           "amount": 0.382,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-01",
-          "payDate": "2022-03-15",
+          "payDate": "2022-03-06",
           "amount": 0.462,
           "isSpecial": false
         },
         {
           "exDate": "2022-04-01",
-          "payDate": "2022-04-15",
+          "payDate": "2022-04-06",
           "amount": 0.588,
           "isSpecial": false
         },
         {
           "exDate": "2022-05-02",
-          "payDate": "2022-05-16",
+          "payDate": "2022-05-07",
           "amount": 0.468,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-01",
-          "payDate": "2022-06-15",
+          "payDate": "2022-06-06",
           "amount": 0.516,
           "isSpecial": false
         },
         {
           "exDate": "2022-07-01",
-          "payDate": "2022-07-15",
+          "payDate": "2022-07-06",
           "amount": 0.621,
           "isSpecial": false
         },
         {
           "exDate": "2022-08-01",
-          "payDate": "2022-08-15",
+          "payDate": "2022-08-06",
           "amount": 0.495,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-01",
-          "payDate": "2022-09-15",
+          "payDate": "2022-09-06",
           "amount": 0.559,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-03",
-          "payDate": "2022-10-17",
+          "payDate": "2022-10-08",
           "amount": 0.481,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-01",
-          "payDate": "2022-11-15",
+          "payDate": "2022-11-06",
           "amount": 0.606,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-01",
-          "payDate": "2022-12-15",
+          "payDate": "2022-12-06",
           "amount": 0.61,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-29",
-          "payDate": "2023-01-12",
+          "payDate": "2023-01-03",
           "amount": 0.573,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-01",
-          "payDate": "2023-02-15",
+          "payDate": "2023-02-06",
           "amount": 0.444,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-01",
-          "payDate": "2023-03-15",
+          "payDate": "2023-03-06",
           "amount": 0.411,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-03",
-          "payDate": "2023-04-17",
+          "payDate": "2023-04-08",
           "amount": 0.445,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-01",
-          "payDate": "2023-05-15",
+          "payDate": "2023-05-06",
           "amount": 0.425,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-01",
-          "payDate": "2023-06-15",
+          "payDate": "2023-06-06",
           "amount": 0.365,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-03",
-          "payDate": "2023-07-17",
+          "payDate": "2023-07-08",
           "amount": 0.359,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-01",
-          "payDate": "2023-08-15",
+          "payDate": "2023-08-06",
           "amount": 0.29,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-01",
-          "payDate": "2023-09-15",
+          "payDate": "2023-09-06",
           "amount": 0.338,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-02",
-          "payDate": "2023-10-16",
+          "payDate": "2023-10-07",
           "amount": 0.363,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-01",
-          "payDate": "2023-11-15",
+          "payDate": "2023-11-06",
           "amount": 0.359,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-01",
-          "payDate": "2023-12-15",
+          "payDate": "2023-12-06",
           "amount": 0.39,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-28",
-          "payDate": "2024-01-11",
+          "payDate": "2024-01-02",
           "amount": 0.428,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-01",
-          "payDate": "2024-02-15",
+          "payDate": "2024-02-06",
           "amount": 0.301,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-01",
-          "payDate": "2024-03-15",
+          "payDate": "2024-03-06",
           "amount": 0.301,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-01",
-          "payDate": "2024-04-15",
+          "payDate": "2024-04-06",
           "amount": 0.345,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-01",
-          "payDate": "2024-05-15",
+          "payDate": "2024-05-06",
           "amount": 0.326,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-03",
-          "payDate": "2024-06-17",
+          "payDate": "2024-06-08",
           "amount": 0.36,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-01",
-          "payDate": "2024-07-15",
+          "payDate": "2024-07-06",
           "amount": 0.33,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-01",
-          "payDate": "2024-08-15",
+          "payDate": "2024-08-06",
           "amount": 0.289,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-03",
-          "payDate": "2024-09-17",
+          "payDate": "2024-09-08",
           "amount": 0.4,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-01",
-          "payDate": "2024-10-15",
+          "payDate": "2024-10-06",
           "amount": 0.392,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-01",
-          "payDate": "2024-11-15",
+          "payDate": "2024-11-06",
           "amount": 0.375,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-02",
-          "payDate": "2024-12-16",
+          "payDate": "2024-12-07",
           "amount": 0.402,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-31",
-          "payDate": "2025-01-14",
+          "payDate": "2025-01-05",
           "amount": 0.395,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-03",
-          "payDate": "2025-02-17",
+          "payDate": "2025-02-08",
           "amount": 0.326,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-03",
-          "payDate": "2025-03-17",
+          "payDate": "2025-03-08",
           "amount": 0.328,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-01",
-          "payDate": "2025-04-15",
+          "payDate": "2025-04-06",
           "amount": 0.408,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-01",
-          "payDate": "2025-05-15",
+          "payDate": "2025-05-06",
           "amount": 0.488,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-02",
-          "payDate": "2025-06-16",
+          "payDate": "2025-06-07",
           "amount": 0.54,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-01",
-          "payDate": "2025-07-15",
+          "payDate": "2025-07-06",
           "amount": 0.4,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-01",
-          "payDate": "2025-08-15",
+          "payDate": "2025-08-06",
           "amount": 0.358,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-02",
-          "payDate": "2025-09-16",
+          "payDate": "2025-09-07",
           "amount": 0.368,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-01",
-          "payDate": "2025-10-15",
+          "payDate": "2025-10-06",
           "amount": 0.361,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-03",
-          "payDate": "2025-11-17",
+          "payDate": "2025-11-08",
           "amount": 0.346,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-01",
-          "payDate": "2025-12-15",
+          "payDate": "2025-12-06",
           "amount": 0.371,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-31",
-          "payDate": "2026-01-14",
+          "payDate": "2026-01-05",
           "amount": 0.427,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-02",
-          "payDate": "2026-02-16",
+          "payDate": "2026-02-07",
           "amount": 0.344,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-02",
-          "payDate": "2026-03-16",
+          "payDate": "2026-03-07",
           "amount": 0.351,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-01",
-          "payDate": "2026-04-15",
+          "payDate": "2026-04-06",
           "amount": 0.421,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-01",
-          "payDate": "2026-05-15",
+          "payDate": "2026-05-06",
           "amount": 0.448,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-01",
-          "payDate": "2026-06-15",
+          "payDate": "2026-06-06",
           "amount": 0.389,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-01",
-          "payDate": "2026-07-15",
+          "payDate": "2026-07-06",
           "amount": 0.387,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-03",
-          "payDate": "2026-08-17",
+          "payDate": "2026-08-08",
           "amount": 0.367,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-01",
-          "payDate": "2026-09-15",
+          "payDate": "2026-09-06",
           "amount": 0.371,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-01",
-          "payDate": "2026-10-15",
+          "payDate": "2026-10-06",
           "amount": 0.341,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-02",
-          "payDate": "2026-11-16",
+          "payDate": "2026-11-07",
           "amount": 0.347,
           "isSpecial": false
         },
         {
           "exDate": "2026-12-01",
-          "payDate": "2026-12-15",
+          "payDate": "2026-12-06",
           "amount": 0.409,
           "isSpecial": false
         }
@@ -7382,7 +7379,7 @@
       "annualRate": 7.037,
       "ttmRate": 7.037,
       "growth1Y": 17.22,
-      "growth3Y": 10.71,
+      "growth3Y": 12.05,
       "payMonths": [
         1,
         2,
@@ -7397,337 +7394,337 @@
         11,
         12
       ],
-      "payDay": 15,
-      "typicalExToPayLag": 14,
+      "payDay": 6,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2022-06-01",
-          "payDate": "2022-06-15",
+          "payDate": "2022-06-06",
           "amount": 0.376,
           "isSpecial": false
         },
         {
           "exDate": "2022-07-01",
-          "payDate": "2022-07-15",
+          "payDate": "2022-07-06",
           "amount": 0.34,
           "isSpecial": false
         },
         {
           "exDate": "2022-08-01",
-          "payDate": "2022-08-15",
+          "payDate": "2022-08-06",
           "amount": 0.407,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-01",
-          "payDate": "2022-09-15",
+          "payDate": "2022-09-06",
           "amount": 0.546,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-03",
-          "payDate": "2022-10-17",
+          "payDate": "2022-10-08",
           "amount": 0.38,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-01",
-          "payDate": "2022-11-15",
+          "payDate": "2022-11-06",
           "amount": 0.681,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-01",
-          "payDate": "2022-12-15",
+          "payDate": "2022-12-06",
           "amount": 0.546,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-29",
-          "payDate": "2023-01-12",
+          "payDate": "2023-01-03",
           "amount": 0.576,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-01",
-          "payDate": "2023-02-15",
+          "payDate": "2023-02-06",
           "amount": 0.441,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-01",
-          "payDate": "2023-03-15",
+          "payDate": "2023-03-06",
           "amount": 0.433,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-03",
-          "payDate": "2023-04-17",
+          "payDate": "2023-04-08",
           "amount": 0.454,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-01",
-          "payDate": "2023-05-15",
+          "payDate": "2023-05-06",
           "amount": 0.484,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-01",
-          "payDate": "2023-06-15",
+          "payDate": "2023-06-06",
           "amount": 0.357,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-03",
-          "payDate": "2023-07-17",
+          "payDate": "2023-07-08",
           "amount": 0.367,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-01",
-          "payDate": "2023-08-15",
+          "payDate": "2023-08-06",
           "amount": 0.366,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-01",
-          "payDate": "2023-09-15",
+          "payDate": "2023-09-06",
           "amount": 0.451,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-02",
-          "payDate": "2023-10-16",
+          "payDate": "2023-10-07",
           "amount": 0.417,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-01",
-          "payDate": "2023-11-15",
+          "payDate": "2023-11-06",
           "amount": 0.418,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-01",
-          "payDate": "2023-12-15",
+          "payDate": "2023-12-06",
           "amount": 0.422,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-28",
-          "payDate": "2024-01-11",
+          "payDate": "2024-01-02",
           "amount": 0.392,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-01",
-          "payDate": "2024-02-15",
+          "payDate": "2024-02-06",
           "amount": 0.342,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-01",
-          "payDate": "2024-03-15",
+          "payDate": "2024-03-06",
           "amount": 0.38,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-01",
-          "payDate": "2024-04-15",
+          "payDate": "2024-04-06",
           "amount": 0.427,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-01",
-          "payDate": "2024-05-15",
+          "payDate": "2024-05-06",
           "amount": 0.431,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-03",
-          "payDate": "2024-06-17",
+          "payDate": "2024-06-08",
           "amount": 0.45,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-01",
-          "payDate": "2024-07-15",
+          "payDate": "2024-07-06",
           "amount": 0.421,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-01",
-          "payDate": "2024-08-15",
+          "payDate": "2024-08-06",
           "amount": 0.427,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-03",
-          "payDate": "2024-09-17",
+          "payDate": "2024-09-08",
           "amount": 0.557,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-01",
-          "payDate": "2024-10-15",
+          "payDate": "2024-10-06",
           "amount": 0.551,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-01",
-          "payDate": "2024-11-15",
+          "payDate": "2024-11-06",
           "amount": 0.494,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-02",
-          "payDate": "2024-12-16",
+          "payDate": "2024-12-07",
           "amount": 0.508,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-31",
-          "payDate": "2025-01-14",
+          "payDate": "2025-01-05",
           "amount": 0.456,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-03",
-          "payDate": "2025-02-17",
+          "payDate": "2025-02-08",
           "amount": 0.45,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-03",
-          "payDate": "2025-03-17",
+          "payDate": "2025-03-08",
           "amount": 0.482,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-01",
-          "payDate": "2025-04-15",
+          "payDate": "2025-04-06",
           "amount": 0.541,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-01",
-          "payDate": "2025-05-15",
+          "payDate": "2025-05-06",
           "amount": 0.598,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-02",
-          "payDate": "2025-06-16",
+          "payDate": "2025-06-07",
           "amount": 0.621,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-01",
-          "payDate": "2025-07-15",
+          "payDate": "2025-07-06",
           "amount": 0.494,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-01",
-          "payDate": "2025-08-15",
+          "payDate": "2025-08-06",
           "amount": 0.444,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-02",
-          "payDate": "2025-09-16",
+          "payDate": "2025-09-07",
           "amount": 0.442,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-01",
-          "payDate": "2025-10-15",
+          "payDate": "2025-10-06",
           "amount": 0.446,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-03",
-          "payDate": "2025-11-17",
+          "payDate": "2025-11-08",
           "amount": 0.476,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-01",
-          "payDate": "2025-12-15",
+          "payDate": "2025-12-06",
           "amount": 0.553,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-31",
-          "payDate": "2026-01-14",
+          "payDate": "2026-01-05",
           "amount": 0.576,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-02",
-          "payDate": "2026-02-16",
+          "payDate": "2026-02-07",
           "amount": 0.466,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-02",
-          "payDate": "2026-03-16",
+          "payDate": "2026-03-07",
           "amount": 0.509,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-01",
-          "payDate": "2026-04-15",
+          "payDate": "2026-04-06",
           "amount": 0.559,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-01",
-          "payDate": "2026-05-15",
+          "payDate": "2026-05-06",
           "amount": 0.591,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-01",
-          "payDate": "2026-06-15",
+          "payDate": "2026-06-06",
           "amount": 0.564,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-01",
-          "payDate": "2026-07-15",
+          "payDate": "2026-07-06",
           "amount": 0.637,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-03",
-          "payDate": "2026-08-17",
+          "payDate": "2026-08-08",
           "amount": 0.705,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-01",
-          "payDate": "2026-09-15",
+          "payDate": "2026-09-06",
           "amount": 0.683,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-01",
-          "payDate": "2026-10-15",
+          "payDate": "2026-10-06",
           "amount": 0.567,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-02",
-          "payDate": "2026-11-16",
+          "payDate": "2026-11-07",
           "amount": 0.54,
           "isSpecial": false
         },
         {
           "exDate": "2026-12-01",
-          "payDate": "2026-12-15",
+          "payDate": "2026-12-06",
           "amount": 0.64,
           "isSpecial": false
         }
@@ -8034,9 +8031,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.12,
-      "ttmRate": 5.1,
-      "growth1Y": 2.0,
-      "growth3Y": 2.76,
+      "ttmRate": 5.12,
+      "growth1Y": 1.59,
+      "growth3Y": 2.75,
       "payMonths": [
         1,
         4,
@@ -8321,9 +8318,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 14.4,
-      "ttmRate": 13.8,
-      "growth1Y": 4.55,
-      "growth3Y": 4.77,
+      "ttmRate": 13.95,
+      "growth1Y": 4.49,
+      "growth3Y": 4.71,
       "payMonths": [
         4,
         7,
@@ -8617,7 +8614,7 @@
       "annualRate": 3.6,
       "ttmRate": 4.35,
       "growth1Y": 2.84,
-      "growth3Y": 7.31,
+      "growth3Y": 5.59,
       "payMonths": [
         1,
         2,
@@ -9284,7 +9281,7 @@
       "annualRate": 2.08,
       "ttmRate": 2.02,
       "growth1Y": 5.76,
-      "growth3Y": 8.53,
+      "growth3Y": 7.63,
       "payMonths": [
         1,
         4,
@@ -9575,9 +9572,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.44,
-      "ttmRate": 4.29,
-      "growth1Y": 4.13,
-      "growth3Y": 4.13,
+      "ttmRate": 4.34,
+      "growth1Y": 4.33,
+      "growth3Y": 4.16,
       "payMonths": [
         1,
         4,
@@ -9725,9 +9722,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.52,
-      "ttmRate": 3.4,
-      "growth1Y": 4.94,
-      "growth3Y": 5.2,
+      "ttmRate": 3.43,
+      "growth1Y": 4.57,
+      "growth3Y": 5.04,
       "payMonths": [
         1,
         4,
@@ -10167,145 +10164,144 @@
       "price": 58.83,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 1.1735,
-      "ttmRate": 1.1735,
-      "growth1Y": 9.16,
-      "growth3Y": 6.59,
+      "annualRate": 1.273,
+      "ttmRate": 1.273,
+      "growth1Y": 14.43,
+      "growth3Y": 8.49,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        3,
+        6,
+        9,
+        12
       ],
-      "payDay": 7,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-23",
-          "payDate": "2027-01-06",
-          "amount": 0.43,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 29,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-23",
-          "payDate": "2022-01-06",
+          "payDate": "2021-12-28",
           "amount": 0.317,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-23",
-          "payDate": "2022-04-06",
+          "payDate": "2022-03-28",
           "amount": 0.176,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-22",
-          "payDate": "2022-07-06",
+          "payDate": "2022-06-27",
           "amount": 0.194,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-21",
-          "payDate": "2022-10-05",
+          "payDate": "2022-09-26",
           "amount": 0.2015,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-22",
-          "payDate": "2023-01-05",
+          "payDate": "2022-12-27",
           "amount": 0.3,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-22",
-          "payDate": "2023-04-05",
+          "payDate": "2023-03-27",
           "amount": 0.177,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-21",
-          "payDate": "2023-07-05",
+          "payDate": "2023-06-26",
           "amount": 0.2315,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-20",
-          "payDate": "2023-10-04",
+          "payDate": "2023-09-25",
           "amount": 0.2605,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-20",
-          "payDate": "2024-01-03",
+          "payDate": "2023-12-25",
           "amount": 0.328,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-20",
-          "payDate": "2024-04-03",
+          "payDate": "2024-03-25",
           "amount": 0.193,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-26",
-          "payDate": "2024-07-10",
+          "payDate": "2024-07-01",
           "amount": 0.275,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-25",
-          "payDate": "2024-10-09",
+          "payDate": "2024-09-30",
           "amount": 0.261,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 0.293,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-26",
-          "payDate": "2025-04-09",
+          "payDate": "2025-03-31",
           "amount": 0.2325,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-25",
-          "payDate": "2025-07-09",
+          "payDate": "2025-06-30",
           "amount": 0.275,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-24",
-          "payDate": "2025-10-08",
+          "payDate": "2025-09-29",
           "amount": 0.2745,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-24",
-          "payDate": "2026-01-07",
+          "payDate": "2025-12-29",
           "amount": 0.3305,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-25",
-          "payDate": "2026-04-08",
+          "payDate": "2026-03-30",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-24",
-          "payDate": "2026-07-08",
+          "payDate": "2026-06-29",
           "amount": 0.304,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-23",
-          "payDate": "2026-10-07",
+          "payDate": "2026-09-28",
           "amount": 0.283,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-23",
+          "payDate": "2026-12-28",
+          "amount": 0.43,
           "isSpecial": false
         }
       ]
@@ -10401,7 +10397,7 @@
       "annualRate": 3.288,
       "ttmRate": 3.254,
       "growth1Y": 1.06,
-      "growth3Y": 2.14,
+      "growth3Y": -0.58,
       "payMonths": [
         1,
         2,
@@ -10799,7 +10795,7 @@
       "annualRate": 0.04,
       "ttmRate": 1.39,
       "growth1Y": -10.9,
-      "growth3Y": -3.98,
+      "growth3Y": -4.38,
       "payMonths": [
         1,
         4,
@@ -11032,9 +11028,9 @@
       "price": 27.1,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 2.085,
-      "ttmRate": 2.085,
-      "growth1Y": 7.42,
+      "annualRate": 1.906,
+      "ttmRate": 1.906,
+      "growth1Y": -2.56,
       "growth3Y": 30.0,
       "payMonths": [
         1,
@@ -11050,229 +11046,229 @@
         11,
         12
       ],
-      "payDay": 14,
-      "typicalExToPayLag": 14,
+      "payDay": 5,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2023-11-30",
-          "payDate": "2023-12-14",
+          "payDate": "2023-12-05",
           "amount": 0.166,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-21",
-          "payDate": "2024-01-04",
+          "payDate": "2023-12-26",
           "amount": 0.208,
           "isSpecial": false
         },
         {
           "exDate": "2024-01-31",
-          "payDate": "2024-02-14",
+          "payDate": "2024-02-05",
           "amount": 0.115,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-29",
-          "payDate": "2024-03-14",
+          "payDate": "2024-03-05",
           "amount": 0.142,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-28",
-          "payDate": "2024-04-11",
+          "payDate": "2024-04-02",
           "amount": 0.18,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-30",
-          "payDate": "2024-05-14",
+          "payDate": "2024-05-05",
           "amount": 0.172,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-31",
-          "payDate": "2024-06-14",
+          "payDate": "2024-06-05",
           "amount": 0.185,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-07-03",
           "amount": 0.164,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-31",
-          "payDate": "2024-08-14",
+          "payDate": "2024-08-05",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-30",
-          "payDate": "2024-09-13",
+          "payDate": "2024-09-04",
           "amount": 0.147,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-30",
-          "payDate": "2024-10-14",
+          "payDate": "2024-10-05",
           "amount": 0.171,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-31",
-          "payDate": "2024-11-14",
+          "payDate": "2024-11-05",
           "amount": 0.133,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-29",
-          "payDate": "2024-12-13",
+          "payDate": "2024-12-04",
           "amount": 0.154,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 0.164,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-31",
-          "payDate": "2025-02-14",
+          "payDate": "2025-02-05",
           "amount": 0.139,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-28",
-          "payDate": "2025-03-14",
+          "payDate": "2025-03-05",
           "amount": 0.134,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-31",
-          "payDate": "2025-04-14",
+          "payDate": "2025-04-05",
           "amount": 0.193,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-30",
-          "payDate": "2025-05-14",
+          "payDate": "2025-05-05",
           "amount": 0.203,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-30",
-          "payDate": "2025-06-13",
+          "payDate": "2025-06-04",
           "amount": 0.148,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-07-05",
           "amount": 0.184,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-31",
-          "payDate": "2025-08-14",
+          "payDate": "2025-08-05",
           "amount": 0.147,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-29",
-          "payDate": "2025-09-12",
+          "payDate": "2025-09-03",
           "amount": 0.152,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-30",
-          "payDate": "2025-10-14",
+          "payDate": "2025-10-05",
           "amount": 0.18,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-31",
-          "payDate": "2025-11-14",
+          "payDate": "2025-11-05",
           "amount": 0.149,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-28",
-          "payDate": "2025-12-12",
+          "payDate": "2025-12-03",
           "amount": 0.148,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-23",
-          "payDate": "2026-01-06",
+          "payDate": "2025-12-28",
           "amount": 0.179,
           "isSpecial": false
         },
         {
           "exDate": "2026-01-30",
-          "payDate": "2026-02-13",
+          "payDate": "2026-02-04",
           "amount": 0.161,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-27",
-          "payDate": "2026-03-13",
+          "payDate": "2026-03-04",
           "amount": 0.164,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-31",
-          "payDate": "2026-04-14",
+          "payDate": "2026-04-05",
           "amount": 0.238,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-30",
-          "payDate": "2026-05-14",
+          "payDate": "2026-05-05",
           "amount": 0.155,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-29",
-          "payDate": "2026-06-12",
+          "payDate": "2026-06-03",
           "amount": 0.156,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-30",
-          "payDate": "2026-07-14",
+          "payDate": "2026-07-05",
           "amount": 0.203,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-31",
-          "payDate": "2026-08-14",
+          "payDate": "2026-08-05",
           "amount": 0.168,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-31",
-          "payDate": "2026-09-14",
+          "payDate": "2026-09-05",
           "amount": 0.163,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-30",
-          "payDate": "2026-10-14",
+          "payDate": "2026-10-05",
           "amount": 0.177,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-30",
-          "payDate": "2026-11-13",
+          "payDate": "2026-11-04",
           "amount": 0.163,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-30",
-          "payDate": "2026-12-14",
+          "payDate": "2026-12-05",
           "amount": 0.158,
           "isSpecial": false
         }
@@ -11429,9 +11425,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.92,
-      "ttmRate": 5.806,
-      "growth1Y": 4.5,
-      "growth3Y": 6.33,
+      "ttmRate": 5.863,
+      "growth1Y": 4.25,
+      "growth3Y": 5.84,
       "payMonths": [
         1,
         4,
@@ -11866,9 +11862,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.28,
-      "ttmRate": 1.205,
-      "growth1Y": 6.17,
-      "growth3Y": 3.09,
+      "ttmRate": 1.24,
+      "growth1Y": 8.77,
+      "growth3Y": 4.07,
       "payMonths": [
         1,
         4,
@@ -12011,9 +12007,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.28,
-      "ttmRate": 4.22,
-      "growth1Y": 5.76,
-      "growth3Y": 7.47,
+      "ttmRate": 4.28,
+      "growth1Y": 5.94,
+      "growth3Y": 7.14,
       "payMonths": [
         4,
         7,
@@ -12155,9 +12151,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.4,
-      "ttmRate": 6.01,
-      "growth1Y": 8.88,
-      "growth3Y": 5.56,
+      "ttmRate": 6.14,
+      "growth1Y": 8.87,
+      "growth3Y": 6.1,
       "payMonths": [
         1,
         4,
@@ -12593,7 +12589,7 @@
       "annualRate": 12.0,
       "ttmRate": 12.0,
       "growth1Y": 0.0,
-      "growth3Y": 2.94,
+      "growth3Y": 0.0,
       "payMonths": [
         1,
         4,
@@ -12746,151 +12742,150 @@
       "price": 680.84,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 3.091,
-      "ttmRate": 3.091,
-      "growth1Y": 8.99,
-      "growth3Y": 12.57,
+      "annualRate": 3.478,
+      "ttmRate": 3.478,
+      "growth1Y": 24.44,
+      "growth3Y": 11.1,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        3,
+        6,
+        9,
+        12
       ],
-      "payDay": 5,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-21",
-          "payDate": "2027-01-04",
-          "amount": 1.181,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 27,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-20",
-          "payDate": "2022-01-03",
+          "payDate": "2021-12-25",
           "amount": 0.491,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-21",
-          "payDate": "2022-04-04",
+          "payDate": "2022-03-26",
           "amount": 0.434,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-21",
-          "payDate": "2022-07-05",
+          "payDate": "2022-06-26",
           "amount": 0.527,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-19",
-          "payDate": "2022-10-03",
+          "payDate": "2022-09-24",
           "amount": 0.519,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-19",
-          "payDate": "2023-01-02",
+          "payDate": "2022-12-24",
           "amount": 0.655,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-20",
-          "payDate": "2023-04-03",
+          "payDate": "2023-03-25",
           "amount": 0.472,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-20",
-          "payDate": "2023-07-04",
+          "payDate": "2023-06-25",
           "amount": 0.504,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-18",
-          "payDate": "2023-10-02",
+          "payDate": "2023-09-23",
           "amount": 0.536,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-18",
-          "payDate": "2024-01-01",
+          "payDate": "2023-12-23",
           "amount": 0.808,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-27",
-          "payDate": "2024-01-10",
+          "payDate": "2024-01-01",
           "amount": 0.216,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-18",
-          "payDate": "2024-04-01",
+          "payDate": "2024-03-23",
           "amount": 0.573,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-24",
-          "payDate": "2024-07-08",
+          "payDate": "2024-06-29",
           "amount": 0.762,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-23",
-          "payDate": "2024-10-07",
+          "payDate": "2024-09-28",
           "amount": 0.677,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 0.835,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-24",
-          "payDate": "2025-04-07",
+          "payDate": "2025-03-29",
           "amount": 0.716,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-23",
-          "payDate": "2025-07-07",
+          "payDate": "2025-06-28",
           "amount": 0.591,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-22",
-          "payDate": "2025-10-06",
+          "payDate": "2025-09-27",
           "amount": 0.694,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-22",
-          "payDate": "2026-01-05",
+          "payDate": "2025-12-27",
           "amount": 0.794,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-23",
-          "payDate": "2026-04-06",
+          "payDate": "2026-03-28",
           "amount": 0.733,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-22",
-          "payDate": "2026-07-06",
+          "payDate": "2026-06-27",
           "amount": 0.813,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-21",
-          "payDate": "2026-10-05",
+          "payDate": "2026-09-26",
           "amount": 0.751,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-21",
+          "payDate": "2026-12-26",
+          "amount": 1.181,
           "isSpecial": false
         }
       ]
@@ -12902,10 +12897,10 @@
       "price": 52.58,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 4.876,
-      "ttmRate": 4.876,
-      "growth1Y": 4.77,
-      "growth3Y": 4.77,
+      "annualRate": 4.883,
+      "ttmRate": 4.883,
+      "growth1Y": 4.79,
+      "growth3Y": 4.79,
       "payMonths": [
         1,
         2,
@@ -12920,183 +12915,182 @@
         11,
         12
       ],
-      "payDay": 5,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-21",
-          "payDate": "2027-01-04",
-          "amount": 0.406,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 26,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2024-08-19",
-          "payDate": "2024-09-02",
+          "payDate": "2024-08-24",
           "amount": 0.393,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-23",
-          "payDate": "2024-10-07",
+          "payDate": "2024-09-28",
           "amount": 0.401,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-21",
-          "payDate": "2024-11-04",
+          "payDate": "2024-10-26",
           "amount": 0.408,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-18",
-          "payDate": "2024-12-02",
+          "payDate": "2024-11-23",
           "amount": 0.436,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 0.393,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-21",
-          "payDate": "2025-02-04",
+          "payDate": "2025-01-26",
           "amount": 0.398,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-24",
-          "payDate": "2025-03-10",
+          "payDate": "2025-03-01",
           "amount": 0.396,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-24",
-          "payDate": "2025-04-07",
+          "payDate": "2025-03-29",
           "amount": 0.382,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-21",
-          "payDate": "2025-05-05",
+          "payDate": "2025-04-26",
           "amount": 0.361,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-19",
-          "payDate": "2025-06-02",
+          "payDate": "2025-05-24",
           "amount": 0.385,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-23",
-          "payDate": "2025-07-07",
+          "payDate": "2025-06-28",
           "amount": 0.382,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-21",
-          "payDate": "2025-08-04",
+          "payDate": "2025-07-26",
           "amount": 0.39,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-18",
-          "payDate": "2025-09-01",
+          "payDate": "2025-08-23",
           "amount": 0.387,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-22",
-          "payDate": "2025-10-06",
+          "payDate": "2025-09-27",
           "amount": 0.395,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-20",
-          "payDate": "2025-11-03",
+          "payDate": "2025-10-25",
           "amount": 0.392,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-24",
-          "payDate": "2025-12-08",
+          "payDate": "2025-11-29",
           "amount": 0.393,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-22",
-          "payDate": "2026-01-05",
+          "payDate": "2025-12-27",
           "amount": 0.399,
           "isSpecial": false
         },
         {
           "exDate": "2026-01-20",
-          "payDate": "2026-02-03",
+          "payDate": "2026-01-25",
           "amount": 0.406,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-23",
-          "payDate": "2026-03-09",
+          "payDate": "2026-02-28",
           "amount": 0.411,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-23",
-          "payDate": "2026-04-06",
+          "payDate": "2026-03-28",
           "amount": 0.387,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-20",
-          "payDate": "2026-05-04",
+          "payDate": "2026-04-25",
           "amount": 0.404,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-18",
-          "payDate": "2026-06-01",
+          "payDate": "2026-05-23",
           "amount": 0.401,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-22",
-          "payDate": "2026-07-06",
+          "payDate": "2026-06-27",
           "amount": 0.412,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-20",
-          "payDate": "2026-08-03",
+          "payDate": "2026-07-25",
           "amount": 0.417,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-24",
-          "payDate": "2026-09-07",
+          "payDate": "2026-08-29",
           "amount": 0.425,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-21",
-          "payDate": "2026-10-05",
+          "payDate": "2026-09-26",
           "amount": 0.409,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-19",
-          "payDate": "2026-11-02",
+          "payDate": "2026-10-24",
           "amount": 0.41,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-23",
-          "payDate": "2026-12-07",
+          "payDate": "2026-11-28",
           "amount": 0.395,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-21",
+          "payDate": "2026-12-26",
+          "amount": 0.406,
           "isSpecial": false
         }
       ]
@@ -13529,132 +13523,132 @@
       "growth1Y": 0.96,
       "growth3Y": 6.05,
       "payMonths": [
-        4,
-        7,
-        10,
+        3,
+        6,
+        9,
         12
       ],
-      "payDay": 8,
-      "typicalExToPayLag": 14,
+      "payDay": 28,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2022-03-23",
-          "payDate": "2022-04-06",
+          "payDate": "2022-03-28",
           "amount": 0.172667,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-22",
-          "payDate": "2022-07-06",
+          "payDate": "2022-06-27",
           "amount": 0.234667,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-21",
-          "payDate": "2022-10-05",
+          "payDate": "2022-09-26",
           "amount": 0.212333,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-07",
-          "payDate": "2022-12-21",
+          "payDate": "2022-12-12",
           "amount": 0.234333,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-22",
-          "payDate": "2023-04-05",
+          "payDate": "2023-03-27",
           "amount": 0.199,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-21",
-          "payDate": "2023-07-05",
+          "payDate": "2023-06-26",
           "amount": 0.221667,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-20",
-          "payDate": "2023-10-04",
+          "payDate": "2023-09-25",
           "amount": 0.218333,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-06",
-          "payDate": "2023-12-20",
+          "payDate": "2023-12-11",
           "amount": 0.247333,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-20",
-          "payDate": "2024-04-03",
+          "payDate": "2024-03-25",
           "amount": 0.203667,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-26",
-          "payDate": "2024-07-10",
+          "payDate": "2024-07-01",
           "amount": 0.274667,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-25",
-          "payDate": "2024-10-09",
+          "payDate": "2024-09-30",
           "amount": 0.251667,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-11",
-          "payDate": "2024-12-25",
+          "payDate": "2024-12-16",
           "amount": 0.265,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-26",
-          "payDate": "2025-04-09",
+          "payDate": "2025-03-31",
           "amount": 0.249,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-25",
-          "payDate": "2025-07-09",
+          "payDate": "2025-06-30",
           "amount": 0.26,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-24",
-          "payDate": "2025-10-08",
+          "payDate": "2025-09-29",
           "amount": 0.26,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-10",
-          "payDate": "2025-12-24",
+          "payDate": "2025-12-15",
           "amount": 0.278,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-25",
-          "payDate": "2026-04-08",
+          "payDate": "2026-03-30",
           "amount": 0.257,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-24",
-          "payDate": "2026-07-08",
+          "payDate": "2026-06-29",
           "amount": 0.253,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-23",
-          "payDate": "2026-10-07",
+          "payDate": "2026-09-28",
           "amount": 0.267,
           "isSpecial": false
         },
         {
           "exDate": "2026-12-09",
-          "payDate": "2026-12-23",
+          "payDate": "2026-12-14",
           "amount": 0.28,
           "isSpecial": false
         }
@@ -13815,114 +13809,114 @@
       "growth1Y": 12.94,
       "growth3Y": 6.97,
       "payMonths": [
-        4,
-        7,
-        10,
+        3,
+        6,
+        9,
         12
       ],
-      "payDay": 8,
-      "typicalExToPayLag": 14,
+      "payDay": 28,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-30",
-          "payDate": "2022-01-13",
+          "payDate": "2022-01-04",
           "amount": 0.01,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-22",
-          "payDate": "2022-07-06",
+          "payDate": "2022-06-27",
           "amount": 0.238,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-07",
-          "payDate": "2022-12-21",
+          "payDate": "2022-12-12",
           "amount": 0.586,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-21",
-          "payDate": "2023-07-05",
+          "payDate": "2023-06-26",
           "amount": 0.29,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-06",
-          "payDate": "2023-12-20",
+          "payDate": "2023-12-11",
           "amount": 0.687,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-20",
-          "payDate": "2024-04-03",
+          "payDate": "2024-03-25",
           "amount": 0.16,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-26",
-          "payDate": "2024-07-10",
+          "payDate": "2024-07-01",
           "amount": 0.347,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-25",
-          "payDate": "2024-10-09",
+          "payDate": "2024-09-30",
           "amount": 0.275,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-13",
-          "payDate": "2024-12-27",
+          "payDate": "2024-12-18",
           "amount": 0.291,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-26",
-          "payDate": "2025-04-09",
+          "payDate": "2025-03-31",
           "amount": 0.14,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-25",
-          "payDate": "2025-07-09",
+          "payDate": "2025-06-30",
           "amount": 0.349,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-24",
-          "payDate": "2025-10-08",
+          "payDate": "2025-09-29",
           "amount": 0.25,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-11",
-          "payDate": "2025-12-25",
+          "payDate": "2025-12-16",
           "amount": 0.32,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-25",
-          "payDate": "2026-04-08",
+          "payDate": "2026-03-30",
           "amount": 0.182,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-24",
-          "payDate": "2026-07-08",
+          "payDate": "2026-06-29",
           "amount": 0.357,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-23",
-          "payDate": "2026-10-07",
+          "payDate": "2026-09-28",
           "amount": 0.316,
           "isSpecial": false
         },
         {
           "exDate": "2026-12-10",
-          "payDate": "2026-12-24",
+          "payDate": "2026-12-15",
           "amount": 0.341,
           "isSpecial": false
         }
@@ -13935,10 +13929,10 @@
       "price": 100.37,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 3.658,
-      "ttmRate": 3.658,
-      "growth1Y": -12.15,
-      "growth3Y": -9.19,
+      "annualRate": 3.669,
+      "ttmRate": 3.669,
+      "growth1Y": -10.84,
+      "growth3Y": -9.1,
       "payMonths": [
         1,
         2,
@@ -13953,375 +13947,374 @@
         11,
         12
       ],
-      "payDay": 15,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-18",
-          "payDate": "2027-01-01",
-          "amount": 0.334,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 6,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-16",
-          "payDate": "2021-12-30",
+          "payDate": "2021-12-21",
           "amount": 0.005,
           "isSpecial": false
         },
         {
           "exDate": "2022-02-01",
-          "payDate": "2022-02-15",
+          "payDate": "2022-02-06",
           "amount": 0.002,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-01",
-          "payDate": "2022-03-15",
+          "payDate": "2022-03-06",
           "amount": 0.008,
           "isSpecial": false
         },
         {
           "exDate": "2022-04-01",
-          "payDate": "2022-04-15",
+          "payDate": "2022-04-06",
           "amount": 0.018,
           "isSpecial": false
         },
         {
           "exDate": "2022-05-02",
-          "payDate": "2022-05-16",
+          "payDate": "2022-05-07",
           "amount": 0.025,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-01",
-          "payDate": "2022-06-15",
+          "payDate": "2022-06-06",
           "amount": 0.041,
           "isSpecial": false
         },
         {
           "exDate": "2022-07-01",
-          "payDate": "2022-07-15",
+          "payDate": "2022-07-06",
           "amount": 0.069,
           "isSpecial": false
         },
         {
           "exDate": "2022-08-01",
-          "payDate": "2022-08-15",
+          "payDate": "2022-08-06",
           "amount": 0.116,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-01",
-          "payDate": "2022-09-15",
+          "payDate": "2022-09-06",
           "amount": 0.168,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-03",
-          "payDate": "2022-10-17",
+          "payDate": "2022-10-08",
           "amount": 0.157,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-01",
-          "payDate": "2022-11-15",
+          "payDate": "2022-11-06",
           "amount": 0.241,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-01",
-          "payDate": "2022-12-15",
+          "payDate": "2022-12-06",
           "amount": 0.283,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-15",
-          "payDate": "2022-12-29",
+          "payDate": "2022-12-20",
           "amount": 0.327,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-01",
-          "payDate": "2023-02-15",
+          "payDate": "2023-02-06",
           "amount": 0.394,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-01",
-          "payDate": "2023-03-15",
+          "payDate": "2023-03-06",
           "amount": 0.278,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-03",
-          "payDate": "2023-04-17",
+          "payDate": "2023-04-08",
           "amount": 0.362,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-01",
-          "payDate": "2023-05-15",
+          "payDate": "2023-05-06",
           "amount": 0.392,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-01",
-          "payDate": "2023-06-15",
+          "payDate": "2023-06-06",
           "amount": 0.432,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-03",
-          "payDate": "2023-07-17",
+          "payDate": "2023-07-08",
           "amount": 0.417,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-01",
-          "payDate": "2023-08-15",
+          "payDate": "2023-08-06",
           "amount": 0.442,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-01",
-          "payDate": "2023-09-15",
+          "payDate": "2023-09-06",
           "amount": 0.431,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-02",
-          "payDate": "2023-10-16",
+          "payDate": "2023-10-07",
           "amount": 0.412,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-01",
-          "payDate": "2023-11-15",
+          "payDate": "2023-11-06",
           "amount": 0.427,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-01",
-          "payDate": "2023-12-15",
+          "payDate": "2023-12-06",
           "amount": 0.443,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-14",
-          "payDate": "2023-12-28",
+          "payDate": "2023-12-19",
           "amount": 0.455,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-01",
-          "payDate": "2024-02-15",
+          "payDate": "2024-02-06",
           "amount": 0.458,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-01",
-          "payDate": "2024-03-15",
+          "payDate": "2024-03-06",
           "amount": 0.41,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-01",
-          "payDate": "2024-04-15",
+          "payDate": "2024-04-06",
           "amount": 0.45,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-01",
-          "payDate": "2024-05-15",
+          "payDate": "2024-05-06",
           "amount": 0.428,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-03",
-          "payDate": "2024-06-17",
+          "payDate": "2024-06-08",
           "amount": 0.44,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-01",
-          "payDate": "2024-07-15",
+          "payDate": "2024-07-06",
           "amount": 0.439,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-01",
-          "payDate": "2024-08-15",
+          "payDate": "2024-08-06",
           "amount": 0.453,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-03",
-          "payDate": "2024-09-17",
+          "payDate": "2024-09-08",
           "amount": 0.444,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-01",
-          "payDate": "2024-10-15",
+          "payDate": "2024-10-06",
           "amount": 0.43,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-01",
-          "payDate": "2024-11-15",
+          "payDate": "2024-11-06",
           "amount": 0.415,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-02",
-          "payDate": "2024-12-16",
+          "payDate": "2024-12-07",
           "amount": 0.378,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-18",
-          "payDate": "2025-01-01",
+          "payDate": "2024-12-23",
           "amount": 0.372,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-03",
-          "payDate": "2025-02-17",
+          "payDate": "2025-02-08",
           "amount": 0.363,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-03",
-          "payDate": "2025-03-17",
+          "payDate": "2025-03-08",
           "amount": 0.313,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-01",
-          "payDate": "2025-04-15",
+          "payDate": "2025-04-06",
           "amount": 0.346,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-01",
-          "payDate": "2025-05-15",
+          "payDate": "2025-05-06",
           "amount": 0.335,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-02",
-          "payDate": "2025-06-16",
+          "payDate": "2025-06-07",
           "amount": 0.358,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-01",
-          "payDate": "2025-07-15",
+          "payDate": "2025-07-06",
           "amount": 0.347,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-01",
-          "payDate": "2025-08-15",
+          "payDate": "2025-08-06",
           "amount": 0.362,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-02",
-          "payDate": "2025-09-16",
+          "payDate": "2025-09-07",
           "amount": 0.36,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-01",
-          "payDate": "2025-10-15",
+          "payDate": "2025-10-06",
           "amount": 0.347,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-03",
-          "payDate": "2025-11-17",
+          "payDate": "2025-11-08",
           "amount": 0.348,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-01",
-          "payDate": "2025-12-15",
+          "payDate": "2025-12-06",
           "amount": 0.313,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-19",
-          "payDate": "2026-01-02",
+          "payDate": "2025-12-24",
           "amount": 0.323,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-02",
-          "payDate": "2026-02-16",
+          "payDate": "2026-02-07",
           "amount": 0.309,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-02",
-          "payDate": "2026-03-16",
+          "payDate": "2026-03-07",
           "amount": 0.272,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-01",
-          "payDate": "2026-04-15",
+          "payDate": "2026-04-06",
           "amount": 0.293,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-01",
-          "payDate": "2026-05-15",
+          "payDate": "2026-05-06",
           "amount": 0.298,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-01",
-          "payDate": "2026-06-15",
+          "payDate": "2026-06-06",
           "amount": 0.299,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-01",
-          "payDate": "2026-07-15",
+          "payDate": "2026-07-06",
           "amount": 0.296,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-03",
-          "payDate": "2026-08-17",
+          "payDate": "2026-08-08",
           "amount": 0.307,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-01",
-          "payDate": "2026-09-15",
+          "payDate": "2026-09-06",
           "amount": 0.307,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-01",
-          "payDate": "2026-10-15",
+          "payDate": "2026-10-06",
           "amount": 0.301,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-02",
-          "payDate": "2026-11-16",
+          "payDate": "2026-11-07",
           "amount": 0.33,
           "isSpecial": false
         },
         {
           "exDate": "2026-12-01",
-          "payDate": "2026-12-15",
+          "payDate": "2026-12-06",
           "amount": 0.323,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-18",
+          "payDate": "2026-12-23",
+          "amount": 0.334,
           "isSpecial": false
         }
       ]
@@ -14333,77 +14326,76 @@
       "price": 27.5,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 0.703,
-      "ttmRate": 0.703,
-      "growth1Y": 50.0,
-      "growth3Y": 30.0,
+      "annualRate": 0.179,
+      "ttmRate": 0.179,
+      "growth1Y": -50.0,
+      "growth3Y": 26.23,
       "payMonths": [
         6,
         12
       ],
-      "payDay": 29,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-15",
-          "payDate": "2026-12-29",
-          "amount": 0.041,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 20,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2022-06-09",
-          "payDate": "2022-06-23",
+          "payDate": "2022-06-14",
           "amount": 0.057,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-13",
-          "payDate": "2022-12-27",
+          "payDate": "2022-12-18",
           "amount": 0.01,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-07",
-          "payDate": "2023-06-21",
+          "payDate": "2023-06-12",
           "amount": 0.041,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-20",
-          "payDate": "2024-01-03",
+          "payDate": "2023-12-25",
           "amount": 0.048,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-11",
-          "payDate": "2024-06-25",
+          "payDate": "2024-06-16",
           "amount": 0.04,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-17",
-          "payDate": "2024-12-31",
+          "payDate": "2024-12-22",
           "amount": 0.081,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-16",
-          "payDate": "2025-06-30",
+          "payDate": "2025-06-21",
           "amount": 0.045,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-16",
-          "payDate": "2025-12-30",
+          "payDate": "2025-12-21",
           "amount": 0.565,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-15",
-          "payDate": "2026-06-29",
+          "payDate": "2026-06-20",
           "amount": 0.138,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-15",
+          "payDate": "2026-12-20",
+          "amount": 0.041,
           "isSpecial": false
         }
       ]
@@ -14558,10 +14550,10 @@
       "price": 51.63,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 2.485,
-      "ttmRate": 2.485,
-      "growth1Y": 33.24,
-      "growth3Y": 9.82,
+      "annualRate": 2.461,
+      "ttmRate": 2.461,
+      "growth1Y": 27.32,
+      "growth3Y": 8.99,
       "payMonths": [
         1,
         2,
@@ -14576,375 +14568,374 @@
         11,
         12
       ],
-      "payDay": 5,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-21",
-          "payDate": "2027-01-04",
-          "amount": 0.182,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 26,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-20",
-          "payDate": "2022-01-03",
+          "payDate": "2021-12-25",
           "amount": 0.137,
           "isSpecial": false
         },
         {
           "exDate": "2022-01-24",
-          "payDate": "2022-02-07",
+          "payDate": "2022-01-29",
           "amount": 0.139,
           "isSpecial": false
         },
         {
           "exDate": "2022-02-22",
-          "payDate": "2022-03-08",
+          "payDate": "2022-02-27",
           "amount": 0.143,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-21",
-          "payDate": "2022-04-04",
+          "payDate": "2022-03-26",
           "amount": 0.145,
           "isSpecial": false
         },
         {
           "exDate": "2022-04-18",
-          "payDate": "2022-05-02",
+          "payDate": "2022-04-23",
           "amount": 0.143,
           "isSpecial": false
         },
         {
           "exDate": "2022-05-23",
-          "payDate": "2022-06-06",
+          "payDate": "2022-05-28",
           "amount": 0.142,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-21",
-          "payDate": "2022-07-05",
+          "payDate": "2022-06-26",
           "amount": 0.142,
           "isSpecial": false
         },
         {
           "exDate": "2022-07-18",
-          "payDate": "2022-08-01",
+          "payDate": "2022-07-23",
           "amount": 0.141,
           "isSpecial": false
         },
         {
           "exDate": "2022-08-22",
-          "payDate": "2022-09-05",
+          "payDate": "2022-08-27",
           "amount": 0.141,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-19",
-          "payDate": "2022-10-03",
+          "payDate": "2022-09-24",
           "amount": 0.141,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-24",
-          "payDate": "2022-11-07",
+          "payDate": "2022-10-29",
           "amount": 0.141,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-21",
-          "payDate": "2022-12-05",
+          "payDate": "2022-11-26",
           "amount": 0.143,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-19",
-          "payDate": "2023-01-02",
+          "payDate": "2022-12-24",
           "amount": 0.144,
           "isSpecial": false
         },
         {
           "exDate": "2023-01-23",
-          "payDate": "2023-02-06",
+          "payDate": "2023-01-28",
           "amount": 0.145,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-21",
-          "payDate": "2023-03-07",
+          "payDate": "2023-02-26",
           "amount": 0.146,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-20",
-          "payDate": "2023-04-03",
+          "payDate": "2023-03-25",
           "amount": 0.147,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-24",
-          "payDate": "2023-05-08",
+          "payDate": "2023-04-29",
           "amount": 0.148,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-22",
-          "payDate": "2023-06-05",
+          "payDate": "2023-05-27",
           "amount": 0.151,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-20",
-          "payDate": "2023-07-04",
+          "payDate": "2023-06-25",
           "amount": 0.155,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-24",
-          "payDate": "2023-08-07",
+          "payDate": "2023-07-29",
           "amount": 0.158,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-21",
-          "payDate": "2023-09-04",
+          "payDate": "2023-08-26",
           "amount": 0.162,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-18",
-          "payDate": "2023-10-02",
+          "payDate": "2023-09-23",
           "amount": 0.179,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-23",
-          "payDate": "2023-11-06",
+          "payDate": "2023-10-28",
           "amount": 0.177,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-20",
-          "payDate": "2023-12-04",
+          "payDate": "2023-11-25",
           "amount": 0.164,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-18",
-          "payDate": "2024-01-01",
+          "payDate": "2023-12-23",
           "amount": 0.169,
           "isSpecial": false
         },
         {
           "exDate": "2024-01-22",
-          "payDate": "2024-02-05",
+          "payDate": "2024-01-27",
           "amount": 0.153,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-20",
-          "payDate": "2024-03-05",
+          "payDate": "2024-02-25",
           "amount": 0.145,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-18",
-          "payDate": "2024-04-01",
+          "payDate": "2024-03-23",
           "amount": 0.134,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-22",
-          "payDate": "2024-05-06",
+          "payDate": "2024-04-27",
           "amount": 0.141,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-20",
-          "payDate": "2024-06-03",
+          "payDate": "2024-05-25",
           "amount": 0.136,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-24",
-          "payDate": "2024-07-08",
+          "payDate": "2024-06-29",
           "amount": 0.13,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-22",
-          "payDate": "2024-08-05",
+          "payDate": "2024-07-27",
           "amount": 0.135,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-19",
-          "payDate": "2024-09-02",
+          "payDate": "2024-08-24",
           "amount": 0.131,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-23",
-          "payDate": "2024-10-07",
+          "payDate": "2024-09-28",
           "amount": 0.132,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-21",
-          "payDate": "2024-11-04",
+          "payDate": "2024-10-26",
           "amount": 0.133,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-18",
-          "payDate": "2024-12-02",
+          "payDate": "2024-11-23",
           "amount": 0.138,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 0.138,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-21",
-          "payDate": "2025-02-04",
+          "payDate": "2025-01-26",
           "amount": 0.138,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-24",
-          "payDate": "2025-03-10",
+          "payDate": "2025-03-01",
           "amount": 0.138,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-24",
-          "payDate": "2025-04-07",
+          "payDate": "2025-03-29",
           "amount": 0.139,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-21",
-          "payDate": "2025-05-05",
+          "payDate": "2025-04-26",
           "amount": 0.14,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-19",
-          "payDate": "2025-06-02",
+          "payDate": "2025-05-24",
           "amount": 0.146,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-23",
-          "payDate": "2025-07-07",
+          "payDate": "2025-06-28",
           "amount": 0.151,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-21",
-          "payDate": "2025-08-04",
+          "payDate": "2025-07-26",
           "amount": 0.157,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-18",
-          "payDate": "2025-09-01",
+          "payDate": "2025-08-23",
           "amount": 0.162,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-22",
-          "payDate": "2025-10-06",
+          "payDate": "2025-09-27",
           "amount": 0.178,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-20",
-          "payDate": "2025-11-03",
+          "payDate": "2025-10-25",
           "amount": 0.183,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-24",
-          "payDate": "2025-12-08",
+          "payDate": "2025-11-29",
           "amount": 0.195,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-22",
-          "payDate": "2026-01-05",
+          "payDate": "2025-12-27",
           "amount": 0.206,
           "isSpecial": false
         },
         {
           "exDate": "2026-01-20",
-          "payDate": "2026-02-03",
+          "payDate": "2026-01-25",
           "amount": 0.203,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-23",
-          "payDate": "2026-03-09",
+          "payDate": "2026-02-28",
           "amount": 0.209,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-23",
-          "payDate": "2026-04-06",
+          "payDate": "2026-03-28",
           "amount": 0.207,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-20",
-          "payDate": "2026-05-04",
+          "payDate": "2026-04-25",
           "amount": 0.208,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-18",
-          "payDate": "2026-06-01",
+          "payDate": "2026-05-23",
           "amount": 0.209,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-22",
-          "payDate": "2026-07-06",
+          "payDate": "2026-06-27",
           "amount": 0.211,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-20",
-          "payDate": "2026-08-03",
+          "payDate": "2026-07-25",
           "amount": 0.215,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-24",
-          "payDate": "2026-09-07",
+          "payDate": "2026-08-29",
           "amount": 0.22,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-21",
-          "payDate": "2026-10-05",
+          "payDate": "2026-09-26",
           "amount": 0.202,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-19",
-          "payDate": "2026-11-02",
+          "payDate": "2026-10-24",
           "amount": 0.201,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-23",
-          "payDate": "2026-12-07",
+          "payDate": "2026-11-28",
           "amount": 0.194,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-21",
+          "payDate": "2026-12-26",
+          "amount": 0.182,
           "isSpecial": false
         }
       ]
@@ -14956,145 +14947,144 @@
       "price": 740.23,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 7.583,
-      "ttmRate": 7.583,
-      "growth1Y": 4.54,
-      "growth3Y": -3.41,
+      "annualRate": 7.927,
+      "ttmRate": 7.927,
+      "growth1Y": 8.87,
+      "growth3Y": 6.12,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        3,
+        6,
+        9,
+        12
       ],
-      "payDay": 2,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-18",
-          "payDate": "2027-01-01",
-          "amount": 2.337,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 23,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-17",
-          "payDate": "2021-12-31",
+          "payDate": "2021-12-22",
           "amount": 1.633,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-18",
-          "payDate": "2022-04-01",
+          "payDate": "2022-03-23",
           "amount": 1.366,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-17",
-          "payDate": "2022-07-01",
+          "payDate": "2022-06-22",
           "amount": 1.577,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-16",
-          "payDate": "2022-09-30",
+          "payDate": "2022-09-21",
           "amount": 1.596,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-16",
-          "payDate": "2022-12-30",
+          "payDate": "2022-12-21",
           "amount": 1.781,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-17",
-          "payDate": "2023-03-31",
+          "payDate": "2023-03-22",
           "amount": 1.506,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-16",
-          "payDate": "2023-06-30",
+          "payDate": "2023-06-21",
           "amount": 1.638,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-15",
-          "payDate": "2023-09-29",
+          "payDate": "2023-09-20",
           "amount": 1.583,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-15",
-          "payDate": "2023-12-29",
+          "payDate": "2023-12-20",
           "amount": 1.906,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-15",
-          "payDate": "2024-03-29",
+          "payDate": "2024-03-20",
           "amount": 1.595,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-21",
-          "payDate": "2024-07-05",
+          "payDate": "2024-06-26",
           "amount": 1.759,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-20",
-          "payDate": "2024-10-04",
+          "payDate": "2024-09-25",
           "amount": 1.746,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-20",
-          "payDate": "2025-01-03",
+          "payDate": "2024-12-25",
           "amount": 1.966,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-21",
-          "payDate": "2025-04-04",
+          "payDate": "2025-03-26",
           "amount": 1.696,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-20",
-          "payDate": "2025-07-04",
+          "payDate": "2025-06-25",
           "amount": 1.761,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-19",
-          "payDate": "2025-10-03",
+          "payDate": "2025-09-24",
           "amount": 1.831,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-19",
-          "payDate": "2026-01-02",
+          "payDate": "2025-12-24",
           "amount": 1.993,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-20",
-          "payDate": "2026-04-03",
+          "payDate": "2026-03-25",
           "amount": 1.797,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-18",
-          "payDate": "2026-07-02",
+          "payDate": "2026-06-23",
           "amount": 1.904,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-18",
-          "payDate": "2026-10-02",
+          "payDate": "2026-09-23",
           "amount": 1.889,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-18",
+          "payDate": "2026-12-23",
+          "amount": 2.337,
           "isSpecial": false
         }
       ]
@@ -15106,145 +15096,144 @@
       "price": 47.87,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 2.06,
-      "ttmRate": 2.06,
-      "growth1Y": 5.37,
-      "growth3Y": -4.08,
+      "annualRate": 2.166,
+      "ttmRate": 2.166,
+      "growth1Y": 10.68,
+      "growth3Y": 5.84,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        3,
+        6,
+        9,
+        12
       ],
-      "payDay": 5,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-21",
-          "payDate": "2027-01-04",
-          "amount": 0.655,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 27,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-17",
-          "payDate": "2021-12-31",
+          "payDate": "2021-12-22",
           "amount": 0.128,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-18",
-          "payDate": "2022-04-01",
+          "payDate": "2022-03-23",
           "amount": 0.653,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-17",
-          "payDate": "2022-07-01",
+          "payDate": "2022-06-22",
           "amount": 0.405,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-16",
-          "payDate": "2022-09-30",
+          "payDate": "2022-09-21",
           "amount": 0.418,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-16",
-          "payDate": "2022-12-30",
+          "payDate": "2022-12-21",
           "amount": 0.507,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-17",
-          "payDate": "2023-03-31",
+          "payDate": "2023-03-22",
           "amount": 0.387,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-16",
-          "payDate": "2023-06-30",
+          "payDate": "2023-06-21",
           "amount": 0.465,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-15",
-          "payDate": "2023-09-29",
+          "payDate": "2023-09-20",
           "amount": 0.441,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-15",
-          "payDate": "2023-12-29",
+          "payDate": "2023-12-20",
           "amount": 0.534,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-15",
-          "payDate": "2024-03-29",
+          "payDate": "2024-03-20",
           "amount": 0.373,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-21",
-          "payDate": "2024-07-05",
+          "payDate": "2024-06-26",
           "amount": 0.487,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-20",
-          "payDate": "2024-10-04",
+          "payDate": "2024-09-25",
           "amount": 0.457,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-20",
-          "payDate": "2025-01-03",
+          "payDate": "2024-12-25",
           "amount": 0.547,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-24",
-          "payDate": "2025-04-07",
+          "payDate": "2025-03-29",
           "amount": 0.419,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-23",
-          "payDate": "2025-07-07",
+          "payDate": "2025-06-28",
           "amount": 0.5,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-22",
-          "payDate": "2025-10-06",
+          "payDate": "2025-09-27",
           "amount": 0.489,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-22",
-          "payDate": "2026-01-05",
+          "payDate": "2025-12-27",
           "amount": 0.549,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-23",
-          "payDate": "2026-04-06",
+          "payDate": "2026-03-28",
           "amount": 0.45,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-22",
-          "payDate": "2026-07-06",
+          "payDate": "2026-06-27",
           "amount": 0.543,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-21",
-          "payDate": "2026-10-05",
+          "payDate": "2026-09-26",
           "amount": 0.518,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-21",
+          "payDate": "2026-12-26",
+          "amount": 0.655,
           "isSpecial": false
         }
       ]
@@ -15256,10 +15245,10 @@
       "price": 51.12,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 6.317,
-      "ttmRate": 6.317,
-      "growth1Y": 3.03,
-      "growth3Y": 6.1,
+      "annualRate": 5.785,
+      "ttmRate": 5.785,
+      "growth1Y": -5.89,
+      "growth3Y": 2.88,
       "payMonths": [
         1,
         2,
@@ -15274,307 +15263,307 @@
         11,
         12
       ],
-      "payDay": 4,
-      "typicalExToPayLag": 14,
+      "payDay": 24,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2022-09-21",
-          "payDate": "2022-10-05",
+          "payDate": "2022-09-26",
           "amount": 0.485,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-26",
-          "payDate": "2022-11-09",
+          "payDate": "2022-10-31",
           "amount": 0.465,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-23",
-          "payDate": "2022-12-07",
+          "payDate": "2022-11-28",
           "amount": 0.478,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-23",
-          "payDate": "2023-01-06",
+          "payDate": "2022-12-28",
           "amount": 0.461,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-23",
-          "payDate": "2023-03-09",
+          "payDate": "2023-02-28",
           "amount": 0.472,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-22",
-          "payDate": "2023-04-05",
+          "payDate": "2023-03-27",
           "amount": 0.466,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-26",
-          "payDate": "2023-05-10",
+          "payDate": "2023-05-01",
           "amount": 0.482,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-24",
-          "payDate": "2023-06-07",
+          "payDate": "2023-05-29",
           "amount": 0.487,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-22",
-          "payDate": "2023-07-06",
+          "payDate": "2023-06-27",
           "amount": 0.497,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-26",
-          "payDate": "2023-08-09",
+          "payDate": "2023-07-31",
           "amount": 0.505,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-23",
-          "payDate": "2023-09-06",
+          "payDate": "2023-08-28",
           "amount": 0.486,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-20",
-          "payDate": "2023-10-04",
+          "payDate": "2023-09-25",
           "amount": 0.49,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-25",
-          "payDate": "2023-11-08",
+          "payDate": "2023-10-30",
           "amount": 0.465,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-22",
-          "payDate": "2023-12-06",
+          "payDate": "2023-11-27",
           "amount": 0.478,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-20",
-          "payDate": "2024-01-03",
+          "payDate": "2023-12-25",
           "amount": 0.485,
           "isSpecial": false
         },
         {
           "exDate": "2024-01-24",
-          "payDate": "2024-02-07",
+          "payDate": "2024-01-29",
           "amount": 0.49,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-21",
-          "payDate": "2024-03-06",
+          "payDate": "2024-02-26",
           "amount": 0.497,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-20",
-          "payDate": "2024-04-03",
+          "payDate": "2024-03-25",
           "amount": 0.501,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-24",
-          "payDate": "2024-05-08",
+          "payDate": "2024-04-29",
           "amount": 0.489,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-22",
-          "payDate": "2024-06-05",
+          "payDate": "2024-05-27",
           "amount": 0.5,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-26",
-          "payDate": "2024-07-10",
+          "payDate": "2024-07-01",
           "amount": 0.505,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-24",
-          "payDate": "2024-08-07",
+          "payDate": "2024-07-29",
           "amount": 0.509,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-21",
-          "payDate": "2024-09-04",
+          "payDate": "2024-08-26",
           "amount": 0.556,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-25",
-          "payDate": "2024-10-09",
+          "payDate": "2024-09-30",
           "amount": 0.515,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-23",
-          "payDate": "2024-11-06",
+          "payDate": "2024-10-28",
           "amount": 0.52,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-20",
-          "payDate": "2024-12-04",
+          "payDate": "2024-11-25",
           "amount": 0.521,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-24",
-          "payDate": "2025-01-07",
+          "payDate": "2024-12-29",
           "amount": 0.516,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-22",
-          "payDate": "2025-02-05",
+          "payDate": "2025-01-27",
           "amount": 0.517,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-26",
-          "payDate": "2025-03-12",
+          "payDate": "2025-03-03",
           "amount": 0.514,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-26",
-          "payDate": "2025-04-09",
+          "payDate": "2025-03-31",
           "amount": 0.506,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-23",
-          "payDate": "2025-05-07",
+          "payDate": "2025-04-28",
           "amount": 0.462,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-21",
-          "payDate": "2025-06-04",
+          "payDate": "2025-05-26",
           "amount": 0.506,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-25",
-          "payDate": "2025-07-09",
+          "payDate": "2025-06-30",
           "amount": 0.505,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-23",
-          "payDate": "2025-08-06",
+          "payDate": "2025-07-28",
           "amount": 0.511,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-20",
-          "payDate": "2025-09-03",
+          "payDate": "2025-08-25",
           "amount": 0.518,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-24",
-          "payDate": "2025-10-08",
+          "payDate": "2025-09-29",
           "amount": 0.527,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-22",
-          "payDate": "2025-11-05",
+          "payDate": "2025-10-27",
           "amount": 0.527,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-26",
-          "payDate": "2025-12-10",
+          "payDate": "2025-12-01",
           "amount": 0.522,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-24",
-          "payDate": "2026-01-07",
+          "payDate": "2025-12-29",
           "amount": 0.532,
           "isSpecial": false
         },
         {
           "exDate": "2026-01-21",
-          "payDate": "2026-02-04",
+          "payDate": "2026-01-26",
           "amount": 0.531,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-18",
-          "payDate": "2026-03-04",
+          "payDate": "2026-02-23",
           "amount": 0.522,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-18",
-          "payDate": "2026-04-01",
+          "payDate": "2026-03-23",
           "amount": 0.51,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-22",
-          "payDate": "2026-05-06",
+          "payDate": "2026-04-27",
           "amount": 0.525,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-20",
-          "payDate": "2026-06-03",
+          "payDate": "2026-05-25",
           "amount": 0.535,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-16",
-          "payDate": "2026-06-30",
+          "payDate": "2026-06-21",
           "amount": 0.531,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-22",
-          "payDate": "2026-08-05",
+          "payDate": "2026-07-27",
           "amount": 0.53,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-19",
-          "payDate": "2026-09-02",
+          "payDate": "2026-08-24",
           "amount": 0.542,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-16",
-          "payDate": "2026-09-30",
+          "payDate": "2026-09-21",
           "amount": 0.534,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-21",
-          "payDate": "2026-11-04",
+          "payDate": "2026-10-26",
           "amount": 0.509,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-18",
-          "payDate": "2026-12-02",
+          "payDate": "2026-11-23",
           "amount": 0.516,
           "isSpecial": false
         }
@@ -16506,9 +16495,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.68,
-      "ttmRate": 5.56,
-      "growth1Y": 2.96,
-      "growth3Y": 2.26,
+      "ttmRate": 5.6,
+      "growth1Y": 2.94,
+      "growth3Y": 2.5,
       "payMonths": [
         3,
         6,
@@ -16658,7 +16647,7 @@
       "annualRate": 2.16,
       "ttmRate": 2.1,
       "growth1Y": 3.96,
-      "growth3Y": 3.03,
+      "growth3Y": 2.85,
       "payMonths": [
         1,
         4,
@@ -16805,10 +16794,10 @@
       "price": 75.5,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 2.658,
-      "ttmRate": 2.658,
-      "growth1Y": 25.44,
-      "growth3Y": 25.44,
+      "annualRate": 2.426,
+      "ttmRate": 2.426,
+      "growth1Y": 3.19,
+      "growth3Y": 3.19,
       "payMonths": [
         1,
         2,
@@ -16823,133 +16812,133 @@
         11,
         12
       ],
-      "payDay": 15,
-      "typicalExToPayLag": 14,
+      "payDay": 6,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2025-04-01",
-          "payDate": "2025-04-15",
+          "payDate": "2025-04-06",
           "amount": 0.227,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-01",
-          "payDate": "2025-05-15",
+          "payDate": "2025-05-06",
           "amount": 0.215,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-02",
-          "payDate": "2025-06-16",
+          "payDate": "2025-06-07",
           "amount": 0.223,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-01",
-          "payDate": "2025-07-15",
+          "payDate": "2025-07-06",
           "amount": 0.241,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-01",
-          "payDate": "2025-08-15",
+          "payDate": "2025-08-06",
           "amount": 0.248,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-02",
-          "payDate": "2025-09-16",
+          "payDate": "2025-09-07",
           "amount": 0.254,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-01",
-          "payDate": "2025-10-15",
+          "payDate": "2025-10-06",
           "amount": 0.244,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-03",
-          "payDate": "2025-11-17",
+          "payDate": "2025-11-08",
           "amount": 0.238,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-01",
-          "payDate": "2025-12-15",
+          "payDate": "2025-12-06",
           "amount": 0.229,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-18",
-          "payDate": "2026-01-01",
+          "payDate": "2025-12-23",
           "amount": 0.232,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-02",
-          "payDate": "2026-02-16",
+          "payDate": "2026-02-07",
           "amount": 0.229,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-02",
-          "payDate": "2026-03-16",
+          "payDate": "2026-03-07",
           "amount": 0.199,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-01",
-          "payDate": "2026-04-15",
+          "payDate": "2026-04-06",
           "amount": 0.211,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-01",
-          "payDate": "2026-05-15",
+          "payDate": "2026-05-06",
           "amount": 0.216,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-01",
-          "payDate": "2026-06-15",
+          "payDate": "2026-06-06",
           "amount": 0.218,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-01",
-          "payDate": "2026-07-15",
+          "payDate": "2026-07-06",
           "amount": 0.213,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-03",
-          "payDate": "2026-08-17",
+          "payDate": "2026-08-08",
           "amount": 0.226,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-01",
-          "payDate": "2026-09-15",
+          "payDate": "2026-09-06",
           "amount": 0.222,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-01",
-          "payDate": "2026-10-15",
+          "payDate": "2026-10-06",
           "amount": 0.218,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-02",
-          "payDate": "2026-11-16",
+          "payDate": "2026-11-07",
           "amount": 0.239,
           "isSpecial": false
         },
         {
           "exDate": "2026-12-01",
-          "payDate": "2026-12-15",
+          "payDate": "2026-12-06",
           "amount": 0.235,
           "isSpecial": false
         }
@@ -16963,9 +16952,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.84,
-      "ttmRate": 1.81,
-      "growth1Y": 3.49,
-      "growth3Y": 4.52,
+      "ttmRate": 1.82,
+      "growth1Y": 3.06,
+      "growth3Y": 4.17,
       "payMonths": [
         1,
         4,
@@ -17112,145 +17101,144 @@
       "price": 245.15,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 3.646,
-      "ttmRate": 3.646,
-      "growth1Y": 2.7,
-      "growth3Y": 4.86,
+      "annualRate": 3.831,
+      "ttmRate": 3.831,
+      "growth1Y": 7.67,
+      "growth3Y": 6.08,
       "payMonths": [
-        1,
         4,
         7,
-        10
+        10,
+        12
       ],
-      "payDay": 10,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-21",
-          "payDate": "2027-01-04",
-          "amount": 1.069,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 3,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-20",
-          "payDate": "2022-01-03",
+          "payDate": "2021-12-25",
           "amount": 0.773,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-21",
-          "payDate": "2022-04-04",
+          "payDate": "2022-03-26",
           "amount": 0.694,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-21",
-          "payDate": "2022-07-05",
+          "payDate": "2022-06-26",
           "amount": 0.695,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-19",
-          "payDate": "2022-10-03",
+          "payDate": "2022-09-24",
           "amount": 0.715,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-20",
-          "payDate": "2023-01-03",
+          "payDate": "2022-12-25",
           "amount": 0.869,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-24",
-          "payDate": "2023-04-07",
+          "payDate": "2023-03-29",
           "amount": 0.749,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-29",
-          "payDate": "2023-07-13",
+          "payDate": "2023-07-04",
           "amount": 0.773,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-28",
-          "payDate": "2023-10-12",
+          "payDate": "2023-10-03",
           "amount": 0.771,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-21",
-          "payDate": "2024-01-04",
+          "payDate": "2023-12-26",
           "amount": 0.916,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-22",
-          "payDate": "2024-04-05",
+          "payDate": "2024-03-27",
           "amount": 0.769,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-07-03",
           "amount": 0.899,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-27",
-          "payDate": "2024-10-11",
+          "payDate": "2024-10-02",
           "amount": 0.835,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 0.876,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-27",
-          "payDate": "2025-04-10",
+          "payDate": "2025-04-01",
           "amount": 0.938,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-07-05",
           "amount": 0.871,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-29",
-          "payDate": "2025-10-13",
+          "payDate": "2025-10-04",
           "amount": 0.865,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-22",
-          "payDate": "2026-01-05",
+          "payDate": "2025-12-27",
           "amount": 0.884,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-27",
-          "payDate": "2026-04-10",
+          "payDate": "2026-04-01",
           "amount": 0.833,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-26",
-          "payDate": "2026-07-10",
+          "payDate": "2026-07-01",
           "amount": 0.999,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-28",
-          "payDate": "2026-10-12",
+          "payDate": "2026-10-03",
           "amount": 0.93,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-21",
+          "payDate": "2026-12-26",
+          "amount": 1.069,
           "isSpecial": false
         }
       ]
@@ -17262,145 +17250,144 @@
       "price": 680.68,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 7.428,
-      "ttmRate": 7.428,
-      "growth1Y": 5.57,
-      "growth3Y": 6.05,
+      "annualRate": 7.701,
+      "ttmRate": 7.701,
+      "growth1Y": 8.96,
+      "growth3Y": 6.6,
       "payMonths": [
-        1,
         4,
         7,
-        10
+        10,
+        12
       ],
-      "payDay": 10,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-21",
-          "payDate": "2027-01-04",
-          "amount": 2.044,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 3,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-21",
-          "payDate": "2022-01-04",
+          "payDate": "2021-12-26",
           "amount": 1.533,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-24",
-          "payDate": "2022-04-07",
+          "payDate": "2022-03-29",
           "amount": 1.374,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-29",
-          "payDate": "2022-07-13",
+          "payDate": "2022-07-04",
           "amount": 1.432,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-28",
-          "payDate": "2022-10-12",
+          "payDate": "2022-10-03",
           "amount": 1.469,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-20",
-          "payDate": "2023-01-03",
+          "payDate": "2022-12-25",
           "amount": 1.672,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-24",
-          "payDate": "2023-04-07",
+          "payDate": "2023-03-29",
           "amount": 1.487,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-29",
-          "payDate": "2023-07-13",
+          "payDate": "2023-07-04",
           "amount": 1.576,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-28",
-          "payDate": "2023-10-12",
+          "payDate": "2023-10-03",
           "amount": 1.493,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-20",
-          "payDate": "2024-01-03",
+          "payDate": "2023-12-25",
           "amount": 1.801,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-22",
-          "payDate": "2024-04-05",
+          "payDate": "2024-03-27",
           "amount": 1.543,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-07-03",
           "amount": 1.784,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-27",
-          "payDate": "2024-10-11",
+          "payDate": "2024-10-02",
           "amount": 1.639,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 1.739,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-27",
-          "payDate": "2025-04-10",
+          "payDate": "2025-04-01",
           "amount": 1.812,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-07-05",
           "amount": 1.745,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-29",
-          "payDate": "2025-10-13",
+          "payDate": "2025-10-04",
           "amount": 1.74,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-22",
-          "payDate": "2026-01-05",
+          "payDate": "2025-12-27",
           "amount": 1.771,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-27",
-          "payDate": "2026-04-10",
+          "payDate": "2026-04-01",
           "amount": 1.872,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-26",
-          "payDate": "2026-07-10",
+          "payDate": "2026-07-01",
           "amount": 1.962,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-28",
-          "payDate": "2026-10-12",
+          "payDate": "2026-10-03",
           "amount": 1.823,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-21",
+          "payDate": "2026-12-26",
+          "amount": 2.044,
           "isSpecial": false
         }
       ]
@@ -17412,145 +17399,144 @@
       "price": 364.72,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 3.949,
-      "ttmRate": 3.949,
-      "growth1Y": 5.42,
-      "growth3Y": 5.72,
+      "annualRate": 4.123,
+      "ttmRate": 4.123,
+      "growth1Y": 9.77,
+      "growth3Y": 6.5,
       "payMonths": [
-        1,
         4,
         7,
-        10
+        10,
+        12
       ],
-      "payDay": 10,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-22",
-          "payDate": "2027-01-05",
-          "amount": 1.125,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 3,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-27",
-          "payDate": "2022-01-10",
+          "payDate": "2022-01-01",
           "amount": 0.859,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-23",
-          "payDate": "2022-04-06",
+          "payDate": "2022-03-28",
           "amount": 0.708,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-23",
-          "payDate": "2022-07-07",
+          "payDate": "2022-06-28",
           "amount": 0.749,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-23",
-          "payDate": "2022-10-07",
+          "payDate": "2022-09-28",
           "amount": 0.796,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-22",
-          "payDate": "2023-01-05",
+          "payDate": "2022-12-27",
           "amount": 0.931,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-23",
-          "payDate": "2023-04-06",
+          "payDate": "2023-03-28",
           "amount": 0.786,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-23",
-          "payDate": "2023-07-07",
+          "payDate": "2023-06-28",
           "amount": 0.827,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-21",
-          "payDate": "2023-10-05",
+          "payDate": "2023-09-26",
           "amount": 0.798,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-21",
-          "payDate": "2024-01-04",
+          "payDate": "2023-12-26",
           "amount": 1.002,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-22",
-          "payDate": "2024-04-05",
+          "payDate": "2024-03-27",
           "amount": 0.911,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-07-03",
           "amount": 0.952,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-27",
-          "payDate": "2024-10-11",
+          "payDate": "2024-10-02",
           "amount": 0.871,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-23",
-          "payDate": "2025-01-06",
+          "payDate": "2024-12-28",
           "amount": 0.941,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-27",
-          "payDate": "2025-04-10",
+          "payDate": "2025-04-01",
           "amount": 0.985,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-07-05",
           "amount": 0.913,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-29",
-          "payDate": "2025-10-13",
+          "payDate": "2025-10-04",
           "amount": 0.907,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-22",
-          "payDate": "2026-01-05",
+          "payDate": "2025-12-27",
           "amount": 0.951,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-27",
-          "payDate": "2026-04-10",
+          "payDate": "2026-04-01",
           "amount": 0.998,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-26",
-          "payDate": "2026-07-10",
+          "payDate": "2026-07-01",
           "amount": 1.044,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-28",
-          "payDate": "2026-10-12",
+          "payDate": "2026-10-03",
           "amount": 0.956,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-22",
+          "payDate": "2026-12-27",
+          "amount": 1.125,
           "isSpecial": false
         }
       ]
@@ -17562,137 +17548,137 @@
       "price": 161.22,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 3.676,
-      "ttmRate": 3.676,
-      "growth1Y": 4.49,
-      "growth3Y": 3.1,
+      "annualRate": 2.729,
+      "ttmRate": 2.729,
+      "growth1Y": -22.05,
+      "growth3Y": -7.77,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        3,
+        6,
+        9,
+        12
       ],
-      "payDay": 2,
-      "typicalExToPayLag": 14,
+      "payDay": 24,
+      "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-20",
-          "payDate": "2022-01-03",
+          "payDate": "2021-12-25",
           "amount": 0.939,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-21",
-          "payDate": "2022-04-04",
+          "payDate": "2022-03-26",
           "amount": 0.662,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-21",
-          "payDate": "2022-07-05",
+          "payDate": "2022-06-26",
           "amount": 0.848,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-19",
-          "payDate": "2022-10-03",
+          "payDate": "2022-09-24",
           "amount": 0.767,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-19",
-          "payDate": "2023-01-02",
+          "payDate": "2022-12-24",
           "amount": 0.975,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-20",
-          "payDate": "2023-04-03",
+          "payDate": "2023-03-25",
           "amount": 0.717,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-20",
-          "payDate": "2023-07-04",
+          "payDate": "2023-06-25",
           "amount": 0.877,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-18",
-          "payDate": "2023-10-02",
+          "payDate": "2023-09-23",
           "amount": 0.785,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-18",
-          "payDate": "2024-01-01",
+          "payDate": "2023-12-23",
           "amount": 1.1,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-15",
-          "payDate": "2024-03-29",
+          "payDate": "2024-03-20",
           "amount": 0.656,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-21",
-          "payDate": "2024-07-05",
+          "payDate": "2024-06-26",
           "amount": 1.024,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-20",
-          "payDate": "2024-10-04",
+          "payDate": "2024-09-25",
           "amount": 0.851,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-20",
-          "payDate": "2025-01-03",
+          "payDate": "2024-12-25",
           "amount": 0.964,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-21",
-          "payDate": "2025-04-04",
+          "payDate": "2025-03-26",
           "amount": 0.85,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-20",
-          "payDate": "2025-07-04",
+          "payDate": "2025-06-25",
           "amount": 0.862,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-19",
-          "payDate": "2025-10-03",
+          "payDate": "2025-09-24",
           "amount": 0.842,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-19",
-          "payDate": "2026-01-02",
+          "payDate": "2025-12-24",
           "amount": 0.947,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-20",
-          "payDate": "2026-04-03",
+          "payDate": "2026-03-25",
           "amount": 0.862,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-18",
-          "payDate": "2026-07-02",
+          "payDate": "2026-06-23",
           "amount": 0.98,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-18",
-          "payDate": "2026-10-02",
+          "payDate": "2026-09-23",
           "amount": 0.887,
           "isSpecial": false
         }
@@ -17705,145 +17691,144 @@
       "price": 97.54,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 3.721,
-      "ttmRate": 3.721,
-      "growth1Y": 11.37,
-      "growth3Y": 9.27,
+      "annualRate": 3.744,
+      "ttmRate": 3.744,
+      "growth1Y": 12.94,
+      "growth3Y": 7.1,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        3,
+        6,
+        9,
+        12
       ],
-      "payDay": 2,
-      "typicalExToPayLag": 14,
-      "declared": [
-        {
-          "exDate": "2026-12-18",
-          "payDate": "2027-01-01",
-          "amount": 0.962,
-          "isSpecial": false
-        }
-      ],
+      "payDay": 23,
+      "typicalExToPayLag": 5,
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-20",
-          "payDate": "2022-01-03",
+          "payDate": "2021-12-25",
           "amount": 0.964,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-21",
-          "payDate": "2022-04-04",
+          "payDate": "2022-03-26",
           "amount": 0.312,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-21",
-          "payDate": "2022-07-05",
+          "payDate": "2022-06-26",
           "amount": 1.117,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-19",
-          "payDate": "2022-10-03",
+          "payDate": "2022-09-24",
           "amount": 0.706,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-19",
-          "payDate": "2023-01-02",
+          "payDate": "2022-12-24",
           "amount": 0.668,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-20",
-          "payDate": "2023-04-03",
+          "payDate": "2023-03-25",
           "amount": 0.314,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-20",
-          "payDate": "2023-07-04",
+          "payDate": "2023-06-25",
           "amount": 1.187,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-18",
-          "payDate": "2023-10-02",
+          "payDate": "2023-09-23",
           "amount": 0.683,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-18",
-          "payDate": "2024-01-01",
+          "payDate": "2023-12-23",
           "amount": 0.864,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-15",
-          "payDate": "2024-03-29",
+          "payDate": "2024-03-20",
           "amount": 0.616,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-21",
-          "payDate": "2024-07-05",
+          "payDate": "2024-06-26",
           "amount": 1.009,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-20",
-          "payDate": "2024-10-04",
+          "payDate": "2024-09-25",
           "amount": 0.697,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-20",
-          "payDate": "2025-01-03",
+          "payDate": "2024-12-25",
           "amount": 0.965,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-21",
-          "payDate": "2025-04-04",
+          "payDate": "2025-03-26",
           "amount": 0.6,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-20",
-          "payDate": "2025-07-04",
+          "payDate": "2025-06-25",
           "amount": 1.076,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-19",
-          "payDate": "2025-10-03",
+          "payDate": "2025-09-24",
           "amount": 0.7,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-19",
-          "payDate": "2026-01-02",
+          "payDate": "2025-12-24",
           "amount": 0.939,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-20",
-          "payDate": "2026-04-03",
+          "payDate": "2026-03-25",
           "amount": 0.708,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-18",
-          "payDate": "2026-07-02",
+          "payDate": "2026-06-23",
           "amount": 1.257,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-18",
-          "payDate": "2026-10-02",
+          "payDate": "2026-09-23",
           "amount": 0.817,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-18",
+          "payDate": "2026-12-23",
+          "amount": 0.962,
           "isSpecial": false
         }
       ]
@@ -18156,9 +18141,9 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 0.992,
-      "ttmRate": 0.979,
-      "growth1Y": 7.23,
-      "growth3Y": 8.97,
+      "ttmRate": 0.992,
+      "growth1Y": 5.53,
+      "growth3Y": 9.29,
       "payMonths": [
         1,
         4,
