@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="DivPulse" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1120'/%3E%3Crect x='14' y='34' width='8' height='16' rx='3' fill='%2310B981'/%3E%3Crect x='28' y='24' width='8' height='26' rx='3' fill='%2310B981'/%3E%3Crect x='42' y='16' width='8' height='34' rx='3' fill='%23F59E0B'/%3E%3Ccircle cx='18' cy='22' r='4' fill='%2338BDF8'/%3E%3C/svg%3E" />
-  <title>DivPulse — Dividend & Bond Income Tracker</title>
+  <title>DivPulse — Dividend &amp; Bond Income Tracker</title>
 
   <!-- Privacy-safe for public GitHub Pages: optional Google Sheet sync stays strictly on-device -->
   <script id="divpulse-config">
@@ -92,10 +92,6 @@
           </button>
           <select id="accountFilterSelect" class="bg-[#131C31] border border-[#1E293B] rounded-xl px-2 py-2 text-[11px] font-bold text-slate-200 focus:outline-none focus:border-emerald-500 max-w-[112px] truncate">
             <option value="All Accounts">All Accounts</option>
-            <option value="ROTH IRA">ROTH IRA</option>
-            <option value="Individual - TOD">Individual - TOD</option>
-            <option value="Primary">Primary</option>
-            <option value="Traditional IRA">Traditional IRA</option>
           </select>
           <button id="btnQuickTrade" type="button" class="flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-xs px-2.5 py-2 rounded-xl transition shadow-lg shadow-emerald-500/20">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
@@ -164,6 +160,24 @@
               <span id="kpiBondSplit" class="font-bold text-amber-300">$0</span>
             </div>
           </div>
+          <!-- Tax-Bucket Split (Auto-detected from account names) -->
+          <div class="mt-2 pt-2 border-t border-[#1E293B]/60 flex items-center justify-between text-[11px]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span class="text-slate-400">Tax-Advantaged</span>
+              <span id="kpiTaxAdvSplit" class="font-bold text-sky-300">$0</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span class="text-slate-400">Taxable</span>
+              <span id="kpiTaxableSplit" class="font-bold text-slate-200">$0</span>
+            </div>
+          </div>
+          <!-- DRIP Snowball Summary Callout -->
+          <div id="dripSnowballBanner" class="hidden mt-2.5 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-3 py-1.5 flex items-center justify-between text-[11px]">
+            <span class="text-emerald-200 font-medium">DRIP Snowball (Next 12M)</span>
+            <span id="dripSnowballVal" class="font-extrabold text-emerald-400">+$0.00/yr</span>
+          </div>
         </div>
 
         <!-- Actual Received Income Card -->
@@ -228,7 +242,7 @@
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div>
               <h2 class="text-sm font-bold text-white">Monthly Income</h2>
-              <p id="monthlyChartSubtitle" class="text-[11px] text-slate-400">Trailing 12M</p>
+              <p id="monthlyChartSubtitle" class="text-[11px] text-slate-400">Forward 12M</p>
             </div>
             <div class="inline-flex bg-[#0B1120] p-0.5 rounded-xl border border-[#1E293B]">
               <button id="btnMonthlyTTM" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-lg transition">TTM</button>
@@ -252,7 +266,7 @@
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div>
               <h2 class="text-sm font-bold text-white">Yearly Income</h2>
-              <p id="yearlyChartSubtitle" class="text-[11px] text-slate-400">Past 5Y</p>
+              <p id="yearlyChartSubtitle" class="text-[11px] text-slate-400">Fwd 5Y</p>
             </div>
             <div class="inline-flex bg-[#0B1120] p-0.5 rounded-xl border border-[#1E293B]">
               <button id="btnYearlyBWD" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-lg transition">Past 5Y</button>
@@ -352,10 +366,16 @@
           <button id="btnAllocIncome" type="button" class="py-2 text-xs font-bold rounded-xl transition">Income Distribution</button>
           <button id="btnAllocValue" type="button" class="py-2 text-xs font-bold rounded-xl transition">Portfolio Value</button>
         </div>
+        <!-- Breakdown Switcher: By Ticker | By Account | By Asset Class -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-1 grid grid-cols-3 gap-1">
+          <button data-allocview="ticker" type="button" class="alloc-view-btn py-1.5 text-[11px] font-bold rounded-xl transition">By Ticker</button>
+          <button data-allocview="account" type="button" class="alloc-view-btn py-1.5 text-[11px] font-bold rounded-xl transition">By Account</button>
+          <button data-allocview="class" type="button" class="alloc-view-btn py-1.5 text-[11px] font-bold rounded-xl transition">By Asset Class</button>
+        </div>
         <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4">
           <div class="flex items-center justify-between mb-2">
             <h2 id="allocChartTitle" class="text-sm font-bold text-white">Income Distribution</h2>
-            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 font-medium cursor-pointer">
+            <label id="allocGroupWrap" class="flex items-center gap-1.5 text-[11px] text-slate-300 font-medium cursor-pointer">
               <input id="chkGroupTicker" type="checkbox" checked class="accent-emerald-500 rounded" />
               Group by Ticker
             </label>
@@ -498,7 +518,7 @@
           </div>
         </div>
 
-        <!-- CSV Import (Fidelity Activity/History, Fidelity Positions, or Generic) -->
+        <!-- CSV Import -->
         <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl p-4 space-y-3">
           <div>
             <h2 class="text-sm font-bold text-white">Import Trades or Positions (CSV)</h2>
@@ -579,6 +599,8 @@
         </button>
       </div>
     </nav>
+  </div>
+
   <!-- ==================== MODAL: ADD / EDIT TRADE (BUY / SELL / OPENING) ==================== -->
   <div id="tradeModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto">
@@ -605,12 +627,8 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-semibold text-slate-400 mb-1">Account</label>
-            <select id="tAccount" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
-              <option value="ROTH IRA">ROTH IRA</option>
-              <option value="Individual - TOD">Individual - TOD</option>
-              <option value="Primary">Primary</option>
-              <option value="Traditional IRA">Traditional IRA</option>
-            </select>
+            <input id="tAccount" type="text" required list="knownAccountsList" placeholder="ROTH IRA or Taxable" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            <datalist id="knownAccountsList"></datalist>
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-400 mb-1">Asset Type</label>
@@ -651,7 +669,7 @@
           </div>
         </div>
 
-        <!-- Bond-Only Fields (Auto-shown for Corporate Bonds) -->
+        <!-- Bond-Only Fields -->
         <div id="tBondFields" class="hidden grid grid-cols-3 gap-2 bg-amber-500/5 border border-amber-500/20 rounded-xl p-2.5">
           <div>
             <label class="block text-[10px] font-semibold text-amber-300 mb-1">Coupon (%)</label>
@@ -812,6 +830,17 @@
           </div>
         </div>
 
+        <!-- Collapsible Recent Payouts (Ex-Date / Pay Date) from market-data.json -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl overflow-hidden">
+          <button id="btnToggleHdPayouts" type="button" class="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-slate-300">
+            <span>Recent Payouts (Ex-Date / Pay Date)</span>
+            <span id="hdPayoutsChevron" class="text-slate-400">▸</span>
+          </button>
+          <div id="hdPayoutsPanel" class="hidden px-4 pb-3 border-t border-[#1E293B] pt-2 max-h-56 overflow-y-auto space-y-1.5">
+            <p class="text-[11px] text-slate-500 text-center py-2">No market dividend history available.</p>
+          </div>
+        </div>
+
         <!-- Jump to Pre-Filtered Trade Ledger -->
         <button id="btnHdViewLedger" type="button" class="w-full bg-[#131C31] hover:bg-slate-800 border border-[#1E293B] text-sky-400 font-bold text-xs py-3 rounded-2xl transition flex items-center justify-center gap-1.5">
           View Trade History →
@@ -938,7 +967,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: CONFIRMATION ==================== -->
+  <!-- ==================== MODAL: CONFIRMATION (BULK ACTIONS ONLY) ==================== -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-xs rounded-2xl p-5 text-center space-y-4">
       <h3 id="confirmTitle" class="text-sm font-bold text-white">Confirm Action</h3>
@@ -948,6 +977,12 @@
         <button id="btnConfirmOk" type="button" class="flex-1 py-2 rounded-xl bg-rose-500 text-white font-bold text-xs">Confirm</button>
       </div>
     </div>
+  </div>
+
+  <!-- Floating 5-Second Undo Toast -->
+  <div id="undoToast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 border border-slate-700 text-slate-100 text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-[92vw]">
+    <span id="undoToastMsg" class="truncate">Deleted item</span>
+    <button id="btnUndoAction" type="button" class="text-emerald-400 hover:text-emerald-300 font-extrabold uppercase tracking-wide flex-shrink-0">Undo</button>
   </div>
 
   <!-- Toast -->
@@ -994,6 +1029,7 @@
         monthlyMode: 'fwd',        // 'ttm' | 'fwd'
         yearlyMode: 'fwd',         // 'bwd' | 'fwd'
         allocMode: 'income',       // 'income' | 'value'
+        allocView: 'ticker',       // 'ticker' | 'account' | 'class'
         groupByTicker: true,
         calYear: TODAY_YEAR,
         calMonth: TODAY_MONTH,
@@ -1013,6 +1049,8 @@
       let deferredInstallPrompt = null;
       let confirmCallback = null;
       let toastTimer = null;
+      let undoTimer = null;
+      let undoCallback = null;
       let cloudPushTimer = null;
 
       // =======================================================================
@@ -1081,6 +1119,10 @@
       function makeIso(y, m, d) { return y + '-' + String(m).padStart(2, '0') + '-' + String(clampDay(y, m, d)).padStart(2, '0'); }
       function ymKey(y, m) { return y + '-' + String(m).padStart(2, '0'); }
 
+      function isTaxAdvantagedAccount(name) {
+        return /\b(roth|ira|401k|401\(k\)|403b|457|hsa|sep|simple|rollover|pension)\b/i.test(String(name || ''));
+      }
+
       function showToast(msg, isError) {
         const el = byId('toast');
         if (!el) return;
@@ -1091,6 +1133,20 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
       }
+
+      function showUndoToast(msg, onUndo) {
+        const el = byId('undoToast');
+        if (!el) return;
+        byId('undoToastMsg').textContent = msg;
+        undoCallback = onUndo;
+        el.classList.remove('hidden');
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          undoCallback = null;
+        }, 5000);
+      }
+
       function openConfirm(title, msg, onOk) {
         byId('confirmTitle').textContent = title;
         byId('confirmMessage').textContent = msg;
@@ -1108,10 +1164,37 @@
       function makePosKey(account, symbol) {
         return String(account || 'Primary').trim() + '::' + String(symbol || '').trim().toUpperCase();
       }
+      function getUniqueAccounts() {
+        const set = new Set();
+        state.transactions.forEach(t => { if (t.account) set.add(String(t.account).trim()); });
+        allHoldingsUnion().forEach(h => { if (h.account) set.add(String(h.account).trim()); });
+        return Array.from(set).sort((a, b) => a.localeCompare(b));
+      }
+      function refreshAccountDropdowns() {
+        const accounts = getUniqueAccounts();
+        const sel = byId('accountFilterSelect');
+        if (sel) {
+          const prev = state.accountFilter;
+          sel.innerHTML = '<option value="All Accounts">All Accounts</option>' +
+            accounts.map(a => '<option value="' + escHtml(a) + '">' + escHtml(a) + '</option>').join('');
+          if (prev === 'All Accounts' || accounts.includes(prev)) {
+            sel.value = prev;
+          } else {
+            state.accountFilter = 'All Accounts';
+            sel.value = 'All Accounts';
+          }
+        }
+        const dl = byId('knownAccountsList');
+        if (dl) {
+          const suggestions = accounts.length ? accounts : ['ROTH IRA', 'Individual - TOD', 'Primary', 'Traditional IRA'];
+          dl.innerHTML = suggestions.map(a => '<option value="' + escHtml(a) + '"></option>').join('');
+        }
+      }
+
       function isBondSymbolOrDesc(sym, desc) {
         const s = String(sym || '').trim().toUpperCase();
         const d = String(desc || '').toUpperCase();
-        return /^[0-9A-Z]{9}$/.test(s) && /\d/.test(s) || /\bNOTE\b|\bBOND\b|\bDEBENTURE\b|\d+\.\d+%\s+\d{2}\/\d{2}\/\d{4}/.test(d);
+        return (/^[0-9A-Z]{9}$/.test(s) && /\d/.test(s)) || /\bNOTE\b|\bBOND\b|\bDEBENTURE\b|\d+\.\d+%\s+\d{2}\/\d{2}\/\d{4}/.test(d);
       }
       function getDefaultDripForStock(account, symbol, assetType) {
         const key = makePosKey(account, symbol);
@@ -1210,7 +1293,6 @@
         };
       }
 
-      // Ex-dividend share entitlement: shares owned strictly before exDate
       function getSharesHeldBeforeDate(account, symbol, cutoffIso) {
         const key = makePosKey(account, symbol);
         let qty = 0;
@@ -1685,11 +1767,11 @@
       }
 
       // =======================================================================
-      // 7. CALENDAR SCHEDULE ENGINE (DECLARED + EX-DATE ENTITLEMENT + DUE/UNLOGGED)
+      // 7. CALENDAR SCHEDULE ENGINE
       // =======================================================================
       function getMonthScheduleItems(year, month) {
         const ym = ymKey(year, month);
-        const holdings = getFilteredHoldings(true); // include closed in case owned on exDate!
+        const holdings = getFilteredHoldings(true);
         const monthLogs = getFilteredLogs().filter(l => (l.scheduledMonth || String(l.date || '').slice(0, 7)) === ym);
         const usedLogIds = new Set();
         const items = [];
@@ -1751,7 +1833,6 @@
           }
         });
 
-        // Any extra logged payouts in this month not matched to a schedule row
         monthLogs.forEach(l => {
           if (usedLogIds.has(l.id)) return;
           const h = findHoldingById(l.holdingId) || { id: l.holdingId || '', symbol: l.symbol, name: l.name || l.symbol, account: l.account || 'Primary', assetType: l.assetType || 'equity', drip: Boolean(l.drip), price: 0 };
@@ -1846,7 +1927,6 @@
           drawFallbackStackedBar(canvas, labels, divData, bondData);
           return;
         }
-        // Update existing chart in place to avoid flicker and unnecessary re-mounting
         if (charts[key] && charts[key].canvas === canvas) {
           charts[key].data.labels = labels;
           charts[key].data.datasets[0].data = divData;
@@ -1933,12 +2013,20 @@
 
         const list = getFilteredHoldings(false);
         const logs = getFilteredLogs();
-        let divInc = 0, bondInc = 0;
+        let divInc = 0, bondInc = 0, taxAdvInc = 0, taxableInc = 0, dripSnowball = 0;
 
         list.forEach(h => {
           const inc = holdingAnnualIncome(h);
           if (h.assetType === 'bond') bondInc += inc;
-          else divInc += inc;
+          else {
+            divInc += inc;
+            if (h.drip && h.price > 0) {
+              const yld = (Number(h.annualDiv) || 0) / h.price;
+              dripSnowball += inc * yld;
+            }
+          }
+          if (isTaxAdvantagedAccount(h.account)) taxAdvInc += inc;
+          else taxableInc += inc;
         });
 
         const totalInc = divInc + bondInc;
@@ -1946,8 +2034,19 @@
         byId('kpiMonthlyAvg').textContent = fmtMoney(totalInc / 12);
         byId('kpiDivSplit').textContent = fmtMoney(divInc);
         byId('kpiBondSplit').textContent = fmtMoney(bondInc);
+        byId('kpiTaxAdvSplit').textContent = fmtMoney(taxAdvInc);
+        byId('kpiTaxableSplit').textContent = fmtMoney(taxableInc);
 
-        // Actual Received (MTD vs YTD) & Yield Metrics (Income-Paying vs All Holdings)
+        const sbBanner = byId('dripSnowballBanner');
+        if (sbBanner) {
+          if (dripSnowball > 0.01) {
+            byId('dripSnowballVal').textContent = '+' + fmtMoneyExact(dripSnowball) + '/yr';
+            sbBanner.classList.remove('hidden');
+          } else {
+            sbBanner.classList.add('hidden');
+          }
+        }
+
         renderActualIncomeCard(logs);
         renderYieldMetrics(list);
 
@@ -2114,7 +2213,6 @@
         byId('calProgressPct').textContent = pct + '%';
         byId('calProgressBar').style.width = pct + '%';
 
-        // Build Sun-Sat Grid
         const byDay = {};
         items.forEach(it => { (byDay[it.day] = byDay[it.day] || []).push(it); });
         const firstDow = new Date(y, m - 1, 1).getDay();
@@ -2150,20 +2248,17 @@
         }
         grid.innerHTML = html;
 
-        // Selected Day Banner
         const selBar = byId('calSelectedDayBar');
         if (state.calSelectedDay) {
           byId('calSelectedDayText').textContent = 'Showing ' + MONTH_SHORT[m - 1] + ' ' + state.calSelectedDay + ', ' + y;
           selBar.classList.remove('hidden');
         } else selBar.classList.add('hidden');
 
-        // Filter buttons
         document.querySelectorAll('.cal-filter-btn').forEach(btn => {
           const active = btn.dataset.calfilter === state.calFilter;
           btn.className = 'cal-filter-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition ' + (active ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
         });
 
-        // Filtered Schedule List
         const visible = items.filter(it => {
           if (state.calSelectedDay && it.day !== state.calSelectedDay) return false;
           if (state.calFilter === 'unlogged' && it.status === 'logged') return false;
@@ -2202,7 +2297,6 @@
             '</div></button>';
         }).join('');
 
-        // Stash rendered items for click-to-log
         listEl._renderedItems = visible;
       }
 
@@ -2210,6 +2304,11 @@
         const isInc = state.allocMode === 'income';
         byId('btnAllocIncome').className = 'py-2 text-xs font-bold rounded-xl transition ' + (isInc ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
         byId('btnAllocValue').className = 'py-2 text-xs font-bold rounded-xl transition ' + (!isInc ? 'bg-sky-500 text-slate-950' : 'text-slate-400');
+        document.querySelectorAll('.alloc-view-btn').forEach(btn => {
+          const active = btn.dataset.allocview === state.allocView;
+          btn.className = 'alloc-view-btn py-1.5 text-[11px] font-bold rounded-xl transition ' + (active ? 'bg-slate-700 text-white' : 'text-slate-400');
+        });
+        byId('allocGroupWrap').classList.toggle('hidden', state.allocView !== 'ticker');
         byId('allocChartTitle').textContent = isInc ? 'Income Distribution' : 'Portfolio Allocation';
         byId('allocCenterLabel').textContent = isInc ? 'Annual Inc.' : 'Total Value';
 
@@ -2218,11 +2317,26 @@
         list.forEach(h => {
           const val = isInc ? holdingAnnualIncome(h) : holdingValue(h);
           if (val <= 0) return;
-          const k = state.groupByTicker ? h.symbol : h.key;
-          if (!rowsMap.has(k)) {
-            rowsMap.set(k, { symbol: h.symbol, name: h.name, sub: state.groupByTicker ? 'Combined' : h.account, isBond: h.assetType === 'bond', value: 0 });
+
+          if (state.allocView === 'account') {
+            const k = h.account;
+            if (!rowsMap.has(k)) {
+              rowsMap.set(k, { symbol: h.account, sub: isTaxAdvantagedAccount(h.account) ? 'Tax-Advantaged' : 'Taxable', isBond: false, clickable: false, value: 0 });
+            }
+            rowsMap.get(k).value += val;
+          } else if (state.allocView === 'class') {
+            const clsLabel = h.assetType === 'bond' ? 'Corporate Bonds' : (h.assetClass === 'etf' ? 'ETFs & Funds' : 'Individual Stocks');
+            if (!rowsMap.has(clsLabel)) {
+              rowsMap.set(clsLabel, { symbol: clsLabel, sub: 'Asset Class', isBond: h.assetType === 'bond', clickable: false, value: 0 });
+            }
+            rowsMap.get(clsLabel).value += val;
+          } else {
+            const k = state.groupByTicker ? h.symbol : h.key;
+            if (!rowsMap.has(k)) {
+              rowsMap.set(k, { symbol: h.symbol, sub: state.groupByTicker ? 'Combined' : h.account, isBond: h.assetType === 'bond', clickable: true, value: 0 });
+            }
+            rowsMap.get(k).value += val;
           }
-          rowsMap.get(k).value += val;
         });
 
         const ranked = Array.from(rowsMap.values()).sort((a, b) => b.value - a.value);
@@ -2230,7 +2344,6 @@
         byId('allocCenterValue').textContent = fmtShort(total);
         byId('allocCountBadge').textContent = ranked.length + ' items';
 
-        // Doughnut chart (top 12 + Other)
         const top = ranked.slice(0, 12);
         const otherSum = ranked.slice(12).reduce((s, r) => s + r.value, 0);
         const chartLabels = top.map(r => r.symbol).concat(otherSum > 0 ? ['Other'] : []);
@@ -2262,12 +2375,11 @@
         listEl.innerHTML = ranked.map((r, i) => {
           const pct = total > 0 ? (r.value / total) * 100 : 0;
           const color = ALLOC_PALETTE[i % ALLOC_PALETTE.length];
-          return '<button type="button" data-opensym="' + escHtml(r.symbol) + '" class="alloc-item-btn w-full text-left space-y-1 hover:opacity-90 transition">' +
-            '<div class="flex items-center justify-between text-xs">' +
+          const inner = '<div class="flex items-center justify-between text-xs">' +
               '<div class="flex items-center gap-2 min-w-0">' +
                 '<span class="text-[10px] font-bold text-slate-500 w-4">#' + (i + 1) + '</span>' +
                 '<span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:' + color + '"></span>' +
-                '<span class="font-bold text-white">' + escHtml(r.symbol) + '</span>' +
+                '<span class="font-bold text-white truncate">' + escHtml(r.symbol) + '</span>' +
                 (r.isBond ? '<span class="text-[9px] font-bold px-1 rounded bg-amber-500/20 text-amber-300">BOND</span>' : '') +
                 '<span class="text-[10px] text-slate-400 truncate">' + escHtml(r.sub) + '</span>' +
               '</div>' +
@@ -2276,8 +2388,11 @@
                 '<span class="text-[10px] text-slate-400 font-semibold">(' + pct.toFixed(1) + '%)</span>' +
               '</div>' +
             '</div>' +
-            '<div class="w-full h-1.5 bg-[#0B1120] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:' + Math.min(100, pct) + '%;background:' + color + '"></div></div>' +
-          '</button>';
+            '<div class="w-full h-1.5 bg-[#0B1120] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:' + Math.min(100, pct) + '%;background:' + color + '"></div></div>';
+          if (r.clickable) {
+            return '<button type="button" data-opensym="' + escHtml(r.symbol) + '" class="alloc-item-btn w-full text-left space-y-1 hover:opacity-90 transition">' + inner + '</button>';
+          }
+          return '<div class="w-full space-y-1">' + inner + '</div>';
         }).join('');
       }
 
@@ -2291,7 +2406,6 @@
         const q = state.searchQuery.trim().toLowerCase();
         const matchesSearch = (obj) => !q || (obj.symbol + ' ' + (obj.name || '') + ' ' + (obj.account || '')).toLowerCase().includes(q);
 
-        // 1. Active Positions
         const active = getFilteredHoldings(false).filter(matchesSearch);
         active.sort((a, b) => {
           if (state.sortBy === 'valDesc') return holdingValue(b) - holdingValue(a);
@@ -2339,7 +2453,6 @@
           }).join('');
         }
 
-        // Closed Positions
         const closed = state.closedHoldings.filter(h => {
           if (state.assetFilter !== 'all' && h.assetType !== state.assetFilter) return false;
           if (state.accountFilter !== 'All Accounts' && h.account !== state.accountFilter) return false;
@@ -2356,7 +2469,6 @@
           ).join('');
         } else closedWrap.classList.add('hidden');
 
-        // 2. Full Trade Ledger List
         const txs = sortTxChrono(state.transactions.filter(tx => {
           if (state.assetFilter !== 'all' && tx.assetType !== state.assetFilter) return false;
           if (state.accountFilter !== 'All Accounts' && tx.account !== state.accountFilter) return false;
@@ -2443,6 +2555,7 @@
       }
 
       function renderAll() {
+        refreshAccountDropdowns();
         renderNavAndFilters();
         renderSyncUI();
         updateMarketFeedUI();
@@ -2467,10 +2580,8 @@
           else if (type === 'opening') activeCls = 'bg-slate-600 text-white';
           btn.className = 'txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition ' + (on ? activeCls : 'text-slate-400');
         });
-        const isBuy = type === 'buy';
-        const isSell = type === 'sell';
-        byId('tDripRow').classList.toggle('hidden', !isBuy);
-        byId('btnSellMax').classList.toggle('hidden', !isSell);
+        byId('tDripRow').classList.toggle('hidden', type !== 'buy');
+        byId('btnSellMax').classList.toggle('hidden', type !== 'sell');
         if (!state.tradeDripTouched) syncTradeDripDefault();
         updateTradePreview();
       }
@@ -2485,14 +2596,9 @@
       }
 
       function syncTradeDripDefault() {
-        const acc = byId('tAccount').value;
+        const acc = byId('tAccount').value.trim();
         const sym = byId('tSymbol').value.trim().toUpperCase();
         const at = byId('tAssetType').value;
-        if (state.tradeModalType === 'drip') {
-          byId('tDrip').checked = true;
-          byId('tDripHint').textContent = 'DRIP transaction (auto-checked; toggle to override)';
-          return;
-        }
         const def = getDefaultDripForStock(acc, sym, at);
         byId('tDrip').checked = def;
         byId('tDripHint').textContent = sym
@@ -2518,9 +2624,12 @@
         byId('tradeModalTitle').textContent = editTx ? ('Edit ' + editTx.symbol + ' Trade') : 'Add Trade';
         byId('btnDeleteTrade').classList.toggle('hidden', !editTx);
         byId('btnTradeViewHolding').classList.toggle('hidden', !editTx);
-        const acc = editTx ? editTx.account : (o.account || (state.accountFilter !== 'All Accounts' ? state.accountFilter : 'ROTH IRA'));
+
+        const defaultAcc = state.accountFilter !== 'All Accounts' ? state.accountFilter : (getUniqueAccounts()[0] || 'Primary');
+        const acc = editTx ? editTx.account : (o.account || defaultAcc);
         const sym = editTx ? editTx.symbol : (o.symbol || '');
         const at = editTx ? editTx.assetType : (o.assetType || 'equity');
+
         byId('tAccount').value = acc;
         byId('tAssetType').value = at;
         byId('tSymbol').value = sym;
@@ -2557,7 +2666,7 @@
       function saveTradeForm(e) {
         e.preventDefault();
         const editId = byId('editTradeId').value;
-        const account = byId('tAccount').value;
+        const account = byId('tAccount').value.trim() || 'Primary';
         const assetType = byId('tAssetType').value;
         const symbol = byId('tSymbol').value.trim().toUpperCase();
         const shares = Number(byId('tShares').value) || 0;
@@ -2614,7 +2723,6 @@
         const matches = allHoldingsUnion().filter(h => h.symbol.toUpperCase() === sym);
         if (!matches.length) return;
 
-        // Default account for +Trade & settings: largest active position by market value
         const sortedMatches = matches.slice().sort((a, b) => holdingValue(b) - holdingValue(a));
         const primary = sortedMatches[0];
         const key = primary.key;
@@ -2622,7 +2730,6 @@
         const s = state.stockSettings[key] || {};
         const mkt = !isBond ? getMarketRecord(sym) : null;
 
-        // Merge metrics across all accounts holding this ticker
         const totalShares = matches.reduce((sum, h) => sum + (Number(h.shares) || 0), 0);
         const totalVal = matches.reduce((sum, h) => sum + holdingValue(h), 0);
         const totalCost = matches.reduce((sum, h) => sum + holdingCost(h), 0);
@@ -2662,7 +2769,6 @@
         byId('hdAvgCost').textContent = isBond ? avgCost.toFixed(2) : fmtMoneyExact(avgCost);
         byId('hdVal').textContent = fmtMoney(totalVal);
 
-        // Performance & Returns
         const p1 = mkt && mkt.perf1Y != null ? mkt.perf1Y : null;
         const p5 = mkt && mkt.perf5Y != null ? mkt.perf5Y : null;
         byId('hdPerf1Y').textContent = fmtPct(p1);
@@ -2683,7 +2789,6 @@
         byId('hdTotalReturn').className = 'text-sm font-extrabold mt-0.5 ' + clsSign(totalRet);
         byId('hdTotalReturnPct').textContent = fmtPct(totalRetPct);
 
-        // Dividend Profile
         byId('hdAllTimeDivs').textContent = fmtMoneyExact(allTimeDivs);
         byId('hdEstAnnualDivs').textContent = fmtMoneyExact(totalAnnDiv);
         byId('hdYield').textContent = yld.toFixed(2) + '%';
@@ -2691,6 +2796,23 @@
         byId('hdGrowth5Y').textContent = mkt && mkt.growth5Y != null ? fmtPct(mkt.growth5Y) : '—';
         byId('hdFrequency').textContent = primary.frequency || 'quarterly';
         byId('hdPayoutRatio').textContent = mkt && mkt.payoutRatio != null ? (Number(mkt.payoutRatio).toFixed(1) + '%') : 'N/A';
+
+        // Populate collapsible Recent Payouts from market-data.json
+        const pPanel = byId('hdPayoutsPanel');
+        const pRows = mkt ? (mkt.declared || []).concat(mkt.divHistory || []) : [];
+        pRows.sort((a, b) => String(b.payDate || b.exDate || '').localeCompare(String(a.payDate || a.exDate || '')));
+        if (pRows.length) {
+          pPanel.innerHTML = pRows.slice(0, 12).map(r =>
+            '<div class="flex items-center justify-between text-[11px] bg-[#0B1120] border border-[#1E293B] rounded-lg px-2.5 py-1.5">' +
+              '<div class="text-slate-300"><span class="text-slate-500">Ex</span> ' + escHtml(r.exDate || '—') + ' · <span class="text-slate-500">Pay</span> ' + escHtml(r.payDate || '—') + '</div>' +
+              '<span class="font-bold ' + (r.isSpecial ? 'text-amber-300' : 'text-emerald-400') + '">$' + Number(r.amount || 0).toFixed(4) + (r.isSpecial ? ' *' : '') + '</span>' +
+            '</div>'
+          ).join('');
+        } else {
+          pPanel.innerHTML = '<p class="text-[11px] text-slate-500 text-center py-2">No market dividend history available.</p>';
+        }
+        pPanel.classList.add('hidden');
+        byId('hdPayoutsChevron').textContent = '▸';
 
         // Collapsed manual settings
         byId('hdDefaultDrip').checked = Boolean(primary.drip);
@@ -2790,7 +2912,7 @@
       }
 
       // =======================================================================
-      // 11. CSV IMPORTER (FIDELITY HISTORY, FIDELITY POSITIONS & GENERIC)
+      // 11. CSV IMPORTER
       // =======================================================================
       function parseCsvRows(text) {
         const rows = [];
@@ -2822,7 +2944,6 @@
         const rows = parseCsvRows(rawText);
         if (rows.length < 2) { showToast('CSV has no data rows', true); return; }
 
-        // Find header row (Fidelity History CSVs sometimes have 2 blank/title lines at top)
         let hIdx = rows.findIndex(r => r.some(c => /^symbol$/i.test(c)) || (r.some(c => /run date/i.test(c)) && r.some(c => /action/i.test(c))));
         if (hIdx < 0) hIdx = 0;
         const headers = rows[hIdx].map(h => h.toLowerCase().trim());
@@ -2852,7 +2973,6 @@
         const existingFps = new Set(state.transactions.map(t => t.fingerprint).filter(Boolean));
         let txAdded = 0, logsAdded = 0;
 
-        // MODE A: Fidelity Activity/History CSV or Generic Trade CSV
         if (cAction >= 0 && cRunDate >= 0) {
           for (let i = hIdx + 1; i < rows.length; i++) {
             const r = rows[i];
@@ -2917,7 +3037,6 @@
             txAdded++;
           }
         } else {
-          // MODE B: Fidelity Positions CSV or Generic Positions CSV -> Opening Balances
           for (let i = hIdx + 1; i < rows.length; i++) {
             const r = rows[i];
             const sym = cSym >= 0 ? String(r[cSym] || '').replace(/\*/g, '').trim().toUpperCase() : '';
@@ -2998,6 +3117,15 @@
       // 13. EVENT BINDING & BOOTSTRAP
       // =======================================================================
       function bindEvents() {
+        // Undo Toast Button
+        onById('btnUndoAction', 'click', () => {
+          const cb = undoCallback;
+          clearTimeout(undoTimer);
+          undoCallback = null;
+          byId('undoToast').classList.add('hidden');
+          if (cb) cb();
+        });
+
         // Bottom Navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -3050,7 +3178,7 @@
           showToast('Loaded sample demo');
         });
 
-        // Dashboard Toggles (scoped so each control only updates its own card/chart)
+        // Dashboard Toggles (scoped)
         onById('btnActualMTD', 'click', () => {
           if (state.actualMode === 'mtd') return;
           state.actualMode = 'mtd';
@@ -3128,6 +3256,10 @@
         // Allocations
         onById('btnAllocIncome', 'click', () => { state.allocMode = 'income'; renderAllocations(); });
         onById('btnAllocValue', 'click', () => { state.allocMode = 'value'; renderAllocations(); });
+        document.querySelectorAll('.alloc-view-btn').forEach(btn => btn.addEventListener('click', () => {
+          state.allocView = btn.dataset.allocview;
+          renderAllocations();
+        }));
         onById('chkGroupTicker', 'change', e => { state.groupByTicker = e.target.checked; renderAllocations(); });
         onById('allocRankedList', 'click', e => {
           const btn = e.target.closest('.alloc-item-btn');
@@ -3170,11 +3302,11 @@
           if (btn) openTradeModal({ txId: btn.dataset.txid });
         });
 
-        // Trade Modal Events
+        // Trade Modal Events (with 5-second Undo Toast on Delete)
         document.querySelectorAll('.txtype-btn').forEach(b => b.addEventListener('click', () => setTradeTypeUI(b.dataset.txtype)));
         onById('btnCloseTradeModal', 'click', () => byId('tradeModal').classList.add('hidden'));
         onById('btnSellMax', 'click', () => {
-          const h = findHoldingByKey(makePosKey(byId('tAccount').value, byId('tSymbol').value));
+          const h = findHoldingByKey(makePosKey(byId('tAccount').value.trim(), byId('tSymbol').value));
           if (h && h.shares > 0) {
             byId('tShares').value = h.shares;
             updateTradePreview();
@@ -3203,19 +3335,30 @@
         onById('tradeForm', 'submit', saveTradeForm);
         onById('btnDeleteTrade', 'click', () => {
           const id = byId('editTradeId').value;
-          if (!id) return;
-          openConfirm('Delete Trade?', 'Weighted Average Cost Basis will recalculate automatically.', () => {
-            state.transactions = state.transactions.filter(t => t.id !== id);
+          const idx = state.transactions.findIndex(t => t.id === id);
+          if (idx < 0) return;
+          const removed = state.transactions[idx];
+          state.transactions.splice(idx, 1);
+          rebuildHoldingsFromLedger();
+          saveState(true);
+          byId('tradeModal').classList.add('hidden');
+          renderAll();
+          showUndoToast('Deleted ' + removed.symbol + ' trade', () => {
+            state.transactions.splice(Math.min(idx, state.transactions.length), 0, removed);
             rebuildHoldingsFromLedger();
             saveState(true);
-            byId('tradeModal').classList.add('hidden');
             renderAll();
-            showToast('Deleted trade');
+            showToast('Restored ' + removed.symbol + ' trade');
           });
         });
 
         // Holding Detail Full-Screen Page Events
         onById('btnCloseDetailModal', 'click', () => byId('holdingDetailModal').classList.add('hidden'));
+        onById('btnToggleHdPayouts', 'click', () => {
+          const p = byId('hdPayoutsPanel');
+          p.classList.toggle('hidden');
+          byId('hdPayoutsChevron').textContent = p.classList.contains('hidden') ? '▸' : '▾';
+        });
         onById('btnHdTrade', 'click', () => {
           openTradeModal({
             account: byId('hdDefaultAccount').value,
@@ -3260,7 +3403,7 @@
           showToast('Saved stock settings');
         });
 
-        // Log Payout Modal
+        // Log Payout Modal (with 5-second Undo Toast on Delete)
         onById('btnOpenLogModal', 'click', () => openLogModal());
         onById('btnCloseLogModal', 'click', () => byId('logModal').classList.add('hidden'));
         onById('lHoldingSelect', 'change', () => {
@@ -3273,10 +3416,18 @@
         onById('logForm', 'submit', saveLogForm);
         onById('btnDeleteLog', 'click', () => {
           const id = byId('editLogId').value;
-          if (!id) return;
-          openConfirm('Delete Payout?', 'Remove this received payout entry?', () => {
-            state.logs = state.logs.filter(l => l.id !== id);
-            saveState(true); byId('logModal').classList.add('hidden'); renderAll(); showToast('Deleted payout');
+          const idx = state.logs.findIndex(l => l.id === id);
+          if (idx < 0) return;
+          const removed = state.logs[idx];
+          state.logs.splice(idx, 1);
+          saveState(true);
+          byId('logModal').classList.add('hidden');
+          renderAll();
+          showUndoToast('Deleted ' + removed.symbol + ' payout', () => {
+            state.logs.splice(Math.min(idx, state.logs.length), 0, removed);
+            saveState(true);
+            renderAll();
+            showToast('Restored ' + removed.symbol + ' payout');
           });
         });
         onById('incomeLogList', 'click', e => {
@@ -3375,7 +3526,7 @@
           saveState(true); renderAll(); showToast('Cleared all data');
         }));
 
-        // Confirm Modal
+        // Confirm Modal (bulk destructive actions only)
         onById('btnConfirmCancel', 'click', closeConfirm);
         onById('btnConfirmOk', 'click', () => { const cb = confirmCallback; closeConfirm(); if (cb) cb(); });
 
