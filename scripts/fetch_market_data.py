@@ -211,9 +211,6 @@ def compute_metrics(
     median pay day, 1Y/5Y price performance, payout ratio, 5-year history,
     and upcoming declared payouts.
     """
-    Compute clean forward annual rate, TTM rate, YoY/3Y growth, pay months,
-    median pay day, 5-year history, and upcoming declared payouts.
-    """
     today_dt = datetime.strptime(today_iso, "%Y-%m-%d").date()
     five_years_ago = today_dt - timedelta(days=365 * 5 + 15)
 
