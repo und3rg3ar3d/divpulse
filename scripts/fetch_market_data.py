@@ -2,7 +2,7 @@
 """
 DivPulse Market-Data Fetcher
 ----------------------------
-Reads tickers from tickers.json, fetches latest prices, 5-year dividend histories,
+Reads tickers from market-data.json, fetches latest prices, 5-year dividend histories,
 exact pay dates, and upcoming declared payouts using yfinance + Nasdaq's public
 dividend API, and writes a clean static market-data.json for GitHub Pages.
 """
@@ -19,7 +19,7 @@ import requests
 import yfinance as yf
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-TICKERS_FILE = ROOT_DIR / "tickers.json"
+TICKERS_FILE = ROOT_DIR / "market-data.json"
 OUTPUT_FILE = ROOT_DIR / "market-data.json"
 
 NASDAQ_HEADERS = {
