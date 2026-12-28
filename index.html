@@ -356,7 +356,7 @@
           <div class="flex items-center justify-between mb-2">
             <h2 id="allocChartTitle" class="text-sm font-bold text-white">Income Distribution</h2>
             <label class="flex items-center gap-1.5 text-[11px] text-slate-300 font-medium cursor-pointer">
-              <input id="chkGroupTicker" type="checkbox" class="accent-emerald-500 rounded" />
+              <input id="chkGroupTicker" type="checkbox" checked class="accent-emerald-500 rounded" />
               Group by Ticker
             </label>
           </div>
@@ -906,10 +906,10 @@
         accountFilter: 'All Accounts',
         actualMode: 'mtd',         // 'mtd' | 'ytd'
         yieldBasis: 'payers',      // 'payers' | 'all'
-        monthlyMode: 'ttm',        // 'ttm' | 'fwd'
-        yearlyMode: 'bwd',         // 'bwd' | 'fwd'
+        monthlyMode: 'fwd',        // 'ttm' | 'fwd'
+        yearlyMode: 'fwd',         // 'bwd' | 'fwd'
         allocMode: 'income',       // 'income' | 'value'
-        groupByTicker: false,
+        groupByTicker: true,
         calYear: TODAY_YEAR,
         calMonth: TODAY_MONTH,
         calSelectedDay: null,
