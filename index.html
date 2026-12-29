@@ -932,6 +932,7 @@
       <form id="logForm" class="space-y-3">
         <input type="hidden" id="editLogId" />
         <input type="hidden" id="lScheduledMonth" />
+        <input type="hidden" id="lScheduleKey" />
         <div>
           <label class="block text-[11px] font-semibold text-slate-400 mb-1">Holding</label>
           <select id="lHoldingSelect" required class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></select>
@@ -1029,6 +1030,7 @@
         holdings: [],
         closedHoldings: [],
         logs: [],
+        dismissedPayouts: [],
         marketData: null,
         activeTab: 'dashboard',
         holdingsView: 'positions', // 'positions' | 'ledger'
@@ -1592,6 +1594,7 @@
           state.stockSettings = (parsed.stockSettings && typeof parsed.stockSettings === 'object') ? parsed.stockSettings : {};
           state.transactions = parsed.transactions.map(normalizeTx);
           state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+          state.dismissedPayouts = Array.isArray(parsed.dismissedPayouts) ? parsed.dismissedPayouts : [];
           rebuildHoldingsFromLedger();
           return true;
         }
@@ -1600,6 +1603,7 @@
           state.transactions = mig.transactions;
           state.stockSettings = mig.stockSettings;
           state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+          state.dismissedPayouts = Array.isArray(parsed.dismissedPayouts) ? parsed.dismissedPayouts : [];
           rebuildHoldingsFromLedger();
           return true;
         }
@@ -1621,6 +1625,7 @@
         state.holdings = [];
         state.closedHoldings = [];
         state.logs = [];
+        state.dismissedPayouts = [];
       }
 
       function saveState(triggerCloud) {
@@ -1630,6 +1635,7 @@
           stockSettings: state.stockSettings,
           holdings: state.holdings,
           logs: state.logs,
+          dismissedPayouts: state.dismissedPayouts,
           updatedAt: new Date().toISOString()
         };
         safeSet(STORAGE_KEY, JSON.stringify(payload));
@@ -1685,6 +1691,7 @@
             stockSettings: state.stockSettings,
             holdings: state.holdings,
             logs: state.logs,
+            dismissedPayouts: state.dismissedPayouts
             updatedAt: new Date().toISOString()
           };
           if (state.cloudToken) body.token = state.cloudToken;
@@ -1751,6 +1758,7 @@
         state.transactions = [];
         state.stockSettings = {};
         state.logs = [];
+        state.dismissedPayouts = [];
 
         const demoTrades = [
           { date: (y - 1) + '-03-10', type: 'buy', account: 'ROTH IRA', symbol: 'SCHD', name: 'Schwab US Dividend Equity ETF', assetType: 'equity', shares: 250, price: 27.40, drip: true, note: 'Core buy' },
@@ -1784,7 +1792,8 @@
       function getMonthScheduleItems(year, month) {
         const ym = ymKey(year, month);
         const holdings = getFilteredHoldings(true);
-        const monthLogs = getFilteredLogs().filter(l => (l.scheduledMonth || String(l.date || '').slice(0, 7)) === ym);
+        const monthLogs = getFilteredLogs().filter(l => String(l.date || '').slice(0, 7) === ym);
+        const dismissed = new Set(state.dismissedPayouts || []);
         const usedLogIds = new Set();
         const items = [];
 
@@ -1803,7 +1812,13 @@
               const entitledSh = getSharesHeldBeforeDate(h.account, h.symbol, ev.exDate);
               if (entitledSh <= 0) return;
               const estAmt = Number((entitledSh * ev.amount).toFixed(2));
-              const matched = monthLogs.find(l => !usedLogIds.has(l.id) && (l.holdingId === h.id || (l.symbol === h.symbol && l.account === h.account)));
+              const scheduleKey = h.key + '|' + ym + '|' + (ev.exDate || ev.payDate);
+              const matched = monthLogs.find(l =>
+                !usedLogIds.has(l.id) &&
+                (!l.linkedScheduleKey || l.linkedScheduleKey === scheduleKey) &&
+                (l.holdingId === h.id || (l.symbol === h.symbol && l.account === h.account))
+              );
+              if (!matched && dismissed.has(scheduleKey)) return;
               if (matched) usedLogIds.add(matched.id);
               const status = matched ? 'logged' : (ev.payDate <= TODAY_STR ? 'due' : 'upcoming');
               items.push({
@@ -1817,7 +1832,8 @@
                 status: status,
                 isConfirmedRate: true,
                 entitledShares: entitledSh,
-                ym: ym
+                ym: ym,
+                scheduleKey: scheduleKey
               });
             });
           } else if (!h.isClosed && h.payMonths.includes(month)) {
@@ -1826,7 +1842,13 @@
             if (h.firstBuyDate && payDate < h.firstBuyDate) return;
             const perPay = h.payMonths.length > 0 ? holdingAnnualIncome(h) / h.payMonths.length : 0;
             if (perPay <= 0) return;
-            const matched = monthLogs.find(l => !usedLogIds.has(l.id) && (l.holdingId === h.id || (l.symbol === h.symbol && l.account === h.account)));
+            const scheduleKey = h.key + '|' + ym + '|est';
+            const matched = monthLogs.find(l =>
+              !usedLogIds.has(l.id) &&
+              (!l.linkedScheduleKey || l.linkedScheduleKey === scheduleKey) &&
+              (l.holdingId === h.id || (l.symbol === h.symbol && l.account === h.account))
+            );
+            if (!matched && dismissed.has(scheduleKey)) return;
             if (matched) usedLogIds.add(matched.id);
             const status = matched ? 'logged' : (payDate <= TODAY_STR ? 'due' : 'upcoming');
             items.push({
@@ -1840,7 +1862,8 @@
               status: status,
               isConfirmedRate: h.assetType === 'bond',
               entitledShares: h.shares,
-              ym: ym
+              ym: ym,
+              scheduleKey: scheduleKey
             });
           }
         });
@@ -1859,13 +1882,14 @@
             status: 'logged',
             isConfirmedRate: true,
             entitledShares: 0,
-            ym: ym
+            ym: ym,
+            scheduleKey: l.linkedScheduleKey || ''
           });
         });
 
         return items.sort((a, b) => a.payDate.localeCompare(b.payDate) || a.holding.symbol.localeCompare(b.holding.symbol));
       }
-
+      
       // =======================================================================
       // 8. CHART ENGINE (CHART.JS + NATIVE HIGH-DPI CANVAS FALLBACK)
       // =======================================================================
@@ -3018,10 +3042,12 @@
         sel.innerHTML = allH.map(h => '<option value="' + escHtml(h.id) + '">' + escHtml(h.symbol + ' (' + h.account + ')') + '</option>').join('');
 
         const editLog = o.logId ? state.logs.find(l => l.id === o.logId) : null;
+        const scheduleKey = editLog ? (o.scheduleKey || editLog.linkedScheduleKey || '') : (o.scheduleKey || '');
         byId('editLogId').value = editLog ? editLog.id : '';
-        byId('lScheduledMonth').value = editLog ? (editLog.scheduledMonth || '') : (o.scheduledMonth || '');
+        byId('lScheduledMonth').value = editLog ? (o.scheduledMonth || editLog.scheduledMonth || String(editLog.date || '').slice(0, 7)) : (o.scheduledMonth || '');
+        byId('lScheduleKey').value = scheduleKey;
         byId('logModalTitle').textContent = editLog ? 'Edit Payout Entry' : 'Log Received Payout';
-        byId('btnDeleteLog').classList.toggle('hidden', !editLog);
+        byId('btnDeleteLog').classList.toggle('hidden', !(editLog || scheduleKey));
 
         const targetId = editLog ? editLog.holdingId : (o.holdingId || allH[0].id);
         if (allH.some(h => h.id === targetId)) sel.value = targetId;
@@ -3057,12 +3083,27 @@
       function saveLogForm(e) {
         e.preventDefault();
         const editId = byId('editLogId').value;
+        const scheduleKey = byId('lScheduleKey').value;
         const h = findHoldingById(byId('lHoldingSelect').value);
         const date = byId('lDate').value || TODAY_STR;
+        const actualMonth = date.slice(0, 7);
         const amount = Number(byId('lAmount').value) || 0;
         const drip = Boolean(byId('lDrip').checked);
         const addShares = Boolean(byId('lAddDripShares').checked);
         if (!h || amount <= 0) { showToast('Enter a valid amount', true); return; }
+
+        // If moved to a different month (or holding) than its scheduled slot,
+        // dismiss the original unlogged slot so it isn't left behind
+        if (scheduleKey) {
+          const [skHolding, skMonth] = scheduleKey.split('|');
+          if (skMonth && (actualMonth !== skMonth || h.key !== skHolding)) {
+            if (!state.dismissedPayouts.includes(scheduleKey)) {
+              state.dismissedPayouts.push(scheduleKey);
+            }
+          } else {
+            state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== scheduleKey);
+          }
+        }
 
         const entry = {
           id: editId || uid('log'),
@@ -3074,7 +3115,8 @@
           date: date,
           amount: Number(amount.toFixed(2)),
           drip: drip,
-          scheduledMonth: byId('lScheduledMonth').value || date.slice(0, 7),
+          scheduledMonth: actualMonth,
+          linkedScheduleKey: scheduleKey || '',
           note: byId('lNote').value.trim()
         };
 
@@ -3141,6 +3183,7 @@
           state.transactions = [];
           state.stockSettings = {};
           state.logs = [];
+          state.dismissedPayouts = [];
         }
 
         const cAction = col(/^action$|^type$/);
@@ -3436,8 +3479,8 @@
           const items = byId('calPayoutList')._renderedItems || [];
           const it = items[Number(card.dataset.calitem)];
           if (!it) return;
-          if (it.log) openLogModal({ logId: it.log.id });
-          else openLogModal({ holdingId: it.holding.id, date: it.payDate, amount: it.estAmount, scheduledMonth: it.ym });
+          if (it.log) openLogModal({ logId: it.log.id, scheduleKey: it.scheduleKey || it.log.linkedScheduleKey || '', scheduledMonth: it.ym });
+          else openLogModal({ holdingId: it.holding.id, date: it.payDate, amount: it.estAmount, scheduledMonth: it.ym, scheduleKey: it.scheduleKey });
         });
 
         // Allocations
@@ -3653,16 +3696,45 @@
         onById('logForm', 'submit', saveLogForm);
         onById('btnDeleteLog', 'click', () => {
           const id = byId('editLogId').value;
+          const scheduleKey = byId('lScheduleKey').value;
+
+          // Case 1: Deleting an unlogged (scheduled) calendar payout
+          if (!id && scheduleKey) {
+            const h = findHoldingById(byId('lHoldingSelect').value);
+            const label = h ? h.symbol : (scheduleKey.split('|')[0].split('::')[1] || 'scheduled');
+            if (!state.dismissedPayouts.includes(scheduleKey)) {
+              state.dismissedPayouts.push(scheduleKey);
+            }
+            saveState(true);
+            byId('logModal').classList.add('hidden');
+            renderAll();
+            showUndoToast('Removed ' + label + ' unlogged payout', () => {
+              state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== scheduleKey);
+              saveState(true);
+              renderAll();
+              showToast('Restored ' + label + ' scheduled payout');
+            });
+            return;
+          }
+
+          // Case 2: Deleting an existing logged payout
           const idx = state.logs.findIndex(l => l.id === id);
           if (idx < 0) return;
           const removed = state.logs[idx];
+          const wasDismissed = Boolean(removed.linkedScheduleKey && state.dismissedPayouts.includes(removed.linkedScheduleKey));
           state.logs.splice(idx, 1);
+          if (wasDismissed) {
+            state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== removed.linkedScheduleKey);
+          }
           saveState(true);
           byId('logModal').classList.add('hidden');
           renderAll();
           if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdSymbol').value);
           showUndoToast('Deleted ' + removed.symbol + ' payout', () => {
             state.logs.splice(Math.min(idx, state.logs.length), 0, removed);
+            if (wasDismissed && !state.dismissedPayouts.includes(removed.linkedScheduleKey)) {
+              state.dismissedPayouts.push(removed.linkedScheduleKey);
+            }
             saveState(true);
             renderAll();
             if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdSymbol').value);
@@ -3742,7 +3814,7 @@
         });
         onById('btnExportJSON', 'click', () => {
           downloadFile('divpulse_backup.json', JSON.stringify({
-            schemaVersion: 4, transactions: state.transactions, stockSettings: state.stockSettings, logs: state.logs, exportedAt: new Date().toISOString()
+            schemaVersion: 4, transactions: state.transactions, stockSettings: state.stockSettings, logs: state.logs, dismissedPayouts: state.dismissedPayouts, exportedAt: new Date().toISOString()
           }, null, 2), 'application/json');
           showToast('Downloaded JSON backup');
         });
@@ -3761,7 +3833,7 @@
         });
         onById('btnResetStarter', 'click', () => openConfirm('Load Sample Demo?', 'Replaces current data with generic sample trades.', () => { loadDemoPortfolio(); saveState(true); renderAll(); showToast('Loaded sample demo'); }));
         onById('btnClearAll', 'click', () => openConfirm('Clear All Data?', 'Removes all trades, holdings, and logs from this device.', () => {
-          state.transactions = []; state.stockSettings = {}; state.holdings = []; state.closedHoldings = []; state.logs = [];
+          state.transactions = []; state.stockSettings = {}; state.holdings = []; state.closedHoldings = []; state.logs = []; state.dismissedPayouts = [];
           saveState(true); renderAll(); showToast('Cleared all data');
         }));
 
