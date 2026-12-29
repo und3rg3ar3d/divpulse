@@ -410,12 +410,10 @@
             <input id="holdingSearch" type="text" placeholder="Search ticker, CUSIP, name..." class="w-full bg-[#131C31] border border-[#1E293B] rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
           </div>
           <select id="holdingSort" class="bg-[#131C31] border border-[#1E293B] rounded-xl px-2.5 py-2.5 text-xs text-slate-200 font-medium focus:outline-none focus:border-emerald-500">
+            <option value="symAsc">Ticker A–Z</option>
             <option value="incDesc">Income High–Low</option>
             <option value="valDesc">Value High–Low</option>
             <option value="yieldDesc">Yield High–Low</option>
-            <option value="symAsc">Ticker A–Z</option>
-            <option value="dateDesc">Newest First</option>
-            <option value="dateAsc">Oldest First</option>
           </select>
         </div>
 
@@ -601,7 +599,7 @@
     </nav>
   </div>
 
-  <!-- ==================== MODAL: ADD / EDIT TRADE (BUY / SELL / OPENING) ==================== -->
+  <!-- ==================== MODAL: ADD / EDIT TRADE (BUY / SELL / DIVIDEND) ==================== -->
   <div id="tradeModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
@@ -617,12 +615,11 @@
       <form id="tradeForm" class="space-y-3">
         <input type="hidden" id="editTradeId" />
 
-        <!-- Trade Type Segmented Buttons (Buy / Sell / Dividend / Opening) -->
-        <div id="txTypeGrid" class="grid grid-cols-4 gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]">
+        <!-- Trade Type Segmented Buttons (Buy / Sell / Dividend) -->
+        <div id="txTypeGrid" class="grid grid-cols-3 gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]">
           <button type="button" data-txtype="buy" class="txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition">Buy</button>
           <button type="button" data-txtype="sell" class="txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition">Sell</button>
           <button id="btnTxTypeDividend" type="button" data-txtype="dividend" class="txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition">Dividend</button>
-          <button type="button" data-txtype="opening" class="txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition">Opening</button>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -1012,6 +1009,7 @@
       const LEGACY_V3_KEY = 'divpulse_v3_state';
       const CLOUD_CFG_KEY = 'divpulse_cloud_cfg_v1';
       const MARKET_CACHE_KEY = 'divpulse_market_cache_v1';
+      const UI_PREFS_KEY = 'divpulse_ui_prefs_v1';
 
       const NOW_DT = new Date();
       const TODAY_YEAR = NOW_DT.getFullYear();
@@ -1022,7 +1020,7 @@
       const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       const ALLOC_PALETTE = ['#10B981', '#F59E0B', '#38BDF8', '#A78BFA', '#FB7185', '#34D399', '#FBBF24', '#60A5FA', '#C084FC', '#F472B6', '#2DD4BF', '#FB923C', '#818CF8', '#94A3B8'];
-      const TX_ORDER = { opening: 0, buy: 1, drip: 2, sell: 3 };
+      const TX_ORDER = { buy: 1, drip: 2, sell: 3 };
 
       const state = {
         transactions: [],
@@ -1042,13 +1040,14 @@
         yearlyMode: 'fwd',         // 'bwd' | 'fwd'
         allocMode: 'income',       // 'income' | 'value'
         allocView: 'ticker',       // 'ticker' | 'account' | 'class'
-        groupBysymbol: true,
+        groupByTicker: true,
         calYear: TODAY_YEAR,
         calMonth: TODAY_MONTH,
         calSelectedDay: null,
         calFilter: 'all',
         searchQuery: '',
-        sortBy: 'incDesc',
+        positionsSort: 'symAsc',   // 'symAsc' | 'incDesc' | 'valDesc' | 'yieldDesc'
+        ledgerSort: 'dateDesc',    // 'dateDesc' | 'dateAsc'
         cloudUrl: String(BAKED_CFG.cloudUrl || '').trim(),
         cloudToken: String(BAKED_CFG.cloudToken || '').trim(),
         syncState: 'local',
@@ -1076,6 +1075,48 @@
       function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
       function safeSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
       function safeDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+      function loadUiPrefs() {
+        const raw = safeGet(UI_PREFS_KEY);
+        if (!raw) return;
+        try {
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== 'object') return;
+          if (['dashboard', 'calendar', 'allocations', 'holdings', 'data'].includes(p.activeTab)) state.activeTab = p.activeTab;
+          if (['positions', 'ledger'].includes(p.holdingsView)) state.holdingsView = p.holdingsView;
+          if (['all', 'equity', 'bond'].includes(p.assetFilter)) state.assetFilter = p.assetFilter;
+          if (typeof p.accountFilter === 'string' && p.accountFilter.trim()) state.accountFilter = p.accountFilter.trim();
+          if (['mtd', 'ytd'].includes(p.actualMode)) state.actualMode = p.actualMode;
+          if (['payers', 'all'].includes(p.yieldBasis)) state.yieldBasis = p.yieldBasis;
+          if (['ttm', 'fwd'].includes(p.monthlyMode)) state.monthlyMode = p.monthlyMode;
+          if (['bwd', 'fwd'].includes(p.yearlyMode)) state.yearlyMode = p.yearlyMode;
+          if (['income', 'value'].includes(p.allocMode)) state.allocMode = p.allocMode;
+          if (['ticker', 'account', 'class'].includes(p.allocView)) state.allocView = p.allocView;
+          if (typeof p.groupByTicker === 'boolean') state.groupByTicker = p.groupByTicker;
+          if (['all', 'unlogged', 'logged'].includes(p.calFilter)) state.calFilter = p.calFilter;
+          if (['symAsc', 'incDesc', 'valDesc', 'yieldDesc'].includes(p.positionsSort)) state.positionsSort = p.positionsSort;
+          if (['dateDesc', 'dateAsc'].includes(p.ledgerSort)) state.ledgerSort = p.ledgerSort;
+        } catch (e) {}
+      }
+
+      function saveUiPrefs() {
+        safeSet(UI_PREFS_KEY, JSON.stringify({
+          activeTab: state.activeTab,
+          holdingsView: state.holdingsView,
+          assetFilter: state.assetFilter,
+          accountFilter: state.accountFilter,
+          actualMode: state.actualMode,
+          yieldBasis: state.yieldBasis,
+          monthlyMode: state.monthlyMode,
+          yearlyMode: state.yearlyMode,
+          allocMode: state.allocMode,
+          allocView: state.allocView,
+          groupByTicker: state.groupByTicker,
+          calFilter: state.calFilter,
+          positionsSort: state.positionsSort,
+          ledgerSort: state.ledgerSort
+        }));
+      }
 
       function escHtml(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1226,12 +1267,10 @@
       function normalizeTx(raw) {
         const assetType = raw.assetType === 'bond' ? 'bond' : 'equity';
         const t = String(raw.type || 'buy').toLowerCase();
-        const type = ['buy', 'sell', 'drip', 'opening'].includes(t) ? t : 'buy';
+        const type = t === 'opening' ? 'buy' : (['buy', 'sell', 'drip'].includes(t) ? t : 'buy');
         const account = String(raw.account || 'Primary').trim();
         const Ticker = String(raw.symbol || '').trim().toUpperCase();
-        const dripFlag = typeof raw.drip === 'boolean'
-          ? raw.drip
-          : (type === 'drip' ? true : getDefaultDripForStock(account, Ticker, assetType));
+        const dripFlag = type === 'drip';
         return {
           id: raw.id || uid('tx'),
           date: toIsoDate(raw.date || TODAY_STR),
@@ -1556,14 +1595,14 @@
             txs.push(normalizeTx({
               id: 'tx_open_' + id,
               date: TODAY_YEAR + '-01-01',
-              type: 'opening',
+              type: 'buy',
               account: acc,
               symbol: sym,
               name: settings[key].name,
               assetType: at,
               shares: sh,
               price: Number(raw.costBasis) > 0 ? Number(raw.costBasis) : (Number(raw.price) || 0),
-              drip: settings[key].drip,
+              drip: false,
               note: 'Opening balance'
             }));
           }
@@ -2397,6 +2436,7 @@
           btn.className = 'alloc-view-btn py-1.5 text-[11px] font-bold rounded-xl transition ' + (active ? 'bg-slate-700 text-white' : 'text-slate-400');
         });
         byId('allocGroupWrap').classList.toggle('hidden', state.allocView !== 'ticker');
+        if (byId('chkGroupTicker')) byId('chkGroupTicker').checked = Boolean(state.groupByTicker);
         byId('allocChartTitle').textContent = isInc ? 'Income Distribution' : 'Portfolio Allocation';
         byId('allocCenterLabel').textContent = isInc ? 'Annual Inc.' : 'Total Value';
 
@@ -2484,26 +2524,49 @@
         }).join('');
       }
 
+      function syncHoldingSortDropdown() {
+        const sel = byId('holdingSort');
+        if (!sel) return;
+        const view = state.holdingsView;
+        if (sel.dataset.view !== view) {
+          const opts = view === 'positions'
+            ? [
+                ['symAsc', 'Ticker A–Z'],
+                ['incDesc', 'Income High–Low'],
+                ['valDesc', 'Value High–Low'],
+                ['yieldDesc', 'Yield High–Low']
+              ]
+            : [
+                ['dateDesc', 'Newest First'],
+                ['dateAsc', 'Oldest First']
+              ];
+          sel.innerHTML = opts.map(([v, label]) => '<option value="' + v + '">' + label + '</option>').join('');
+          sel.dataset.view = view;
+        }
+        sel.value = view === 'positions' ? state.positionsSort : state.ledgerSort;
+      }
+
       function renderHoldingsAndLedger() {
         const isPos = state.holdingsView === 'positions';
         byId('btnViewPositions').className = 'py-1.5 text-xs font-bold rounded-xl transition ' + (isPos ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
         byId('btnViewLedger').className = 'py-1.5 text-xs font-bold rounded-xl transition ' + (!isPos ? 'bg-sky-500 text-slate-950' : 'text-slate-400');
         byId('positionsSubView').classList.toggle('hidden', !isPos);
         byId('ledgerSubView').classList.toggle('hidden', isPos);
+        syncHoldingSortDropdown();
 
         const q = state.searchQuery.trim().toLowerCase();
         const matchesSearch = (obj) => !q || (obj.symbol + ' ' + (obj.name || '') + ' ' + (obj.account || '')).toLowerCase().includes(q);
 
         const active = getFilteredHoldings(false).filter(matchesSearch);
         active.sort((a, b) => {
-          if (state.sortBy === 'valDesc') return holdingValue(b) - holdingValue(a);
-          if (state.sortBy === 'yieldDesc') {
+          if (state.positionsSort === 'incDesc') return holdingAnnualIncome(b) - holdingAnnualIncome(a);
+          if (state.positionsSort === 'valDesc') return holdingValue(b) - holdingValue(a);
+          if (state.positionsSort === 'yieldDesc') {
             const ya = holdingValue(a) > 0 ? holdingAnnualIncome(a) / holdingValue(a) : 0;
             const yb = holdingValue(b) > 0 ? holdingAnnualIncome(b) / holdingValue(b) : 0;
             return yb - ya;
           }
-          if (state.sortBy === 'symAsc') return a.symbol.localeCompare(b.symbol);
-          return holdingAnnualIncome(b) - holdingAnnualIncome(a);
+          return a.symbol.localeCompare(b.symbol);
         });
 
         byId('holdingsSummaryText').textContent = active.length + ' active position' + (active.length === 1 ? '' : 's');
@@ -2603,7 +2666,7 @@
           if (a.order !== b.order) return a.order - b.order;
           return a.id.localeCompare(b.id);
         });
-        if (state.sortBy !== 'dateAsc') ledgerEntries.reverse();
+        if (state.ledgerSort !== 'dateAsc') ledgerEntries.reverse();
 
         byId('ledgerSummaryText').textContent = divLogs.length
           ? (txs.length + ' trade' + (txs.length === 1 ? '' : 's') + ' · ' + divLogs.length + ' div' + (divLogs.length === 1 ? '' : 's'))
@@ -2640,24 +2703,24 @@
       }
 
       function renderTxRowHtml(tx) {
-        const badgeMap = {
-          buy: 'bg-emerald-500/15 text-emerald-300',
-          sell: 'bg-rose-500/15 text-rose-300',
-          drip: 'bg-sky-500/15 text-sky-300',
-          opening: 'bg-slate-700 text-slate-200'
-        };
+        const isDrip = tx.type === 'drip';
+        const isSell = tx.type === 'sell';
+        const preCls = isDrip
+          ? 'bg-teal-500/20 text-teal-300'
+          : (isSell ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300');
+        const preLabel = isDrip ? 'DIV' : (isSell ? 'SELL' : 'BUY');
         const total = tx.assetType === 'bond' ? tx.shares * (tx.price / 100) : tx.shares * tx.price;
         return '<button type="button" data-txid="' + escHtml(tx.id) + '" class="edit-tx-btn w-full text-left bg-[#131C31] border border-[#1E293B] hover:border-slate-500 rounded-xl p-2.5 flex items-center justify-between gap-2 transition">' +
           '<div class="min-w-0">' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
-              '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ' + (badgeMap[tx.type] || badgeMap.buy) + '">' + tx.type + '</span>' +
+              '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ' + preCls + '">' + preLabel + '</span>' +
               '<span class="text-xs font-extrabold text-white">' + escHtml(tx.symbol) + '</span>' +
               '<span class="text-[10px] text-slate-400">' + tx.date + '</span>' +
-              (tx.drip ? '<span class="text-[9px] font-bold px-1 rounded bg-emerald-500/10 text-emerald-400">DRIP</span>' : '') +
+              (isDrip ? '<span class="text-[9px] font-bold px-1 rounded bg-emerald-500/10 text-emerald-400">DRIP</span>' : '') +
             '</div>' +
             '<p class="text-[10px] text-slate-400 truncate mt-0.5">' + escHtml(tx.account) + ' · ' + Number(tx.shares).toLocaleString('en-US', { maximumFractionDigits: 4 }) + ' @ ' + (tx.assetType === 'bond' ? tx.price.toFixed(2) : '$' + tx.price.toFixed(2)) + (tx.note ? ' · ' + escHtml(tx.note) : '') + '</p>' +
           '</div>' +
-          '<div class="text-right flex-shrink-0"><p class="text-xs font-bold text-white">' + fmtMoneyExact(total) + '</p></div>' +
+          '<div class="text-right flex-shrink-0"><p class="text-xs font-bold ' + (isDrip ? 'text-emerald-400' : 'text-white') + '">' + (isDrip ? '+' : '') + fmtMoneyExact(total) + '</p></div>' +
         '</button>';
       }
 
@@ -2733,7 +2796,6 @@
           let activeCls = 'bg-emerald-500 text-slate-950';
           if (type === 'sell') activeCls = 'bg-rose-500 text-white';
           else if (type === 'dividend') activeCls = 'bg-sky-500 text-slate-950';
-          else if (type === 'opening') activeCls = 'bg-slate-600 text-white';
           btn.className = 'txtype-btn py-1.5 text-[11px] font-bold rounded-lg transition ' + (on ? activeCls : 'text-slate-400');
         });
         byId('lblTDate').textContent = type === 'dividend' ? 'Date Received' : 'Trade Date';
@@ -2819,10 +2881,10 @@
         byId('btnDeleteTrade').classList.toggle('hidden', !editTx);
         byId('btnTradeViewHolding').classList.toggle('hidden', !editTx);
 
-        // Hide Dividend tab when editing an existing Buy/Sell/DRIP/Opening ledger trade
+        // Hide Dividend tab when editing an existing Buy/Sell/DRIP ledger trade
         const txGrid = byId('txTypeGrid');
         byId('btnTxTypeDividend').classList.toggle('hidden', Boolean(editTx));
-        txGrid.className = 'grid ' + (editTx ? 'grid-cols-3' : 'grid-cols-4') + ' gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]';
+        txGrid.className = 'grid ' + (editTx ? 'grid-cols-2' : 'grid-cols-3') + ' gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]';
 
         const defaultAcc = state.accountFilter !== 'All Accounts' ? state.accountFilter : (getUniqueAccounts()[0] || 'Primary');
         const acc = editTx ? editTx.account : (o.account || defaultAcc);
@@ -3420,9 +3482,8 @@
 
             let txType = null;
             if (/REINVEST|^DRIP$/.test(action)) txType = 'drip';
-            else if (/BOUGHT|^BUY$/.test(action)) txType = 'buy';
+            else if (/BOUGHT|^BUY$|^OPENING/.test(action)) txType = 'buy';
             else if (/SOLD|^SELL$/.test(action)) txType = 'sell';
-            else if (/^OPENING/.test(action)) txType = 'opening';
             if (!txType || qty <= 0 || existingFps.has(fp)) continue;
 
             const unitPx = px > 0 ? px : (amt > 0 ? (isBond ? (amt / qty) * 100 : amt / qty) : 0);
@@ -3434,12 +3495,11 @@
               payMonths: [2, 8],
               growth: 0
             } : { name: desc };
+            if (cDrip >= 0 && r[cDrip] !== '') {
+              meta.drip = /^(true|yes|1|on)$/i.test(r[cDrip]);
+            }
 
-            const dripFlag = cDrip >= 0 && r[cDrip] !== ''
-              ? /^(true|yes|1|on)$/i.test(r[cDrip])
-              : (txType === 'drip' ? true : getDefaultDripForStock(account, sym, isBond ? 'bond' : 'equity'));
-
-            addTransaction({ date, type: txType, account, symbol: sym, name: desc, assetType: isBond ? 'bond' : 'equity', shares: qty, price: unitPx, fees, drip: dripFlag, note: 'CSV import', fingerprint: fp }, meta);
+            addTransaction({ date, type: txType, account, symbol: sym, name: desc, assetType: isBond ? 'bond' : 'equity', shares: qty, price: unitPx, fees, drip: txType === 'drip', note: 'CSV import', fingerprint: fp }, meta);
             existingFps.add(fp);
             txAdded++;
           }
@@ -3476,7 +3536,7 @@
             };
             const fp = ['open', account, sym, qty.toFixed(4), avgCost.toFixed(4)].join('|');
             if (existingFps.has(fp)) continue;
-            addTransaction({ date: TODAY_YEAR + '-01-01', type: 'opening', account, symbol: sym, name: desc, assetType: isBond ? 'bond' : 'equity', shares: qty, price: avgCost, drip: dripVal, note: 'Positions CSV import', fingerprint: fp }, meta);
+            addTransaction({ date: TODAY_YEAR + '-01-01', type: 'buy', account, symbol: sym, name: desc, assetType: isBond ? 'bond' : 'equity', shares: qty, price: avgCost, drip: false, note: 'Positions CSV import', fingerprint: fp }, meta);
             existingFps.add(fp);
             txAdded++;
           }
@@ -3537,6 +3597,7 @@
         document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             state.activeTab = btn.dataset.tab;
+            saveUiPrefs();
             renderAll();
           });
         });
@@ -3545,11 +3606,13 @@
         document.querySelectorAll('.asset-pill').forEach(pill => {
           pill.addEventListener('click', () => {
             state.assetFilter = pill.dataset.asset;
+            saveUiPrefs();
             renderAll();
           });
         });
         onById('accountFilterSelect', 'change', e => {
           state.accountFilter = e.target.value;
+          saveUiPrefs();
           renderAll();
         });
 
@@ -3557,6 +3620,7 @@
         onById('btnQuickTrade', 'click', () => openTradeModal());
         onById('syncStatusPill', 'click', () => {
           state.activeTab = 'data';
+          saveUiPrefs();
           renderAll();
         });
 
@@ -3589,41 +3653,49 @@
         onById('btnActualMTD', 'click', () => {
           if (state.actualMode === 'mtd') return;
           state.actualMode = 'mtd';
+          saveUiPrefs();
           renderActualIncomeCard(getFilteredLogs());
         });
         onById('btnActualYTD', 'click', () => {
           if (state.actualMode === 'ytd') return;
           state.actualMode = 'ytd';
+          saveUiPrefs();
           renderActualIncomeCard(getFilteredLogs());
         });
         onById('btnYieldPayers', 'click', () => {
           if (state.yieldBasis === 'payers') return;
           state.yieldBasis = 'payers';
+          saveUiPrefs();
           renderYieldMetrics(getFilteredHoldings(false));
         });
         onById('btnYieldAll', 'click', () => {
           if (state.yieldBasis === 'all') return;
           state.yieldBasis = 'all';
+          saveUiPrefs();
           renderYieldMetrics(getFilteredHoldings(false));
         });
         onById('btnMonthlyTTM', 'click', () => {
           if (state.monthlyMode === 'ttm') return;
           state.monthlyMode = 'ttm';
+          saveUiPrefs();
           renderMonthlyChart(getFilteredHoldings(false), getFilteredLogs());
         });
         onById('btnMonthlyFWD', 'click', () => {
           if (state.monthlyMode === 'fwd') return;
           state.monthlyMode = 'fwd';
+          saveUiPrefs();
           renderMonthlyChart(getFilteredHoldings(false), getFilteredLogs());
         });
         onById('btnYearlyBWD', 'click', () => {
           if (state.yearlyMode === 'bwd') return;
           state.yearlyMode = 'bwd';
+          saveUiPrefs();
           renderYearlyChart(getFilteredHoldings(false), getFilteredLogs());
         });
         onById('btnYearlyFWD', 'click', () => {
           if (state.yearlyMode === 'fwd') return;
           state.yearlyMode = 'fwd';
+          saveUiPrefs();
           renderYearlyChart(getFilteredHoldings(false), getFilteredLogs());
         });
         onById('btnShortcutLog', 'click', () => openLogModal());
@@ -3641,7 +3713,7 @@
         onById('btnCalNext2', 'click', () => { const d = new Date(TODAY_YEAR, TODAY_MONTH + 1, 1); state.calYear = d.getFullYear(); state.calMonth = d.getMonth() + 1; state.calSelectedDay = null; renderCalendar(); });
         onById('btnCalClearDay', 'click', () => { state.calSelectedDay = null; renderCalendar(); });
         onById('btnCalLogExtra', 'click', () => openLogModal({ date: makeIso(state.calYear, state.calMonth, state.calSelectedDay || TODAY_DAY), scheduledMonth: ymKey(state.calYear, state.calMonth) }));
-        document.querySelectorAll('.cal-filter-btn').forEach(b => b.addEventListener('click', () => { state.calFilter = b.dataset.calfilter; renderCalendar(); }));
+        document.querySelectorAll('.cal-filter-btn').forEach(b => b.addEventListener('click', () => { state.calFilter = b.dataset.calfilter; saveUiPrefs(); renderCalendar(); }));
 
         onById('calGrid', 'click', e => {
           const btn = e.target.closest('[data-calday]');
@@ -3661,24 +3733,30 @@
         });
 
         // Allocations
-        onById('btnAllocIncome', 'click', () => { state.allocMode = 'income'; renderAllocations(); });
-        onById('btnAllocValue', 'click', () => { state.allocMode = 'value'; renderAllocations(); });
+        onById('btnAllocIncome', 'click', () => { state.allocMode = 'income'; saveUiPrefs(); renderAllocations(); });
+        onById('btnAllocValue', 'click', () => { state.allocMode = 'value'; saveUiPrefs(); renderAllocations(); });
         document.querySelectorAll('.alloc-view-btn').forEach(btn => btn.addEventListener('click', () => {
           state.allocView = btn.dataset.allocview;
+          saveUiPrefs();
           renderAllocations();
         }));
-        onById('chkGroupTicker', 'change', e => { state.groupByTicker = e.target.checked; renderAllocations(); });
+        onById('chkGroupTicker', 'change', e => { state.groupByTicker = e.target.checked; saveUiPrefs(); renderAllocations(); });
         onById('allocRankedList', 'click', e => {
           const btn = e.target.closest('.alloc-item-btn');
           if (btn) openHoldingDetail(btn.dataset.opensym);
         });
 
         // Holdings & Ledger
-        onById('btnViewPositions', 'click', () => { state.holdingsView = 'positions'; renderHoldingsAndLedger(); });
-        onById('btnViewLedger', 'click', () => { state.holdingsView = 'ledger'; renderHoldingsAndLedger(); });
+        onById('btnViewPositions', 'click', () => { state.holdingsView = 'positions'; saveUiPrefs(); renderHoldingsAndLedger(); });
+        onById('btnViewLedger', 'click', () => { state.holdingsView = 'ledger'; saveUiPrefs(); renderHoldingsAndLedger(); });
         onById('btnLedgerAddTrade', 'click', () => openTradeModal());
         onById('holdingSearch', 'input', e => { state.searchQuery = e.target.value; renderHoldingsAndLedger(); });
-        onById('holdingSort', 'change', e => { state.sortBy = e.target.value; renderHoldingsAndLedger(); });
+        onById('holdingSort', 'change', e => {
+          if (state.holdingsView === 'positions') state.positionsSort = e.target.value;
+          else state.ledgerSort = e.target.value;
+          saveUiPrefs();
+          renderHoldingsAndLedger();
+        });
 
         onById('btnAllEqDripOn', 'click', () => {
           Object.keys(state.stockSettings).forEach(k => { if (state.stockSettings[k].assetType !== 'bond') state.stockSettings[k].drip = true; });
@@ -3845,9 +3923,9 @@
           state.activeTab = 'holdings';
           state.holdingsView = 'ledger';
           state.searchQuery = sym;
-          state.sortBy = 'dateDesc';
+          state.ledgerSort = 'dateDesc';
           if (byId('holdingSearch')) byId('holdingSearch').value = sym;
-          if (byId('holdingSort')) byId('holdingSort').value = 'dateDesc';
+          saveUiPrefs();
           renderAll();
         });
         onById('btnToggleHdSettings', 'click', () => {
@@ -4076,6 +4154,7 @@
       }
 
       // Initialize
+      loadUiPrefs();
       loadCloudCfg();
       loadState();
       bindEvents();
