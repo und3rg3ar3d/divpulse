@@ -407,13 +407,13 @@
 
         <div class="flex gap-2">
           <div class="relative flex-1">
-            <input id="holdingSearch" type="text" placeholder="Search symbol, CUSIP, name..." class="w-full bg-[#131C31] border border-[#1E293B] rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            <input id="holdingSearch" type="text" placeholder="Search ticker, CUSIP, name..." class="w-full bg-[#131C31] border border-[#1E293B] rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
           </div>
           <select id="holdingSort" class="bg-[#131C31] border border-[#1E293B] rounded-xl px-2.5 py-2.5 text-xs text-slate-200 font-medium focus:outline-none focus:border-emerald-500">
             <option value="incDesc">Income High–Low</option>
             <option value="valDesc">Value High–Low</option>
             <option value="yieldDesc">Yield High–Low</option>
-            <option value="symAsc">Symbol A–Z</option>
+            <option value="symAsc">Ticker A–Z</option>
             <option value="dateDesc">Newest First</option>
             <option value="dateAsc">Oldest First</option>
           </select>
@@ -642,9 +642,9 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Symbol / CUSIP</label>
-            <input id="tSymbol" type="text" required list="knownSymbolsList" placeholder="SCHD or 02079KCV7" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-emerald-500" />
-            <datalist id="knownSymbolsList"></datalist>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Ticker / CUSIP</label>
+            <input id="tTicker" type="text" required list="knownTickersList" placeholder="SCHD or 02079KCV7" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-emerald-500" />
+            <datalist id="knownTickersList"></datalist>
           </div>
           <div>
             <label id="lblTDate" class="block text-[11px] font-semibold text-slate-400 mb-1">Trade Date</label>
@@ -746,7 +746,7 @@
       <!-- Detail Body -->
       <div class="p-4 space-y-4 pb-12">
         <input type="hidden" id="hdKey" />
-        <input type="hidden" id="hdSymbol" />
+        <input type="hidden" id="hdTicker" />
         <input type="hidden" id="hdDefaultAccount" />
         <input type="hidden" id="hdAssetType" />
 
@@ -1175,8 +1175,8 @@
       // =======================================================================
       // 3. LEDGER ENGINE & WEIGHTED AVERAGE COST BASIS
       // =======================================================================
-      function makePosKey(account, symbol) {
-        return String(account || 'Primary').trim() + '::' + String(symbol || '').trim().toUpperCase();
+      function makePosKey(account, Ticker) {
+        return String(account || 'Primary').trim() + '::' + String(Ticker || '').trim().toUpperCase();
       }
       function getUniqueAccounts() {
         const set = new Set();
@@ -1205,17 +1205,17 @@
         }
       }
 
-      function isBondSymbolOrDesc(sym, desc) {
+      function isBondTickerOrDesc(sym, desc) {
         const s = String(sym || '').trim().toUpperCase();
         const d = String(desc || '').toUpperCase();
         return (/^[0-9A-Z]{9}$/.test(s) && /\d/.test(s)) || /\bNOTE\b|\bBOND\b|\bDEBENTURE\b|\d+\.\d+%\s+\d{2}\/\d{2}\/\d{4}/.test(d);
       }
-      function getDefaultDripForStock(account, symbol, assetType) {
-        const key = makePosKey(account, symbol);
+      function getDefaultDripForStock(account, Ticker, assetType) {
+        const key = makePosKey(account, Ticker);
         if (state.stockSettings[key] && typeof state.stockSettings[key].drip === 'boolean') {
           return state.stockSettings[key].drip;
         }
-        const upper = String(symbol || '').trim().toUpperCase();
+        const upper = String(Ticker || '').trim().toUpperCase();
         const peer = Object.keys(state.stockSettings).find(k => k.endsWith('::' + upper));
         if (peer && typeof state.stockSettings[peer].drip === 'boolean') {
           return state.stockSettings[peer].drip;
@@ -1228,17 +1228,17 @@
         const t = String(raw.type || 'buy').toLowerCase();
         const type = ['buy', 'sell', 'drip', 'opening'].includes(t) ? t : 'buy';
         const account = String(raw.account || 'Primary').trim();
-        const symbol = String(raw.symbol || '').trim().toUpperCase();
+        const Ticker = String(raw.Ticker || '').trim().toUpperCase();
         const dripFlag = typeof raw.drip === 'boolean'
           ? raw.drip
-          : (type === 'drip' ? true : getDefaultDripForStock(account, symbol, assetType));
+          : (type === 'drip' ? true : getDefaultDripForStock(account, Ticker, assetType));
         return {
           id: raw.id || uid('tx'),
           date: toIsoDate(raw.date || TODAY_STR),
           type: type,
           account: account,
-          symbol: symbol,
-          name: String(raw.name || symbol).trim(),
+          Ticker: Ticker,
+          name: String(raw.name || Ticker).trim(),
           assetType: assetType,
           shares: Math.max(0, Number(raw.shares) || 0),
           price: Math.max(0, Number(raw.price) || 0),
@@ -1307,11 +1307,11 @@
         };
       }
 
-      function getSharesHeldBeforeDate(account, symbol, cutoffIso) {
-        const key = makePosKey(account, symbol);
+      function getSharesHeldBeforeDate(account, Ticker, cutoffIso) {
+        const key = makePosKey(account, Ticker);
         let qty = 0;
         const prior = sortTxChrono(
-          state.transactions.filter(tx => makePosKey(tx.account, tx.symbol) === key && String(tx.date) < String(cutoffIso))
+          state.transactions.filter(tx => makePosKey(tx.account, tx.Ticker) === key && String(tx.date) < String(cutoffIso))
         );
         prior.forEach(tx => {
           if (tx.type === 'sell') qty = Math.max(0, qty - (Number(tx.shares) || 0));
@@ -1320,16 +1320,16 @@
         return qty <= 1e-6 ? 0 : Number(qty.toFixed(6));
       }
 
-      function getMarketRecord(symbol) {
+      function getMarketRecord(Ticker) {
         const map = state.marketData && state.marketData.tickers;
         if (!map) return null;
-        return map[String(symbol || '').trim().toUpperCase()] || null;
+        return map[String(Ticker || '').trim().toUpperCase()] || null;
       }
 
       function rebuildHoldingsFromLedger() {
         const grouped = new Map();
         state.transactions.forEach(tx => {
-          const key = makePosKey(tx.account, tx.symbol);
+          const key = makePosKey(tx.account, tx.Ticker);
           if (!grouped.has(key)) grouped.set(key, []);
           grouped.get(key).push(tx);
         });
@@ -1342,14 +1342,14 @@
           const existingMeta = state.stockSettings[key] || {};
           const assetType = existingMeta.assetType || sample.assetType || 'equity';
           const calc = computePositionFromTransactions(txList, assetType);
-          const mkt = assetType === 'equity' ? getMarketRecord(sample.symbol) : null;
+          const mkt = assetType === 'equity' ? getMarketRecord(sample.Ticker) : null;
           const locked = Boolean(existingMeta.manualOverride);
 
           if (!state.stockSettings[key]) {
             state.stockSettings[key] = {
               id: existingMeta.id || uid('h'),
-              symbol: sample.symbol,
-              name: sample.name || sample.symbol,
+              Ticker: sample.Ticker,
+              name: sample.name || sample.Ticker,
               account: sample.account,
               assetType: assetType,
               price: calc.lastPrice,
@@ -1358,7 +1358,7 @@
               frequency: assetType === 'bond' ? 'semiannual' : 'quarterly',
               payMonths: assetType === 'bond' ? [2, 8] : [3, 6, 9, 12],
               payDay: 15,
-              drip: getDefaultDripForStock(sample.account, sample.symbol, assetType),
+              drip: getDefaultDripForStock(sample.account, sample.Ticker, assetType),
               maturity: '',
               firstPayDate: '',
               manualOverride: false
@@ -1373,12 +1373,12 @@
           const freq = useMkt && mkt.frequency ? mkt.frequency : (s.frequency || (assetType === 'bond' ? 'semiannual' : 'quarterly'));
           const payMonths = useMkt && Array.isArray(mkt.payMonths) && mkt.payMonths.length ? mkt.payMonths : parseMonthList(s.payMonths, freq);
           const payDay = useMkt && mkt.payDay ? Number(mkt.payDay) : (Number(s.payDay) || 15);
-          const name = (s.name && s.name !== s.symbol) ? s.name : ((mkt && mkt.name) || sample.name || sample.symbol);
+          const name = (s.name && s.name !== s.Ticker) ? s.name : ((mkt && mkt.name) || sample.name || sample.Ticker);
 
           const h = {
             id: s.id || uid('h'),
             key: key,
-            symbol: sample.symbol,
+            Ticker: sample.Ticker,
             name: name,
             account: sample.account,
             assetType: assetType,
@@ -1444,13 +1444,13 @@
 
       function addTransaction(rawTx, metaOverrides) {
         const tx = normalizeTx(rawTx);
-        const key = makePosKey(tx.account, tx.symbol);
+        const key = makePosKey(tx.account, tx.Ticker);
         if (!state.stockSettings[key]) {
           const mo = metaOverrides || {};
           state.stockSettings[key] = {
             id: mo.id || uid('h'),
-            symbol: tx.symbol,
-            name: mo.name || tx.name || tx.symbol,
+            Ticker: tx.Ticker,
+            name: mo.name || tx.name || tx.Ticker,
             account: tx.account,
             assetType: tx.assetType,
             price: Number(mo.price) > 0 ? Number(mo.price) : tx.price,
@@ -1459,7 +1459,7 @@
             frequency: mo.frequency || (tx.assetType === 'bond' ? 'semiannual' : 'quarterly'),
             payMonths: parseMonthList(mo.payMonths, mo.frequency || (tx.assetType === 'bond' ? 'semiannual' : 'quarterly')),
             payDay: Number(mo.payDay) || 15,
-            drip: typeof mo.drip === 'boolean' ? mo.drip : getDefaultDripForStock(tx.account, tx.symbol, tx.assetType),
+            drip: typeof mo.drip === 'boolean' ? mo.drip : getDefaultDripForStock(tx.account, tx.Ticker, tx.assetType),
             maturity: mo.maturity || '',
             firstPayDate: mo.firstPayDate || '',
             manualOverride: Boolean(mo.manualOverride)
@@ -1476,7 +1476,7 @@
         const txs = [];
         const settings = {};
         (holdingsList || []).forEach(raw => {
-          const sym = String(raw.symbol || '').trim().toUpperCase();
+          const sym = String(raw.Ticker || '').trim().toUpperCase();
           if (!sym) return;
           const acc = String(raw.account || 'Primary').trim();
           const at = raw.assetType === 'bond' ? 'bond' : 'equity';
@@ -1484,7 +1484,7 @@
           const id = raw.id || uid('h');
           settings[key] = {
             id: id,
-            symbol: sym,
+            Ticker: sym,
             name: String(raw.name || sym),
             account: acc,
             assetType: at,
@@ -1506,7 +1506,7 @@
               date: TODAY_YEAR + '-01-01',
               type: 'opening',
               account: acc,
-              symbol: sym,
+              Ticker: sym,
               name: settings[key].name,
               assetType: at,
               shares: sh,
@@ -1761,11 +1761,11 @@
         state.dismissedPayouts = [];
 
         const demoTrades = [
-          { date: (y - 1) + '-03-10', type: 'buy', account: 'ROTH IRA', symbol: 'SCHD', name: 'Schwab US Dividend Equity ETF', assetType: 'equity', shares: 250, price: 27.40, drip: true, note: 'Core buy' },
-          { date: y + '-01-15', type: 'buy', account: 'ROTH IRA', symbol: 'SCHD', name: 'Schwab US Dividend Equity ETF', assetType: 'equity', shares: 150, price: 28.80, drip: true, note: 'Added shares' },
-          { date: (y - 1) + '-05-02', type: 'buy', account: 'ROTH IRA', symbol: 'MAIN', name: 'Main Street Capital Corp', assetType: 'equity', shares: 100, price: 48.20, drip: true, note: 'Monthly payer' },
-          { date: y + '-02-10', type: 'buy', account: 'Primary', symbol: 'HDV', name: 'iShares Core High Dividend ETF', assetType: 'equity', shares: 200, price: 112.50, drip: false, note: 'Cash dividend' },
-          { date: y + '-02-20', type: 'buy', account: 'Individual - TOD', symbol: 'CORP650B1', name: 'Sample Corp 6.50% Note 08/15/2045', assetType: 'bond', shares: 25000, price: 98.50, drip: false, note: 'Semi-annual bond' }
+          { date: (y - 1) + '-03-10', type: 'buy', account: 'ROTH IRA', Ticker: 'SCHD', name: 'Schwab US Dividend Equity ETF', assetType: 'equity', shares: 250, price: 27.40, drip: true, note: 'Core buy' },
+          { date: y + '-01-15', type: 'buy', account: 'ROTH IRA', Ticker: 'SCHD', name: 'Schwab US Dividend Equity ETF', assetType: 'equity', shares: 150, price: 28.80, drip: true, note: 'Added shares' },
+          { date: (y - 1) + '-05-02', type: 'buy', account: 'ROTH IRA', Ticker: 'MAIN', name: 'Main Street Capital Corp', assetType: 'equity', shares: 100, price: 48.20, drip: true, note: 'Monthly payer' },
+          { date: y + '-02-10', type: 'buy', account: 'Primary', Ticker: 'HDV', name: 'iShares Core High Dividend ETF', assetType: 'equity', shares: 200, price: 112.50, drip: false, note: 'Cash dividend' },
+          { date: y + '-02-20', type: 'buy', account: 'Individual - TOD', Ticker: 'CORP650B1', name: 'Sample Corp 6.50% Note 08/15/2045', assetType: 'bond', shares: 25000, price: 98.50, drip: false, note: 'Semi-annual bond' }
         ];
         const metas = {
           'ROTH IRA::SCHD': { price: 29.40, annualDiv: 1.04, growth: 8.5, frequency: 'quarterly', payMonths: [3, 6, 9, 12], payDay: 24, drip: true },
@@ -1773,16 +1773,16 @@
           'Primary::HDV': { price: 118.20, annualDiv: 4.10, growth: 5.2, frequency: 'quarterly', payMonths: [3, 6, 9, 12], payDay: 18, drip: false },
           'Individual - TOD::CORP650B1': { price: 99.10, annualDiv: 6.50, growth: 0, frequency: 'semiannual', payMonths: [2, 8], payDay: 15, drip: false, maturity: '08/15/2045' }
         };
-        demoTrades.forEach(t => addTransaction(t, metas[makePosKey(t.account, t.symbol)]));
+        demoTrades.forEach(t => addTransaction(t, metas[makePosKey(t.account, t.Ticker)]));
 
-        const mainH = state.holdings.find(h => h.symbol === 'MAIN');
-        const schdH = state.holdings.find(h => h.symbol === 'SCHD');
+        const mainH = state.holdings.find(h => h.Ticker === 'MAIN');
+        const schdH = state.holdings.find(h => h.Ticker === 'SCHD');
         if (mainH) {
-          state.logs.push({ id: uid('log'), holdingId: mainH.id, symbol: 'MAIN', name: mainH.name, account: mainH.account, assetType: 'equity', date: y + '-' + m1 + '-15', amount: 25.00, drip: true, scheduledMonth: y + '-' + m1, note: 'Demo payout' });
-          state.logs.push({ id: uid('log'), holdingId: mainH.id, symbol: 'MAIN', name: mainH.name, account: mainH.account, assetType: 'equity', date: y + '-' + mCur + '-15', amount: 25.00, drip: true, scheduledMonth: y + '-' + mCur, note: 'Demo payout' });
+          state.logs.push({ id: uid('log'), holdingId: mainH.id, Ticker: 'MAIN', name: mainH.name, account: mainH.account, assetType: 'equity', date: y + '-' + m1 + '-15', amount: 25.00, drip: true, scheduledMonth: y + '-' + m1, note: 'Demo payout' });
+          state.logs.push({ id: uid('log'), holdingId: mainH.id, Ticker: 'MAIN', name: mainH.name, account: mainH.account, assetType: 'equity', date: y + '-' + mCur + '-15', amount: 25.00, drip: true, scheduledMonth: y + '-' + mCur, note: 'Demo payout' });
         }
         if (schdH) {
-          state.logs.push({ id: uid('log'), holdingId: schdH.id, symbol: 'SCHD', name: schdH.name, account: schdH.account, assetType: 'equity', date: y + '-' + m1 + '-24', amount: 104.00, drip: true, scheduledMonth: y + '-' + m1, note: 'Demo Q payout' });
+          state.logs.push({ id: uid('log'), holdingId: schdH.id, Ticker: 'SCHD', name: schdH.name, account: schdH.account, assetType: 'equity', date: y + '-' + m1 + '-24', amount: 104.00, drip: true, scheduledMonth: y + '-' + m1, note: 'Demo Q payout' });
         }
       }
 
@@ -1798,7 +1798,7 @@
         const items = [];
 
         holdings.forEach(h => {
-          const mkt = h.assetType === 'equity' ? getMarketRecord(h.symbol) : null;
+          const mkt = h.assetType === 'equity' ? getMarketRecord(h.Ticker) : null;
           const mktEvents = [];
           if (mkt) {
             const allRows = (mkt.divHistory || []).concat(mkt.declared || []);
@@ -1809,14 +1809,14 @@
 
           if (mktEvents.length > 0) {
             mktEvents.forEach(ev => {
-              const entitledSh = getSharesHeldBeforeDate(h.account, h.symbol, ev.exDate);
+              const entitledSh = getSharesHeldBeforeDate(h.account, h.Ticker, ev.exDate);
               if (entitledSh <= 0) return;
               const estAmt = Number((entitledSh * ev.amount).toFixed(2));
               const scheduleKey = h.key + '|' + ym + '|' + (ev.exDate || ev.payDate);
               const matched = monthLogs.find(l =>
                 !usedLogIds.has(l.id) &&
                 (!l.linkedScheduleKey || l.linkedScheduleKey === scheduleKey) &&
-                (l.holdingId === h.id || (l.symbol === h.symbol && l.account === h.account))
+                (l.holdingId === h.id || (l.Ticker === h.Ticker && l.account === h.account))
               );
               if (!matched && dismissed.has(scheduleKey)) return;
               if (matched) usedLogIds.add(matched.id);
@@ -1846,7 +1846,7 @@
             const matched = monthLogs.find(l =>
               !usedLogIds.has(l.id) &&
               (!l.linkedScheduleKey || l.linkedScheduleKey === scheduleKey) &&
-              (l.holdingId === h.id || (l.symbol === h.symbol && l.account === h.account))
+              (l.holdingId === h.id || (l.Ticker === h.Ticker && l.account === h.account))
             );
             if (!matched && dismissed.has(scheduleKey)) return;
             if (matched) usedLogIds.add(matched.id);
@@ -1870,7 +1870,7 @@
 
         monthLogs.forEach(l => {
           if (usedLogIds.has(l.id)) return;
-          const h = findHoldingById(l.holdingId) || { id: l.holdingId || '', symbol: l.symbol, name: l.name || l.symbol, account: l.account || 'Primary', assetType: l.assetType || 'equity', drip: Boolean(l.drip), price: 0 };
+          const h = findHoldingById(l.holdingId) || { id: l.holdingId || '', Ticker: l.Ticker, name: l.name || l.Ticker, account: l.account || 'Primary', assetType: l.assetType || 'equity', drip: Boolean(l.drip), price: 0 };
           items.push({
             holding: h,
             payDate: l.date,
@@ -1887,7 +1887,7 @@
           });
         });
 
-        return items.sort((a, b) => a.payDate.localeCompare(b.payDate) || a.holding.symbol.localeCompare(b.holding.symbol));
+        return items.sort((a, b) => a.payDate.localeCompare(b.payDate) || a.holding.Ticker.localeCompare(b.holding.Ticker));
       }
       
       // =======================================================================
@@ -2321,7 +2321,7 @@
           return '<button type="button" data-calitem="' + idx + '" class="cal-item-card w-full text-left bg-[#131C31] border ' + statusStyle.border + ' hover:border-slate-500 rounded-2xl p-3 flex items-center justify-between gap-2 transition">' +
             '<div class="min-w-0">' +
               '<div class="flex items-center gap-1.5 flex-wrap">' +
-                '<span class="text-sm font-extrabold text-white">' + escHtml(h.symbol) + '</span>' +
+                '<span class="text-sm font-extrabold text-white">' + escHtml(h.Ticker) + '</span>' +
                 (isBond ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">BOND</span>' : '') +
                 '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded ' + statusStyle.badge + '">' + statusStyle.label + '</span>' +
               '</div>' +
@@ -2357,19 +2357,19 @@
           if (state.allocView === 'account') {
             const k = h.account;
             if (!rowsMap.has(k)) {
-              rowsMap.set(k, { symbol: h.account, sub: isTaxAdvantagedAccount(h.account) ? 'Tax-Advantaged' : 'Taxable', isBond: false, clickable: false, value: 0 });
+              rowsMap.set(k, { Ticker: h.account, sub: isTaxAdvantagedAccount(h.account) ? 'Tax-Advantaged' : 'Taxable', isBond: false, clickable: false, value: 0 });
             }
             rowsMap.get(k).value += val;
           } else if (state.allocView === 'class') {
             const clsLabel = h.assetType === 'bond' ? 'Corporate Bonds' : (h.assetClass === 'etf' ? 'ETFs & Funds' : 'Individual Stocks');
             if (!rowsMap.has(clsLabel)) {
-              rowsMap.set(clsLabel, { symbol: clsLabel, sub: 'Asset Class', isBond: h.assetType === 'bond', clickable: false, value: 0 });
+              rowsMap.set(clsLabel, { Ticker: clsLabel, sub: 'Asset Class', isBond: h.assetType === 'bond', clickable: false, value: 0 });
             }
             rowsMap.get(clsLabel).value += val;
           } else {
-            const k = state.groupByTicker ? h.symbol : h.key;
+            const k = state.groupByTicker ? h.Ticker : h.key;
             if (!rowsMap.has(k)) {
-              rowsMap.set(k, { symbol: h.symbol, sub: state.groupByTicker ? 'Combined' : h.account, isBond: h.assetType === 'bond', clickable: true, value: 0 });
+              rowsMap.set(k, { Ticker: h.Ticker, sub: state.groupByTicker ? 'Combined' : h.account, isBond: h.assetType === 'bond', clickable: true, value: 0 });
             }
             rowsMap.get(k).value += val;
           }
@@ -2382,7 +2382,7 @@
 
         const top = ranked.slice(0, 12);
         const otherSum = ranked.slice(12).reduce((s, r) => s + r.value, 0);
-        const chartLabels = top.map(r => r.symbol).concat(otherSum > 0 ? ['Other'] : []);
+        const chartLabels = top.map(r => r.Ticker).concat(otherSum > 0 ? ['Other'] : []);
         const chartVals = top.map(r => Number(r.value.toFixed(2))).concat(otherSum > 0 ? [Number(otherSum.toFixed(2))] : []);
         const chartColors = chartLabels.map((_, i) => ALLOC_PALETTE[i % ALLOC_PALETTE.length]);
 
@@ -2415,7 +2415,7 @@
               '<div class="flex items-center gap-2 min-w-0">' +
                 '<span class="text-[10px] font-bold text-slate-500 w-4">#' + (i + 1) + '</span>' +
                 '<span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:' + color + '"></span>' +
-                '<span class="font-bold text-white truncate">' + escHtml(r.symbol) + '</span>' +
+                '<span class="font-bold text-white truncate">' + escHtml(r.Ticker) + '</span>' +
                 (r.isBond ? '<span class="text-[9px] font-bold px-1 rounded bg-amber-500/20 text-amber-300">BOND</span>' : '') +
                 '<span class="text-[10px] text-slate-400 truncate">' + escHtml(r.sub) + '</span>' +
               '</div>' +
@@ -2426,7 +2426,7 @@
             '</div>' +
             '<div class="w-full h-1.5 bg-[#0B1120] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:' + Math.min(100, pct) + '%;background:' + color + '"></div></div>';
           if (r.clickable) {
-            return '<button type="button" data-opensym="' + escHtml(r.symbol) + '" class="alloc-item-btn w-full text-left space-y-1 hover:opacity-90 transition">' + inner + '</button>';
+            return '<button type="button" data-opensym="' + escHtml(r.Ticker) + '" class="alloc-item-btn w-full text-left space-y-1 hover:opacity-90 transition">' + inner + '</button>';
           }
           return '<div class="w-full space-y-1">' + inner + '</div>';
         }).join('');
@@ -2440,7 +2440,7 @@
         byId('ledgerSubView').classList.toggle('hidden', isPos);
 
         const q = state.searchQuery.trim().toLowerCase();
-        const matchesSearch = (obj) => !q || (obj.symbol + ' ' + (obj.name || '') + ' ' + (obj.account || '')).toLowerCase().includes(q);
+        const matchesSearch = (obj) => !q || (obj.Ticker + ' ' + (obj.name || '') + ' ' + (obj.account || '')).toLowerCase().includes(q);
 
         const active = getFilteredHoldings(false).filter(matchesSearch);
         active.sort((a, b) => {
@@ -2450,7 +2450,7 @@
             const yb = holdingValue(b) > 0 ? holdingAnnualIncome(b) / holdingValue(b) : 0;
             return yb - ya;
           }
-          if (state.sortBy === 'symAsc') return a.symbol.localeCompare(b.symbol);
+          if (state.sortBy === 'symAsc') return a.Ticker.localeCompare(b.Ticker);
           return holdingAnnualIncome(b) - holdingAnnualIncome(a);
         });
 
@@ -2468,7 +2468,7 @@
               '<div class="flex items-start justify-between gap-2">' +
                 '<button type="button" data-openkey="' + escHtml(h.key) + '" class="open-detail-btn text-left min-w-0 flex-1">' +
                   '<div class="flex items-center gap-1.5 flex-wrap">' +
-                    '<span class="text-sm font-extrabold text-white">' + escHtml(h.symbol) + '</span>' +
+                    '<span class="text-sm font-extrabold text-white">' + escHtml(h.Ticker) + '</span>' +
                     (isBond ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">BOND</span>' : '') +
                     '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#0B1120] text-slate-400">' + escHtml(h.account) + '</span>' +
                     '<span class="text-[10px] text-slate-500">' + h.txCount + ' tx</span>' +
@@ -2499,7 +2499,7 @@
           closedWrap.classList.remove('hidden');
           byId('closedHoldingsList').innerHTML = closed.map(h =>
             '<button type="button" data-openkey="' + escHtml(h.key) + '" class="open-detail-btn w-full text-left bg-[#131C31]/60 border border-[#1E293B] rounded-xl p-3 flex items-center justify-between">' +
-              '<div><span class="text-xs font-bold text-slate-300">' + escHtml(h.symbol) + '</span> <span class="text-[10px] text-slate-500">' + escHtml(h.account) + ' · ' + h.txCount + ' tx</span></div>' +
+              '<div><span class="text-xs font-bold text-slate-300">' + escHtml(h.Ticker) + '</span> <span class="text-[10px] text-slate-500">' + escHtml(h.account) + ' · ' + h.txCount + ' tx</span></div>' +
               '<div class="text-right"><span class="text-[10px] text-slate-400">Realized: </span><span class="text-xs font-bold ' + (h.realizedPnL >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + fmtMoneyExact(h.realizedPnL) + '</span></div>' +
             '</button>'
           ).join('');
@@ -2514,13 +2514,13 @@
         // Track DRIP trades so DRIP payouts aren't double-listed alongside their DRIP trade row
         const dripTradeKeys = new Set(
           txs.filter(tx => tx.type === 'drip')
-            .map(tx => [tx.date, tx.account, tx.symbol].join('|'))
+            .map(tx => [tx.date, tx.account, tx.Ticker].join('|'))
         );
 
         // Include Cash (Non-DRIP) dividends & bond coupons (plus any DRIP log without a matching DRIP trade)
         const divLogs = getFilteredLogs().filter(l => {
           if (!matchesSearch(l)) return false;
-          if (l.drip && dripTradeKeys.has([l.date, l.account, l.symbol].join('|'))) return false;
+          if (l.drip && dripTradeKeys.has([l.date, l.account, l.Ticker].join('|'))) return false;
           return true;
         });
 
@@ -2568,7 +2568,7 @@
           '<div class="min-w-0">' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ' + badgeCls + '">' + badgeText + '</span>' +
-              '<span class="text-xs font-extrabold text-white">' + escHtml(l.symbol) + '</span>' +
+              '<span class="text-xs font-extrabold text-white">' + escHtml(l.Ticker) + '</span>' +
               '<span class="text-[10px] text-slate-400">' + escHtml(l.date) + '</span>' +
               (l.drip
                 ? '<span class="text-[9px] font-bold px-1 rounded bg-emerald-500/10 text-emerald-400">DRIP</span>'
@@ -2592,7 +2592,7 @@
           '<div class="min-w-0">' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ' + (badgeMap[tx.type] || badgeMap.buy) + '">' + tx.type + '</span>' +
-              '<span class="text-xs font-extrabold text-white">' + escHtml(tx.symbol) + '</span>' +
+              '<span class="text-xs font-extrabold text-white">' + escHtml(tx.Ticker) + '</span>' +
               '<span class="text-[10px] text-slate-400">' + tx.date + '</span>' +
               (tx.drip ? '<span class="text-[9px] font-bold px-1 rounded bg-emerald-500/10 text-emerald-400">DRIP</span>' : '') +
             '</div>' +
@@ -2613,7 +2613,7 @@
           '<button type="button" data-logid="' + escHtml(l.id) + '" class="edit-log-btn w-full text-left bg-[#0B1120] border border-[#1E293B] hover:border-slate-600 rounded-xl px-3 py-2 flex items-center justify-between gap-2">' +
             '<div class="min-w-0">' +
               '<div class="flex items-center gap-1.5">' +
-                '<span class="text-xs font-bold text-white">' + escHtml(l.symbol) + '</span>' +
+                '<span class="text-xs font-bold text-white">' + escHtml(l.Ticker) + '</span>' +
                 (l.assetType === 'bond' ? '<span class="text-[9px] font-bold px-1 rounded bg-amber-500/20 text-amber-300">BOND</span>' : '') +
                 (l.drip ? '<span class="text-[9px] font-bold px-1 rounded bg-emerald-500/15 text-emerald-300">DRIP</span>' : '') +
                 '<span class="text-[10px] text-slate-400">' + escHtml(l.date) + '</span>' +
@@ -2625,10 +2625,10 @@
         ).join('');
       }
 
-      function refreshSymbolDatalist() {
-        const dl = byId('knownSymbolsList');
+      function refreshTickerDatalist() {
+        const dl = byId('knownTickersList');
         if (!dl) return;
-        const set = new Set(allHoldingsUnion().map(h => h.symbol));
+        const set = new Set(allHoldingsUnion().map(h => h.Ticker));
         if (state.marketData && state.marketData.tickers) {
           Object.keys(state.marketData.tickers).forEach(s => set.add(s));
         }
@@ -2655,7 +2655,7 @@
         renderNavAndFilters();
         renderSyncUI();
         updateMarketFeedUI();
-        refreshSymbolDatalist();
+        refreshTickerDatalist();
         renderDashboard();
         if (state.activeTab === 'calendar') renderCalendar();
         if (state.activeTab === 'allocations') renderAllocations();
@@ -2725,7 +2725,7 @@
 
       function syncTradeDripDefault() {
         const acc = byId('tAccount').value.trim();
-        const sym = byId('tSymbol').value.trim().toUpperCase();
+        const sym = byId('tTicker').value.trim().toUpperCase();
         const at = byId('tAssetType').value;
         const def = at === 'bond' ? false : getDefaultDripForStock(acc, sym, at);
         byId('tDrip').checked = def;
@@ -2755,7 +2755,7 @@
 
         byId('editTradeId').value = editTx ? editTx.id : '';
         byId('tradeModalTitle').textContent = editTx
-          ? ('Edit ' + editTx.symbol + (editTx.type === 'drip' ? ' DRIP' : '') + ' Trade')
+          ? ('Edit ' + editTx.Ticker + (editTx.type === 'drip' ? ' DRIP' : '') + ' Trade')
           : (o.type === 'dividend' ? 'Log Dividend / Payout' : 'Add Trade');
         byId('btnDeleteTrade').classList.toggle('hidden', !editTx);
         byId('btnTradeViewHolding').classList.toggle('hidden', !editTx);
@@ -2767,12 +2767,12 @@
 
         const defaultAcc = state.accountFilter !== 'All Accounts' ? state.accountFilter : (getUniqueAccounts()[0] || 'Primary');
         const acc = editTx ? editTx.account : (o.account || defaultAcc);
-        const sym = editTx ? editTx.symbol : (o.symbol || '');
+        const sym = editTx ? editTx.Ticker : (o.Ticker || '');
         const at = editTx ? editTx.assetType : (o.assetType || 'equity');
 
         byId('tAccount').value = acc;
         byId('tAssetType').value = at;
-        byId('tSymbol').value = sym;
+        byId('tTicker').value = sym;
         byId('tDate').value = editTx ? editTx.date : (o.date || TODAY_STR);
         byId('tDivAmount').value = o.amount ? Number(o.amount).toFixed(2) : '';
         byId('tShares').value = editTx ? editTx.shares : '';
@@ -2805,26 +2805,26 @@
         const editId = byId('editTradeId').value;
         const account = byId('tAccount').value.trim() || 'Primary';
         const assetType = byId('tAssetType').value;
-        const symbol = byId('tSymbol').value.trim().toUpperCase();
+        const Ticker = byId('tTicker').value.trim().toUpperCase();
         const date = byId('tDate').value || TODAY_STR;
         const note = byId('tNote').value.trim();
 
         // Dividend tab: logs Cash (Non-DRIP) or DRIP payout cleanly
         if (state.tradeModalType === 'dividend' && !editId) {
           const divAmt = Number(byId('tDivAmount').value) || 0;
-          if (!symbol || divAmt <= 0) { showToast('Symbol and positive dividend amount are required', true); return; }
+          if (!Ticker || divAmt <= 0) { showToast('Ticker and positive dividend amount are required', true); return; }
 
           const isDrip = assetType === 'equity' && Boolean(byId('tDrip').checked);
-          const key = makePosKey(account, symbol);
+          const key = makePosKey(account, Ticker);
           const existingH = findHoldingByKey(key);
-          const mkt = assetType === 'equity' ? getMarketRecord(symbol) : null;
+          const mkt = assetType === 'equity' ? getMarketRecord(Ticker) : null;
           const holdingId = existingH ? existingH.id : (state.stockSettings[key]?.id || '');
-          const holdingName = existingH ? existingH.name : ((mkt && mkt.name) || symbol);
+          const holdingName = existingH ? existingH.name : ((mkt && mkt.name) || Ticker);
 
           state.logs.unshift({
             id: uid('log'),
             holdingId: holdingId,
-            symbol: symbol,
+            Ticker: Ticker,
             name: holdingName,
             account: account,
             assetType: assetType,
@@ -2844,7 +2844,7 @@
                 date: date,
                 type: 'drip',
                 account: account,
-                symbol: symbol,
+                Ticker: Ticker,
                 name: holdingName,
                 assetType: 'equity',
                 shares: sh,
@@ -2853,24 +2853,24 @@
                 drip: true,
                 note: note || 'DRIP reinvestment'
               });
-              showToast('Logged ' + fmtMoneyExact(divAmt) + ' DRIP (+' + sh.toFixed(3) + ' sh) for ' + symbol);
+              showToast('Logged ' + fmtMoneyExact(divAmt) + ' DRIP (+' + sh.toFixed(3) + ' sh) for ' + Ticker);
             } else {
-              showToast('Logged ' + fmtMoneyExact(divAmt) + ' DRIP dividend for ' + symbol);
+              showToast('Logged ' + fmtMoneyExact(divAmt) + ' DRIP dividend for ' + Ticker);
             }
           } else {
-            showToast('Logged ' + fmtMoneyExact(divAmt) + ' cash dividend for ' + symbol);
+            showToast('Logged ' + fmtMoneyExact(divAmt) + ' cash dividend for ' + Ticker);
           }
 
           saveState(true);
           byId('tradeModal').classList.add('hidden');
           renderAll();
-          if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdSymbol').value);
+          if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
           return;
         }
 
         const shares = Number(byId('tShares').value) || 0;
         const price = Number(byId('tPrice').value) || 0;
-        if (!symbol || shares <= 0) { showToast('Symbol and positive quantity are required', true); return; }
+        if (!Ticker || shares <= 0) { showToast('Ticker and positive quantity are required', true); return; }
 
         const resolvedType = (editId && state.editingDripTx && state.tradeModalType === 'buy')
           ? 'drip'
@@ -2880,7 +2880,7 @@
           date: date,
           type: resolvedType,
           account: account,
-          symbol: symbol,
+          Ticker: Ticker,
           assetType: assetType,
           shares: shares,
           price: price,
@@ -2903,27 +2903,27 @@
           if (idx >= 0) {
             state.transactions[idx] = normalizeTx({ ...state.transactions[idx], ...txData });
           }
-          const key = makePosKey(account, symbol);
+          const key = makePosKey(account, Ticker);
           if (state.stockSettings[key] && Object.keys(metaOverrides).length) {
             state.stockSettings[key] = { ...state.stockSettings[key], ...metaOverrides };
           }
           rebuildHoldingsFromLedger();
-          showToast('Updated ' + symbol + ' trade');
+          showToast('Updated ' + Ticker + ' trade');
         } else {
           addTransaction(txData, metaOverrides);
-          showToast('Added ' + txData.type.toUpperCase() + ' for ' + symbol);
+          showToast('Added ' + txData.type.toUpperCase() + ' for ' + Ticker);
         }
 
         saveState(true);
         byId('tradeModal').classList.add('hidden');
         renderAll();
-        if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdSymbol').value);
+        if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
       }
 
-      function openHoldingDetail(keyOrSymbol) {
-        const raw = String(keyOrSymbol || '').trim();
+      function openHoldingDetail(keyOrTicker) {
+        const raw = String(keyOrTicker || '').trim();
         const sym = raw.includes('::') ? raw.split('::')[1].toUpperCase() : raw.toUpperCase();
-        const matches = allHoldingsUnion().filter(h => h.symbol.toUpperCase() === sym);
+        const matches = allHoldingsUnion().filter(h => h.Ticker.toUpperCase() === sym);
         if (!matches.length) return;
 
         const sortedMatches = matches.slice().sort((a, b) => holdingValue(b) - holdingValue(a));
@@ -2940,13 +2940,13 @@
         const totalAnnDiv = matches.reduce((sum, h) => sum + holdingAnnualIncome(h), 0);
         const avgCost = totalShares > 0 ? (isBond ? (totalCost / totalShares) * 100 : (totalCost / totalShares)) : 0;
 
-        const symTxs = state.transactions.filter(t => t.symbol.toUpperCase() === sym);
+        const symTxs = state.transactions.filter(t => t.Ticker.toUpperCase() === sym);
         const totalContrib = symTxs.reduce((sum, t) => {
           if (t.type !== 'buy' && t.type !== 'opening') return sum;
           const lot = t.assetType === 'bond' ? t.shares * (t.price / 100) : t.shares * t.price;
           return sum + lot + (Number(t.fees) || 0);
         }, 0);
-        const allTimeDivs = state.logs.filter(l => String(l.symbol || '').toUpperCase() === sym)
+        const allTimeDivs = state.logs.filter(l => String(l.Ticker || '').toUpperCase() === sym)
           .reduce((sum, l) => sum + (Number(l.amount) || 0), 0);
 
         const priceRet = totalVal - totalCost;
@@ -2961,7 +2961,7 @@
         const clsSign = (v) => v >= 0 ? 'text-emerald-400' : 'text-rose-400';
 
         byId('hdKey').value = key;
-        byId('hdSymbol').value = sym;
+        byId('hdTicker').value = sym;
         byId('hdDefaultAccount').value = primary.account;
         byId('hdAssetType').value = primary.assetType;
 
@@ -3037,9 +3037,9 @@
       function openLogModal(opts) {
         const o = opts || {};
         const sel = byId('lHoldingSelect');
-        const allH = allHoldingsUnion().slice().sort((a, b) => a.symbol.localeCompare(b.symbol));
+        const allH = allHoldingsUnion().slice().sort((a, b) => a.Ticker.localeCompare(b.Ticker));
         if (!allH.length) { showToast('Add a holding or trade first', true); return; }
-        sel.innerHTML = allH.map(h => '<option value="' + escHtml(h.id) + '">' + escHtml(h.symbol + ' (' + h.account + ')') + '</option>').join('');
+        sel.innerHTML = allH.map(h => '<option value="' + escHtml(h.id) + '">' + escHtml(h.Ticker + ' (' + h.account + ')') + '</option>').join('');
 
         const editLog = o.logId ? state.logs.find(l => l.id === o.logId) : null;
         const scheduleKey = editLog ? (o.scheduleKey || editLog.linkedScheduleKey || '') : (o.scheduleKey || '');
@@ -3108,7 +3108,7 @@
         const entry = {
           id: editId || uid('log'),
           holdingId: h.id,
-          symbol: h.symbol,
+          Ticker: h.Ticker,
           name: h.name,
           account: h.account,
           assetType: h.assetType,
@@ -3123,21 +3123,21 @@
         if (editId) {
           const idx = state.logs.findIndex(l => l.id === editId);
           if (idx >= 0) state.logs[idx] = entry;
-          showToast('Updated payout for ' + h.symbol);
+          showToast('Updated payout for ' + h.Ticker);
         } else {
           state.logs.unshift(entry);
           if (drip && addShares && h.assetType === 'equity' && h.price > 0) {
             const sh = Number((amount / h.price).toFixed(4));
-            addTransaction({ date, type: 'drip', account: h.account, symbol: h.symbol, name: h.name, assetType: 'equity', shares: sh, price: h.price, drip: true, note: 'DRIP reinvestment' });
+            addTransaction({ date, type: 'drip', account: h.account, Ticker: h.Ticker, name: h.name, assetType: 'equity', shares: sh, price: h.price, drip: true, note: 'DRIP reinvestment' });
             showToast('Logged ' + fmtMoneyExact(amount) + ' (+' + sh.toFixed(3) + ' sh DRIP)');
           } else {
-            showToast('Logged ' + fmtMoneyExact(amount) + ' for ' + h.symbol);
+            showToast('Logged ' + fmtMoneyExact(amount) + ' for ' + h.Ticker);
           }
         }
         saveState(true);
         byId('logModal').classList.add('hidden');
         renderAll();
-        if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdSymbol').value);
+        if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
       }
 
       // =======================================================================
@@ -3173,7 +3173,7 @@
         const rows = parseCsvRows(rawText);
         if (rows.length < 2) { showToast('CSV has no data rows', true); return; }
 
-        let hIdx = rows.findIndex(r => r.some(c => /^symbol$/i.test(c)) || (r.some(c => /run date/i.test(c)) && r.some(c => /action/i.test(c))));
+        let hIdx = rows.findIndex(r => r.some(c => /^Ticker$/i.test(c)) || (r.some(c => /run date/i.test(c)) && r.some(c => /action/i.test(c))));
         if (hIdx < 0) hIdx = 0;
         const headers = rows[hIdx].map(h => h.toLowerCase().trim());
         const col = (re) => headers.findIndex(h => re.test(h));
@@ -3188,7 +3188,7 @@
 
         const cAction = col(/^action$|^type$/);
         const cRunDate = col(/run date|^date$/);
-        const cSym = col(/^symbol$|^ticker$/);
+        const cSym = col(/^Ticker$|^ticker$/);
         const cAcc = col(/^account name$|^account$/);
         const cDesc = col(/description|security description|^name$/);
         const cQty = col(/^quantity$|^shares$/);
@@ -3216,7 +3216,7 @@
             const px = Math.abs(parseNum(r[cPrice]));
             const amt = Math.abs(parseNum(r[cAmt]));
             const fees = cFees >= 0 ? Math.abs(parseNum(r[cFees])) : 0;
-            const isBond = isBondSymbolOrDesc(sym, desc);
+            const isBond = isBondTickerOrDesc(sym, desc);
             const fp = [date, action, account, sym, qty.toFixed(4), px.toFixed(4), amt.toFixed(2)].join('|');
 
             if (/DIVIDEND|INTEREST|COUPON|DISTRIBUTION/.test(action) && !/REINVEST/.test(action)) {
@@ -3226,7 +3226,7 @@
                 state.logs.push({
                   id: uid('log'),
                   holdingId: h ? h.id : '',
-                  symbol: sym,
+                  Ticker: sym,
                   name: desc || sym,
                   account: account,
                   assetType: isBond ? 'bond' : 'equity',
@@ -3262,7 +3262,7 @@
               ? /^(true|yes|1|on)$/i.test(r[cDrip])
               : (txType === 'drip' ? true : getDefaultDripForStock(account, sym, isBond ? 'bond' : 'equity'));
 
-            addTransaction({ date, type: txType, account, symbol: sym, name: desc, assetType: isBond ? 'bond' : 'equity', shares: qty, price: unitPx, fees, drip: dripFlag, note: 'CSV import', fingerprint: fp }, meta);
+            addTransaction({ date, type: txType, account, Ticker: sym, name: desc, assetType: isBond ? 'bond' : 'equity', shares: qty, price: unitPx, fees, drip: dripFlag, note: 'CSV import', fingerprint: fp }, meta);
             existingFps.add(fp);
             txAdded++;
           }
@@ -3275,7 +3275,7 @@
             if (qty <= 0) continue;
             const account = cAcc >= 0 && r[cAcc] ? r[cAcc].trim() : 'Primary';
             const desc = cDesc >= 0 ? (r[cDesc] || sym) : sym;
-            const isBond = isBondSymbolOrDesc(sym, desc);
+            const isBond = isBondTickerOrDesc(sym, desc);
             const price = Math.abs(parseNum(r[cPrice]));
             const costTotal = cCostTotal >= 0 ? Math.abs(parseNum(r[cCostTotal])) : 0;
             let avgCost = cAvgCost >= 0 ? Math.abs(parseNum(r[cAvgCost])) : 0;
@@ -3299,7 +3299,7 @@
             };
             const fp = ['open', account, sym, qty.toFixed(4), avgCost.toFixed(4)].join('|');
             if (existingFps.has(fp)) continue;
-            addTransaction({ date: TODAY_YEAR + '-01-01', type: 'opening', account, symbol: sym, name: desc, assetType: isBond ? 'bond' : 'equity', shares: qty, price: avgCost, drip: dripVal, note: 'Positions CSV import', fingerprint: fp }, meta);
+            addTransaction({ date: TODAY_YEAR + '-01-01', type: 'opening', account, Ticker: sym, name: desc, assetType: isBond ? 'bond' : 'equity', shares: qty, price: avgCost, drip: dripVal, note: 'Positions CSV import', fingerprint: fp }, meta);
             existingFps.add(fp);
             txAdded++;
           }
@@ -3538,7 +3538,7 @@
         document.querySelectorAll('.txtype-btn').forEach(b => b.addEventListener('click', () => setTradeTypeUI(b.dataset.txtype)));
         onById('btnCloseTradeModal', 'click', () => byId('tradeModal').classList.add('hidden'));
         onById('btnSellMax', 'click', () => {
-          const h = findHoldingByKey(makePosKey(byId('tAccount').value.trim(), byId('tSymbol').value));
+          const h = findHoldingByKey(makePosKey(byId('tAccount').value.trim(), byId('tTicker').value));
           if (h && h.shares > 0) {
             byId('tShares').value = h.shares;
             updateTradePreview();
@@ -3547,7 +3547,7 @@
           }
         });
         onById('btnTradeViewHolding', 'click', () => {
-          const sym = byId('tSymbol').value.trim().toUpperCase();
+          const sym = byId('tTicker').value.trim().toUpperCase();
           if (sym) {
             byId('tradeModal').classList.add('hidden');
             openHoldingDetail(sym);
@@ -3560,9 +3560,9 @@
             syncTradeDivFields();
           }
         });
-        onById('tSymbol', 'input', () => {
-          const sym = byId('tSymbol').value.trim().toUpperCase();
-          if (isBondSymbolOrDesc(sym, '') && byId('tAssetType').value !== 'bond') {
+        onById('tTicker', 'input', () => {
+          const sym = byId('tTicker').value.trim().toUpperCase();
+          if (isBondTickerOrDesc(sym, '') && byId('tAssetType').value !== 'bond') {
             byId('tAssetType').value = 'bond';
           }
           if (state.tradeModalType === 'dividend') {
@@ -3612,12 +3612,12 @@
           saveState(true);
           byId('tradeModal').classList.add('hidden');
           renderAll();
-          showUndoToast('Deleted ' + removed.symbol + ' trade', () => {
+          showUndoToast('Deleted ' + removed.Ticker + ' trade', () => {
             state.transactions.splice(Math.min(idx, state.transactions.length), 0, removed);
             rebuildHoldingsFromLedger();
             saveState(true);
             renderAll();
-            showToast('Restored ' + removed.symbol + ' trade');
+            showToast('Restored ' + removed.Ticker + ' trade');
           });
         });
 
@@ -3631,7 +3631,7 @@
         onById('btnHdTrade', 'click', () => {
           openTradeModal({
             account: byId('hdDefaultAccount').value,
-            symbol: byId('hdSymbol').value,
+            Ticker: byId('hdTicker').value,
             assetType: byId('hdAssetType').value,
             type: 'buy'
           });
@@ -3639,13 +3639,13 @@
         onById('btnHdLogDiv', 'click', () => {
           openTradeModal({
             account: byId('hdDefaultAccount').value,
-            symbol: byId('hdSymbol').value,
+            Ticker: byId('hdTicker').value,
             assetType: byId('hdAssetType').value,
             type: 'dividend'
           });
         });
         onById('btnHdViewLedger', 'click', () => {
-          const sym = byId('hdSymbol').value;
+          const sym = byId('hdTicker').value;
           byId('holdingDetailModal').classList.add('hidden');
           state.activeTab = 'holdings';
           state.holdingsView = 'ledger';
@@ -3701,7 +3701,7 @@
           // Case 1: Deleting an unlogged (scheduled) calendar payout
           if (!id && scheduleKey) {
             const h = findHoldingById(byId('lHoldingSelect').value);
-            const label = h ? h.symbol : (scheduleKey.split('|')[0].split('::')[1] || 'scheduled');
+            const label = h ? h.Ticker : (scheduleKey.split('|')[0].split('::')[1] || 'scheduled');
             if (!state.dismissedPayouts.includes(scheduleKey)) {
               state.dismissedPayouts.push(scheduleKey);
             }
@@ -3729,16 +3729,16 @@
           saveState(true);
           byId('logModal').classList.add('hidden');
           renderAll();
-          if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdSymbol').value);
-          showUndoToast('Deleted ' + removed.symbol + ' payout', () => {
+          if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
+          showUndoToast('Deleted ' + removed.Ticker + ' payout', () => {
             state.logs.splice(Math.min(idx, state.logs.length), 0, removed);
             if (wasDismissed && !state.dismissedPayouts.includes(removed.linkedScheduleKey)) {
               state.dismissedPayouts.push(removed.linkedScheduleKey);
             }
             saveState(true);
             renderAll();
-            if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdSymbol').value);
-            showToast('Restored ' + removed.symbol + ' payout');
+            if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
+            showToast('Restored ' + removed.Ticker + ' payout');
           });
         });
         onById('incomeLogList', 'click', e => {
@@ -3800,14 +3800,14 @@
           byId('csvPasteArea').value = '';
         });
         onById('btnDownloadTemplate', 'click', () => {
-          const tpl = 'Date,Type,Account,Symbol,Shares,Price,Fees,DRIP,Description\n2026-01-15,Buy,ROTH IRA,SCHD,100,28.50,0,true,Schwab US Dividend ETF\n2026-02-10,Buy,Primary,HDV,50,114.20,0,false,iShares High Dividend ETF\n2026-02-15,Buy,Individual - TOD,CORP650B1,25000,98.50,0,false,Sample Corp Note 6.50% 08/15/2045\n';
+          const tpl = 'Date,Type,Account,Ticker,Shares,Price,Fees,DRIP,Description\n2026-01-15,Buy,ROTH IRA,SCHD,100,28.50,0,true,Schwab US Dividend ETF\n2026-02-10,Buy,Primary,HDV,50,114.20,0,false,iShares High Dividend ETF\n2026-02-15,Buy,Individual - TOD,CORP650B1,25000,98.50,0,false,Sample Corp Note 6.50% 08/15/2045\n';
           downloadFile('divpulse_trades_template.csv', tpl, 'text/csv;charset=utf-8');
         });
 
         onById('btnExportCSV', 'click', () => {
-          const hdr = 'Date,Type,Account,Symbol,AssetType,Shares,Price,Fees,DRIP,Note';
+          const hdr = 'Date,Type,Account,Ticker,AssetType,Shares,Price,Fees,DRIP,Note';
           const lines = sortTxChrono(state.transactions).map(t =>
-            [t.date, t.type, '"' + t.account + '"', t.symbol, t.assetType, t.shares, t.price, t.fees, t.drip, '"' + (t.note || '').replace(/"/g, '""') + '"'].join(',')
+            [t.date, t.type, '"' + t.account + '"', t.Ticker, t.assetType, t.shares, t.price, t.fees, t.drip, '"' + (t.note || '').replace(/"/g, '""') + '"'].join(',')
           );
           downloadFile('divpulse_trades.csv', [hdr].concat(lines).join('\n'), 'text/csv;charset=utf-8');
           showToast('Exported trades CSV');
