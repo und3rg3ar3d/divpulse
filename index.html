@@ -608,12 +608,14 @@
             <h3 id="tradeModalTitle" class="text-base font-extrabold text-white">Add Trade</h3>
             <button id="btnTradeViewHolding" type="button" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-500/25 transition">View Holding →</button>
           </div>
-          <p class="text-[11px] text-slate-400">Weighted Average Cost Basis updates automatically</p>
+          <p id="tradeModalSub" class="text-[11px] text-slate-400">Weighted Average Cost Basis updates automatically</p>
         </div>
         <button id="btnCloseTradeModal" type="button" class="text-slate-400 hover:text-white p-1">✕</button>
       </div>
       <form id="tradeForm" class="space-y-3">
         <input type="hidden" id="editTradeId" />
+        <input type="hidden" id="editLogId" />
+        <input type="hidden" id="tScheduleKey" />
 
         <!-- Trade Type Segmented Buttons (Buy / Sell / Dividend) -->
         <div id="txTypeGrid" class="grid grid-cols-3 gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]">
@@ -649,12 +651,6 @@
           </div>
         </div>
 
-        <!-- Dividend Amount Field — shown on Dividend tab -->
-        <div id="tDivAmountWrap" class="hidden">
-          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Dividend / Coupon Amount ($)</label>
-          <input id="tDivAmount" type="number" step="0.01" min="0.01" placeholder="25.00" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
-        </div>
-
         <!-- Reinvested Dividend (DRIP) Toggle — shown on Dividend tab (Equities) -->
         <div id="tDripRow" class="hidden flex items-center justify-between bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2.5">
           <div>
@@ -683,6 +679,15 @@
             <label class="block text-[11px] font-semibold text-slate-400 mb-1">Fees ($)</label>
             <input id="tFees" type="number" step="any" min="0" value="0" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
           </div>
+        </div>
+
+        <!-- Dividend Amount Field — Cash entry or auto-calculated (Shares x Price) when DRIP is ON -->
+        <div id="tDivAmountWrap" class="hidden">
+          <div class="flex items-center justify-between mb-1">
+            <label id="lblTDivAmount" class="block text-[11px] font-semibold text-slate-400">Dividend / Coupon Amount ($)</label>
+            <span id="tDivAmountHint" class="hidden text-[10px] text-emerald-400 font-medium">Auto from Shares × Price · editable</span>
+          </div>
+          <input id="tDivAmount" type="number" step="0.01" min="0.01" placeholder="25.00" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
         </div>
 
         <!-- Bond-Only Fields -->
@@ -916,65 +921,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: LOG / CONFIRM RECEIVED PAYOUT ==================== -->
-  <div id="logModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 id="logModalTitle" class="text-base font-extrabold text-white">Log Received Payout</h3>
-          <p id="logModalSub" class="text-[11px] text-slate-400 mt-0.5">Confirm actual dividend or bond coupon</p>
-        </div>
-        <button id="btnCloseLogModal" type="button" class="text-slate-400 hover:text-white p-1">✕</button>
-      </div>
-      <form id="logForm" class="space-y-3">
-        <input type="hidden" id="editLogId" />
-        <input type="hidden" id="lScheduledMonth" />
-        <input type="hidden" id="lScheduleKey" />
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Holding</label>
-          <select id="lHoldingSelect" required class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"></select>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Date Received</label>
-            <input id="lDate" type="date" required class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Actual Amount ($)</label>
-            <input id="lAmount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white" />
-          </div>
-        </div>
-        <div class="bg-[#0B1120] border border-[#1E293B] rounded-xl p-3 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-white">DRIP Reinvested</p>
-              <p id="lDripHint" class="text-[10px] text-slate-400">Cash payout (Non-DRIP) — income only, no shares added</p>
-            </div>
-            <label class="ios-switch">
-              <input id="lDrip" type="checkbox" />
-              <span class="ios-slider"></span>
-            </label>
-          </div>
-          <label id="lAddSharesRow" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-[#1E293B] cursor-pointer">
-            <div class="flex items-center gap-2">
-              <input id="lAddDripShares" type="checkbox" class="accent-emerald-500 rounded" />
-              <span class="text-[11px] font-semibold text-slate-200">Record DRIP trade in ledger</span>
-            </div>
-            <span id="lEstDripShares" class="text-[11px] font-bold text-emerald-400">+0.000 sh</span>
-          </label>
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Note (Optional)</label>
-          <input id="lNote" type="text" placeholder="e.g. Q4 dividend or semi-annual coupon" class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white" />
-        </div>
-        <div class="flex gap-2 pt-1">
-          <button id="btnDeleteLog" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 font-bold text-xs">Delete</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Save Payout Entry</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- ==================== MODAL: CONFIRMATION (BULK ACTIONS ONLY) ==================== -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-xs rounded-2xl p-5 text-center space-y-4">
@@ -1054,7 +1000,6 @@
         lastSyncedAt: null,
         tradeModalType: 'buy',
         tradeDripTouched: false,
-        divSharesTouched: false,
         editingDripTx: false
       };
 
@@ -2787,8 +2732,19 @@
       window.__divpulseRerender = renderAll;
 
       // =======================================================================
-      // 10. MODALS: TRADE ENTRY, HOLDING DETAIL/SETTINGS, LOG PAYOUT
+      // 10. MODALS: UNIFIED TRADE / DIVIDEND ENTRY & HOLDING DETAIL
       // =======================================================================
+      function recalcDripAmountFromQtyPrice() {
+        if (state.tradeModalType !== 'dividend' || !byId('tDrip').checked) return;
+        const sh = Number(byId('tShares').value) || 0;
+        const px = Number(byId('tPrice').value) || 0;
+        if (sh > 0 && px > 0) {
+          byId('tDivAmount').value = (sh * px).toFixed(2);
+        } else {
+          byId('tDivAmount').value = '';
+        }
+      }
+
       function setTradeTypeUI(type) {
         state.tradeModalType = type;
         document.querySelectorAll('.txtype-btn').forEach(btn => {
@@ -2800,6 +2756,12 @@
         });
         byId('lblTDate').textContent = type === 'dividend' ? 'Date Received' : 'Trade Date';
         byId('btnSellMax').classList.toggle('hidden', type !== 'sell');
+        const subEl = byId('tradeModalSub');
+        if (subEl) {
+          subEl.textContent = type === 'dividend'
+            ? 'Log cash dividend, bond coupon, or DRIP reinvestment'
+            : 'Weighted Average Cost Basis updates automatically';
+        }
         if (type === 'dividend' && !state.tradeDripTouched) syncTradeDripDefault();
         syncTradeAssetUI();
       }
@@ -2823,23 +2785,20 @@
         byId('tDivAmountWrap').classList.toggle('hidden', !isDiv);
         byId('tDripRow').classList.toggle('hidden', !isDiv || isBond);
         byId('tQtyPriceGrid').classList.toggle('hidden', isDiv && !isDrip);
+        byId('tDivAmountHint').classList.toggle('hidden', !isDrip);
+        byId('lblTDivAmount').textContent = isDrip ? 'Dividend Amount ($)' : 'Dividend / Coupon Amount ($)';
 
         byId('tDivAmount').required = isDiv;
-        byId('tShares').required = !isDiv;
-        byId('tPrice').required = !isDiv;
+        byId('tShares').required = !isDiv || isDrip;
+        byId('tPrice').required = !isDiv || isDrip;
         byId('btnSaveTrade').textContent = isDiv
           ? (isDrip ? 'Save DRIP Dividend' : 'Save Cash Dividend')
           : 'Save Trade';
 
         if (isDiv) {
           byId('tDripHint').textContent = isDrip
-            ? 'DRIP — logs payout AND adds reinvested shares to ledger'
+            ? 'DRIP — enter shares & price to calculate amount and add shares to ledger'
             : 'Cash payout (Non-DRIP) — logs income only, no shares added';
-          if (isDrip && !state.divSharesTouched) {
-            const amt = Number(byId('tDivAmount').value) || 0;
-            const px = Number(byId('tPrice').value) || 0;
-            if (amt > 0 && px > 0) byId('tShares').value = (amt / px).toFixed(6);
-          }
         }
         updateTradePreview();
       }
@@ -2869,39 +2828,99 @@
 
       function openTradeModal(opts) {
         const o = opts || {};
-        const editTx = o.txId ? state.transactions.find(t => t.id === o.txId) : null;
-        state.tradeDripTouched = Boolean(editTx) || typeof o.drip === 'boolean';
-        state.divSharesTouched = false;
+        let editLog = o.logId ? state.logs.find(l => l.id === o.logId) : null;
+        let editTx = o.txId ? state.transactions.find(t => t.id === o.txId) : null;
+
+        // Keep linked DRIP log <-> DRIP trade paired regardless of which row was tapped
+        if (editLog && !editTx) {
+          editTx = findLinkedTxForLog(editLog);
+        } else if (editTx && editTx.type === 'drip' && !editLog) {
+          editLog = findLinkedLogForTx(editTx);
+        }
+
+        const isEditingDiv = Boolean(editLog || (editTx && editTx.type === 'drip'));
+        const isEditingBuySell = Boolean(editTx && !isEditingDiv);
+        const scheduleKey = editLog ? (o.scheduleKey || editLog.linkedScheduleKey || '') : (o.scheduleKey || '');
+        const isScheduledConfirm = Boolean(!editLog && !editTx && scheduleKey);
+
         state.editingDripTx = Boolean(editTx && editTx.type === 'drip');
+        state.tradeDripTouched = isEditingDiv || typeof o.drip === 'boolean';
 
         byId('editTradeId').value = editTx ? editTx.id : '';
-        byId('tradeModalTitle').textContent = editTx
-          ? ('Edit ' + editTx.symbol + (editTx.type === 'drip' ? ' DRIP' : '') + ' Trade')
-          : (o.type === 'dividend' ? 'Log Dividend / Payout' : 'Add Trade');
-        byId('btnDeleteTrade').classList.toggle('hidden', !editTx);
-        byId('btnTradeViewHolding').classList.toggle('hidden', !editTx);
-
-        // Hide Dividend tab when editing an existing Buy/Sell/DRIP ledger trade
-        const txGrid = byId('txTypeGrid');
-        byId('btnTxTypeDividend').classList.toggle('hidden', Boolean(editTx));
-        txGrid.className = 'grid ' + (editTx ? 'grid-cols-2' : 'grid-cols-3') + ' gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]';
+        byId('editLogId').value = editLog ? editLog.id : '';
+        byId('tScheduleKey').value = scheduleKey;
 
         const defaultAcc = state.accountFilter !== 'All Accounts' ? state.accountFilter : (getUniqueAccounts()[0] || 'Primary');
-        const acc = editTx ? editTx.account : (o.account || defaultAcc);
-        const sym = editTx ? editTx.symbol : (o.symbol || '');
-        const at = editTx ? editTx.assetType : (o.assetType || 'equity');
+        const src = editLog || editTx || null;
+        const acc = src ? src.account : (o.account || defaultAcc);
+        const sym = src ? src.symbol : (o.symbol || '');
+        const at = src ? (src.assetType || 'equity') : (o.assetType || 'equity');
+
+        if (isEditingDiv) {
+          const isDripRec = editLog ? Boolean(editLog.drip) : true;
+          byId('tradeModalTitle').textContent = 'Edit ' + sym + (isDripRec ? ' DRIP' : ' Payout');
+        } else if (isEditingBuySell) {
+          byId('tradeModalTitle').textContent = 'Edit ' + sym + ' Trade';
+        } else if (isScheduledConfirm) {
+          byId('tradeModalTitle').textContent = 'Confirm ' + sym + ' Payout';
+        } else {
+          byId('tradeModalTitle').textContent = o.type === 'dividend' ? 'Log Dividend / Payout' : 'Add Trade';
+        }
+
+        byId('btnDeleteTrade').classList.toggle('hidden', !(editTx || editLog || scheduleKey));
+        const hasHolding = sym && allHoldingsUnion().some(h => h.symbol.toUpperCase() === sym.toUpperCase());
+        byId('btnTradeViewHolding').classList.toggle('hidden', !((editTx || editLog || scheduleKey) && hasHolding));
+
+        // Hide tab switcher when editing/confirming a Dividend; hide Dividend tab when editing Buy/Sell
+        const txGrid = byId('txTypeGrid');
+        const hideTabs = isEditingDiv || isScheduledConfirm;
+        txGrid.classList.toggle('hidden', hideTabs);
+        if (!hideTabs) {
+          byId('btnTxTypeDividend').classList.toggle('hidden', isEditingBuySell);
+          txGrid.className = 'grid ' + (isEditingBuySell ? 'grid-cols-2' : 'grid-cols-3') + ' gap-1 bg-[#0B1120] p-1 rounded-xl border border-[#1E293B]';
+        }
 
         byId('tAccount').value = acc;
         byId('tAssetType').value = at;
         byId('tTicker').value = sym;
-        byId('tDate').value = editTx ? editTx.date : (o.date || TODAY_STR);
-        byId('tDivAmount').value = o.amount ? Number(o.amount).toFixed(2) : '';
-        byId('tShares').value = editTx ? editTx.shares : '';
+        byId('tDate').value = src ? src.date : (o.date || TODAY_STR);
+        byId('tNote').value = src ? (src.note || '') : (o.note || '');
+
         const mkt = sym ? getMarketRecord(sym) : null;
         const existingH = sym ? findHoldingByKey(makePosKey(acc, sym)) : null;
-        byId('tPrice').value = editTx ? editTx.price : (existingH ? existingH.price : (mkt ? mkt.price : ''));
-        byId('tFees').value = editTx ? editTx.fees : 0;
-        byId('tNote').value = editTx ? editTx.note : '';
+        const fallbackPx = existingH ? existingH.price : (mkt ? mkt.price : '');
+
+        if (isEditingDiv) {
+          const isDripRec = at === 'equity' && (editLog ? Boolean(editLog.drip) : true);
+          byId('tDrip').checked = isDripRec;
+          const amtVal = editLog
+            ? Number(editLog.amount)
+            : (editTx ? editTx.shares * editTx.price : 0);
+          byId('tDivAmount').value = amtVal > 0 ? amtVal.toFixed(2) : '';
+          byId('tShares').value = editTx ? editTx.shares : '';
+          byId('tPrice').value = editTx ? editTx.price : fallbackPx;
+          byId('tFees').value = editTx ? editTx.fees : 0;
+        } else if (isEditingBuySell) {
+          byId('tDivAmount').value = '';
+          byId('tShares').value = editTx.shares;
+          byId('tPrice').value = editTx.price;
+          byId('tFees').value = editTx.fees;
+        } else {
+          const initDrip = at === 'bond'
+            ? false
+            : (typeof o.drip === 'boolean' ? o.drip : getDefaultDripForStock(acc, sym, at));
+          byId('tDrip').checked = initDrip;
+          byId('tPrice').value = fallbackPx;
+          byId('tFees').value = 0;
+          if (o.amount && Number(o.amount) > 0) {
+            byId('tDivAmount').value = Number(o.amount).toFixed(2);
+            const pxNum = Number(fallbackPx) || 0;
+            byId('tShares').value = (initDrip && pxNum > 0) ? (Number(o.amount) / pxNum).toFixed(6) : '';
+          } else {
+            byId('tDivAmount').value = '';
+            byId('tShares').value = '';
+          }
+        }
 
         if (at === 'bond' && existingH) {
           byId('tBondCoupon').value = existingH.annualDiv || '';
@@ -2913,56 +2932,202 @@
           byId('tBondMaturity').value = '';
         }
 
-        const uiType = editTx
-          ? (editTx.type === 'drip' ? 'buy' : editTx.type)
-          : (o.type || 'buy');
-        if (typeof o.drip === 'boolean') byId('tDrip').checked = o.drip;
+        const uiType = (isEditingDiv || isScheduledConfirm)
+          ? 'dividend'
+          : (editTx ? editTx.type : (o.type || 'buy'));
         setTradeTypeUI(uiType);
         byId('tradeModal').classList.remove('hidden');
       }
 
+      function syncDismissedScheduleOnSave(scheduleKey, actualMonth, posKey) {
+        if (!scheduleKey) return;
+        const [skHolding, skMonth] = scheduleKey.split('|');
+        if (skMonth && (actualMonth !== skMonth || posKey !== skHolding)) {
+          if (!state.dismissedPayouts.includes(scheduleKey)) {
+            state.dismissedPayouts.push(scheduleKey);
+          }
+        } else {
+          state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== scheduleKey);
+        }
+      }
+
       function saveTradeForm(e) {
         e.preventDefault();
-        const editId = byId('editTradeId').value;
+        const editTxId = byId('editTradeId').value;
+        const editLogId = byId('editLogId').value;
+        const scheduleKey = byId('tScheduleKey').value;
         const account = byId('tAccount').value.trim() || 'Primary';
         const assetType = byId('tAssetType').value;
         const Ticker = byId('tTicker').value.trim().toUpperCase();
         const date = byId('tDate').value || TODAY_STR;
+        const actualMonth = date.slice(0, 7);
         const note = byId('tNote').value.trim();
 
-        // Dividend tab: logs Cash (Non-DRIP) or DRIP payout cleanly
-        if (state.tradeModalType === 'dividend' && !editId) {
-          const divAmt = Number(byId('tDivAmount').value) || 0;
-          if (!Ticker || divAmt <= 0) { showToast('Ticker and positive dividend amount are required', true); return; }
+        // ==================== DIVIDEND / PAYOUT SAVE (NEW OR EDIT) ====================
+        if (state.tradeModalType === 'dividend') {
+          if (!Ticker) { showToast('Ticker is required', true); return; }
 
           const isDrip = assetType === 'equity' && Boolean(byId('tDrip').checked);
+          const sh = Number(byId('tShares').value) || 0;
+          const px = Number(byId('tPrice').value) || 0;
+          const fees = Number(byId('tFees').value) || 0;
+
+          if (isDrip && (sh <= 0 || px <= 0)) {
+            showToast('Enter positive shares and price for DRIP', true);
+            return;
+          }
+
+          const rawAmt = Number(byId('tDivAmount').value) || 0;
+          const divAmt = rawAmt > 0 ? rawAmt : (isDrip ? Number((sh * px).toFixed(2)) : 0);
+          if (divAmt <= 0) {
+            showToast('Enter a positive dividend amount', true);
+            return;
+          }
+
           const key = makePosKey(account, Ticker);
           const existingH = findHoldingByKey(key);
           const mkt = assetType === 'equity' ? getMarketRecord(Ticker) : null;
           const holdingId = existingH ? existingH.id : (state.stockSettings[key]?.id || '');
           const holdingName = existingH ? existingH.name : ((mkt && mkt.name) || Ticker);
 
-          const logEntry = {
-            id: uid('log'),
-            holdingId: holdingId,
-            symbol: Ticker,
-            name: holdingName,
-            account: account,
-            assetType: assetType,
-            date: date,
-            amount: Number(divAmt.toFixed(2)),
-            drip: isDrip,
-            scheduledMonth: date.slice(0, 7),
-            linkedTxId: '',
-            note: note
-          };
-          state.logs.unshift(logEntry);
+          // Case A: Editing an unlinked DRIP trade (e.g. from Fidelity Activity CSV)
+          if (!editLogId && editTxId && state.editingDripTx) {
+            const txIdx = state.transactions.findIndex(t => t.id === editTxId);
+            if (txIdx >= 0) {
+              if (isDrip) {
+                state.transactions[txIdx] = normalizeTx({
+                  ...state.transactions[txIdx],
+                  date: date,
+                  type: 'drip',
+                  account: account,
+                  symbol: Ticker,
+                  name: holdingName,
+                  assetType: 'equity',
+                  shares: sh,
+                  price: px,
+                  fees: fees,
+                  drip: true,
+                  note: note
+                });
+                rebuildHoldingsFromLedger();
+                showToast('Updated ' + Ticker + ' DRIP');
+              } else {
+                state.transactions.splice(txIdx, 1);
+                rebuildHoldingsFromLedger();
+                state.logs.unshift({
+                  id: uid('log'),
+                  holdingId: holdingId,
+                  symbol: Ticker,
+                  name: holdingName,
+                  account: account,
+                  assetType: assetType,
+                  date: date,
+                  amount: Number(divAmt.toFixed(2)),
+                  drip: false,
+                  scheduledMonth: actualMonth,
+                  linkedScheduleKey: scheduleKey || '',
+                  linkedTxId: '',
+                  note: note
+                });
+                showToast('Converted ' + Ticker + ' DRIP to cash payout');
+              }
+            }
+          } else if (editLogId) {
+            // Case B: Editing an existing logged payout (Cash or DRIP)
+            const logIdx = state.logs.findIndex(l => l.id === editLogId);
+            if (logIdx >= 0) {
+              const prevLog = state.logs[logIdx];
+              const linkedTx = (editTxId ? state.transactions.find(t => t.id === editTxId) : null) || findLinkedTxForLog(prevLog);
+              const effScheduleKey = scheduleKey || prevLog.linkedScheduleKey || '';
+              syncDismissedScheduleOnSave(effScheduleKey, actualMonth, key);
 
-          if (isDrip) {
-            const px = Number(byId('tPrice').value) || (existingH ? existingH.price : (mkt ? mkt.price : 0));
-            const sh = Number(byId('tShares').value) || (px > 0 ? Number((divAmt / px).toFixed(6)) : 0);
-            const fees = Number(byId('tFees').value) || 0;
-            if (sh > 0) {
+              const updatedLog = {
+                ...prevLog,
+                holdingId: holdingId,
+                symbol: Ticker,
+                name: holdingName,
+                account: account,
+                assetType: assetType,
+                date: date,
+                amount: Number(divAmt.toFixed(2)),
+                drip: isDrip,
+                scheduledMonth: actualMonth,
+                linkedScheduleKey: effScheduleKey,
+                linkedTxId: '',
+                note: note
+              };
+
+              if (isDrip) {
+                if (linkedTx) {
+                  const txIdx = state.transactions.findIndex(t => t.id === linkedTx.id);
+                  if (txIdx >= 0) {
+                    state.transactions[txIdx] = normalizeTx({
+                      ...linkedTx,
+                      date: date,
+                      type: 'drip',
+                      account: account,
+                      symbol: Ticker,
+                      name: holdingName,
+                      assetType: 'equity',
+                      shares: sh,
+                      price: px,
+                      fees: fees,
+                      drip: true,
+                      linkedLogId: updatedLog.id,
+                      note: note || 'DRIP reinvestment'
+                    });
+                    updatedLog.linkedTxId = linkedTx.id;
+                    rebuildHoldingsFromLedger();
+                  }
+                } else {
+                  const createdTx = addTransaction({
+                    date: date,
+                    type: 'drip',
+                    account: account,
+                    symbol: Ticker,
+                    name: holdingName,
+                    assetType: 'equity',
+                    shares: sh,
+                    price: px,
+                    fees: fees,
+                    drip: true,
+                    linkedLogId: updatedLog.id,
+                    note: note || 'DRIP reinvestment'
+                  });
+                  updatedLog.linkedTxId = createdTx.id;
+                }
+                const refreshedH = findHoldingByKey(key);
+                if (refreshedH) updatedLog.holdingId = refreshedH.id;
+              } else if (linkedTx) {
+                const txIdx = state.transactions.findIndex(t => t.id === linkedTx.id);
+                if (txIdx >= 0) state.transactions.splice(txIdx, 1);
+                rebuildHoldingsFromLedger();
+              }
+
+              state.logs[logIdx] = updatedLog;
+              showToast('Updated payout for ' + Ticker);
+            }
+          } else {
+            // Case C: New dividend / confirming scheduled calendar payout
+            syncDismissedScheduleOnSave(scheduleKey, actualMonth, key);
+            const logEntry = {
+              id: uid('log'),
+              holdingId: holdingId,
+              symbol: Ticker,
+              name: holdingName,
+              account: account,
+              assetType: assetType,
+              date: date,
+              amount: Number(divAmt.toFixed(2)),
+              drip: isDrip,
+              scheduledMonth: actualMonth,
+              linkedScheduleKey: scheduleKey || '',
+              linkedTxId: '',
+              note: note
+            };
+            state.logs.unshift(logEntry);
+
+            if (isDrip) {
               const createdTx = addTransaction({
                 date: date,
                 type: 'drip',
@@ -2984,10 +3149,8 @@
               }
               showToast('Logged ' + fmtMoneyExact(divAmt) + ' DRIP (+' + sh.toFixed(3) + ' sh) for ' + Ticker);
             } else {
-              showToast('Logged ' + fmtMoneyExact(divAmt) + ' DRIP dividend for ' + Ticker);
+              showToast('Logged ' + fmtMoneyExact(divAmt) + ' cash dividend for ' + Ticker);
             }
-          } else {
-            showToast('Logged ' + fmtMoneyExact(divAmt) + ' cash dividend for ' + Ticker);
           }
 
           saveState(true);
@@ -2997,24 +3160,21 @@
           return;
         }
 
+        // ==================== BUY / SELL SAVE (NEW OR EDIT) ====================
         const shares = Number(byId('tShares').value) || 0;
         const price = Number(byId('tPrice').value) || 0;
         if (!Ticker || shares <= 0) { showToast('Ticker and positive quantity are required', true); return; }
 
-        const resolvedType = (editId && state.editingDripTx && state.tradeModalType === 'buy')
-          ? 'drip'
-          : state.tradeModalType;
-
         const txData = {
           date: date,
-          type: resolvedType,
+          type: state.tradeModalType,
           account: account,
           symbol: Ticker,
           assetType: assetType,
           shares: shares,
           price: price,
           fees: Number(byId('tFees').value) || 0,
-          drip: resolvedType === 'drip',
+          drip: false,
           note: note
         };
 
@@ -3027,61 +3187,19 @@
           metaOverrides.maturity = byId('tBondMaturity').value.trim();
         }
 
-        if (editId) {
-          const idx = state.transactions.findIndex(t => t.id === editId);
+        if (editTxId) {
+          const idx = state.transactions.findIndex(t => t.id === editTxId);
           if (idx >= 0) {
-            const prevTx = state.transactions[idx];
-            const linkedLog = findLinkedLogForTx(prevTx);
-            const updatedTx = normalizeTx({
-              ...prevTx,
+            state.transactions[idx] = normalizeTx({
+              ...state.transactions[idx],
               ...txData,
-              linkedLogId: (resolvedType === 'drip' && linkedLog) ? linkedLog.id : ''
+              linkedLogId: ''
             });
-            state.transactions[idx] = updatedTx;
-
             const key = makePosKey(account, Ticker);
             if (state.stockSettings[key] && Object.keys(metaOverrides).length) {
               state.stockSettings[key] = { ...state.stockSettings[key], ...metaOverrides };
             }
             rebuildHoldingsFromLedger();
-
-            if (linkedLog) {
-              if (resolvedType === 'drip') {
-                const updatedH = findHoldingByKey(key);
-                const qtyOrPxChanged =
-                  Math.abs(shares - (Number(prevTx.shares) || 0)) > 1e-6 ||
-                  Math.abs(price - (Number(prevTx.price) || 0)) > 1e-6;
-                const newMonth = date.slice(0, 7);
-
-                if (linkedLog.linkedScheduleKey) {
-                  const [skHolding, skMonth] = linkedLog.linkedScheduleKey.split('|');
-                  if (skMonth && (newMonth !== skMonth || key !== skHolding)) {
-                    if (!state.dismissedPayouts.includes(linkedLog.linkedScheduleKey)) {
-                      state.dismissedPayouts.push(linkedLog.linkedScheduleKey);
-                    }
-                  } else {
-                    state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== linkedLog.linkedScheduleKey);
-                  }
-                }
-
-                linkedLog.date = date;
-                linkedLog.scheduledMonth = newMonth;
-                linkedLog.account = account;
-                linkedLog.symbol = Ticker;
-                linkedLog.assetType = assetType;
-                linkedLog.holdingId = updatedH ? updatedH.id : linkedLog.holdingId;
-                linkedLog.name = updatedH ? updatedH.name : Ticker;
-                linkedLog.drip = true;
-                linkedLog.linkedTxId = updatedTx.id;
-                linkedLog.note = note;
-                if (qtyOrPxChanged) {
-                  linkedLog.amount = Number((shares * price).toFixed(2));
-                }
-              } else {
-                const lIdx = state.logs.findIndex(l => l.id === linkedLog.id);
-                if (lIdx >= 0) state.logs.splice(lIdx, 1);
-              }
-            }
           }
           showToast('Updated ' + Ticker + ' trade');
         } else {
@@ -3207,176 +3325,6 @@
         byId('hdSettingsChevron').textContent = '▸';
 
         byId('holdingDetailModal').classList.remove('hidden');
-      }
-
-      function openLogModal(opts) {
-        const o = opts || {};
-        const sel = byId('lHoldingSelect');
-        const allH = allHoldingsUnion().slice().sort((a, b) => a.symbol.localeCompare(b.symbol));
-        if (!allH.length) { showToast('Add a holding or trade first', true); return; }
-        sel.innerHTML = allH.map(h => '<option value="' + escHtml(h.id) + '">' + escHtml(h.symbol + ' (' + h.account + ')') + '</option>').join('');
-
-        const editLog = o.logId ? state.logs.find(l => l.id === o.logId) : null;
-        const scheduleKey = editLog ? (o.scheduleKey || editLog.linkedScheduleKey || '') : (o.scheduleKey || '');
-        byId('editLogId').value = editLog ? editLog.id : '';
-        byId('lScheduledMonth').value = editLog ? (o.scheduledMonth || editLog.scheduledMonth || String(editLog.date || '').slice(0, 7)) : (o.scheduledMonth || '');
-        byId('lScheduleKey').value = scheduleKey;
-        byId('logModalTitle').textContent = editLog ? 'Edit Payout Entry' : 'Log Received Payout';
-        byId('btnDeleteLog').classList.toggle('hidden', !(editLog || scheduleKey));
-
-        const targetId = editLog ? editLog.holdingId : (o.holdingId || allH[0].id);
-        if (allH.some(h => h.id === targetId)) sel.value = targetId;
-        const h = findHoldingById(sel.value) || allH[0];
-
-        byId('lDate').value = editLog ? editLog.date : (o.date || TODAY_STR);
-        byId('lAmount').value = editLog ? editLog.amount : (o.amount ? Number(o.amount).toFixed(2) : '');
-        byId('lDrip').checked = editLog ? Boolean(editLog.drip) : Boolean(h.drip);
-        byId('lAddDripShares').checked = !editLog && Boolean(h.drip) && h.assetType === 'equity';
-        byId('lNote').value = editLog ? (editLog.note || '') : (o.note || '');
-        updateLogDripPreview();
-        byId('logModal').classList.remove('hidden');
-      }
-
-      function updateLogDripPreview() {
-        const h = findHoldingById(byId('lHoldingSelect').value);
-        const editId = byId('editLogId').value;
-        const editLog = editId ? state.logs.find(l => l.id === editId) : null;
-        const hasLinkedTx = Boolean(editLog && findLinkedTxForLog(editLog));
-        const isDrip = Boolean(byId('lDrip').checked);
-        const hintEl = byId('lDripHint');
-        if (hintEl) {
-          hintEl.textContent = isDrip
-            ? (hasLinkedTx ? 'DRIP — synced with DRIP trade in ledger' : 'DRIP — reinvests payout into shares')
-            : 'Cash payout (Non-DRIP) — income only, no shares added';
-        }
-        const show = !hasLinkedTx && isDrip && h && h.assetType === 'equity' && h.price > 0;
-        byId('lAddSharesRow').classList.toggle('hidden', !show);
-        if (show) {
-          const amt = Number(byId('lAmount').value) || 0;
-          byId('lEstDripShares').textContent = '+' + (amt / h.price).toFixed(4) + ' sh';
-        }
-      }
-
-      function saveLogForm(e) {
-        e.preventDefault();
-        const editId = byId('editLogId').value;
-        const scheduleKey = byId('lScheduleKey').value;
-        const h = findHoldingById(byId('lHoldingSelect').value);
-        const date = byId('lDate').value || TODAY_STR;
-        const actualMonth = date.slice(0, 7);
-        const amount = Number(byId('lAmount').value) || 0;
-        const drip = Boolean(byId('lDrip').checked);
-        const addShares = Boolean(byId('lAddDripShares').checked);
-        if (!h || amount <= 0) { showToast('Enter a valid amount', true); return; }
-
-        // If moved to a different month (or holding) than its scheduled slot,
-        // dismiss the original unlogged slot so it isn't left behind
-        if (scheduleKey) {
-          const [skHolding, skMonth] = scheduleKey.split('|');
-          if (skMonth && (actualMonth !== skMonth || h.key !== skHolding)) {
-            if (!state.dismissedPayouts.includes(scheduleKey)) {
-              state.dismissedPayouts.push(scheduleKey);
-            }
-          } else {
-            state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== scheduleKey);
-          }
-        }
-
-        const entry = {
-          id: editId || uid('log'),
-          holdingId: h.id,
-          symbol: h.symbol,
-          name: h.name,
-          account: h.account,
-          assetType: h.assetType,
-          date: date,
-          amount: Number(amount.toFixed(2)),
-          drip: drip,
-          scheduledMonth: actualMonth,
-          linkedScheduleKey: scheduleKey || '',
-          linkedTxId: '',
-          note: byId('lNote').value.trim()
-        };
-
-        if (editId) {
-          const idx = state.logs.findIndex(l => l.id === editId);
-          if (idx >= 0) {
-            const prevLog = state.logs[idx];
-            const linkedTx = findLinkedTxForLog(prevLog);
-
-            if (linkedTx) {
-              if (drip && h.assetType === 'equity') {
-                const amtChanged = Math.abs(entry.amount - (Number(prevLog.amount) || 0)) > 0.001;
-                const symChanged = h.symbol !== prevLog.symbol;
-                linkedTx.date = date;
-                linkedTx.account = h.account;
-                linkedTx.symbol = h.symbol;
-                linkedTx.name = h.name;
-                linkedTx.note = entry.note || 'DRIP reinvestment';
-                linkedTx.linkedLogId = entry.id;
-                if (amtChanged || symChanged) {
-                  const px = (!symChanged && linkedTx.price > 0) ? linkedTx.price : (h.price || 0);
-                  if (px > 0) {
-                    linkedTx.price = px;
-                    linkedTx.shares = Number((entry.amount / px).toFixed(6));
-                  }
-                }
-                entry.linkedTxId = linkedTx.id;
-                rebuildHoldingsFromLedger();
-              } else {
-                const txIdx = state.transactions.findIndex(t => t.id === linkedTx.id);
-                if (txIdx >= 0) state.transactions.splice(txIdx, 1);
-                entry.linkedTxId = '';
-                rebuildHoldingsFromLedger();
-              }
-            } else if (drip && addShares && h.assetType === 'equity' && h.price > 0) {
-              const sh = Number((entry.amount / h.price).toFixed(6));
-              const createdTx = addTransaction({
-                date,
-                type: 'drip',
-                account: h.account,
-                symbol: h.symbol,
-                name: h.name,
-                assetType: 'equity',
-                shares: sh,
-                price: h.price,
-                drip: true,
-                linkedLogId: entry.id,
-                note: entry.note || 'DRIP reinvestment'
-              });
-              entry.linkedTxId = createdTx.id;
-            }
-
-            state.logs[idx] = entry;
-          }
-          showToast('Updated payout for ' + h.symbol);
-        } else {
-          state.logs.unshift(entry);
-          if (drip && addShares && h.assetType === 'equity' && h.price > 0) {
-            const sh = Number((entry.amount / h.price).toFixed(6));
-            const createdTx = addTransaction({
-              date,
-              type: 'drip',
-              account: h.account,
-              symbol: h.symbol,
-              name: h.name,
-              assetType: 'equity',
-              shares: sh,
-              price: h.price,
-              drip: true,
-              linkedLogId: entry.id,
-              note: entry.note || 'DRIP reinvestment'
-            });
-            entry.linkedTxId = createdTx.id;
-            showToast('Logged ' + fmtMoneyExact(amount) + ' (+' + sh.toFixed(3) + ' sh DRIP)');
-          } else {
-            showToast('Logged ' + fmtMoneyExact(amount) + ' for ' + h.symbol);
-          }
-        }
-        saveState(true);
-        byId('logModal').classList.add('hidden');
-        renderAll();
-        if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
       }
 
       // =======================================================================
@@ -3698,7 +3646,7 @@
           saveUiPrefs();
           renderYearlyChart(getFilteredHoldings(false), getFilteredLogs());
         });
-        onById('btnShortcutLog', 'click', () => openLogModal());
+        onById('btnShortcutLog', 'click', () => openTradeModal({ type: 'dividend' }));
 
         // Calendar Navigation & Click-to-Log
         const shiftCal = (delta) => {
@@ -3712,7 +3660,10 @@
         onById('btnCalNext1', 'click', () => { const d = new Date(TODAY_YEAR, TODAY_MONTH, 1); state.calYear = d.getFullYear(); state.calMonth = d.getMonth() + 1; state.calSelectedDay = null; renderCalendar(); });
         onById('btnCalNext2', 'click', () => { const d = new Date(TODAY_YEAR, TODAY_MONTH + 1, 1); state.calYear = d.getFullYear(); state.calMonth = d.getMonth() + 1; state.calSelectedDay = null; renderCalendar(); });
         onById('btnCalClearDay', 'click', () => { state.calSelectedDay = null; renderCalendar(); });
-        onById('btnCalLogExtra', 'click', () => openLogModal({ date: makeIso(state.calYear, state.calMonth, state.calSelectedDay || TODAY_DAY), scheduledMonth: ymKey(state.calYear, state.calMonth) }));
+        onById('btnCalLogExtra', 'click', () => openTradeModal({
+          type: 'dividend',
+          date: makeIso(state.calYear, state.calMonth, state.calSelectedDay || TODAY_DAY)
+        }));
         document.querySelectorAll('.cal-filter-btn').forEach(b => b.addEventListener('click', () => { state.calFilter = b.dataset.calfilter; saveUiPrefs(); renderCalendar(); }));
 
         onById('calGrid', 'click', e => {
@@ -3728,8 +3679,20 @@
           const items = byId('calPayoutList')._renderedItems || [];
           const it = items[Number(card.dataset.calitem)];
           if (!it) return;
-          if (it.log) openLogModal({ logId: it.log.id, scheduleKey: it.scheduleKey || it.log.linkedScheduleKey || '', scheduledMonth: it.ym });
-          else openLogModal({ holdingId: it.holding.id, date: it.payDate, amount: it.estAmount, scheduledMonth: it.ym, scheduleKey: it.scheduleKey });
+          if (it.log) {
+            openTradeModal({ logId: it.log.id, scheduleKey: it.scheduleKey || it.log.linkedScheduleKey || '' });
+          } else {
+            openTradeModal({
+              type: 'dividend',
+              account: it.holding.account,
+              symbol: it.holding.symbol,
+              assetType: it.holding.assetType,
+              date: it.payDate,
+              amount: it.estAmount,
+              scheduleKey: it.scheduleKey,
+              drip: it.holding.assetType === 'equity' ? Boolean(it.holding.drip) : false
+            });
+          }
         });
 
         // Allocations
@@ -3786,7 +3749,7 @@
           const txBtn = e.target.closest('.edit-tx-btn');
           if (txBtn) { openTradeModal({ txId: txBtn.dataset.txid }); return; }
           const logBtn = e.target.closest('.edit-log-btn');
-          if (logBtn) openLogModal({ logId: logBtn.dataset.logid });
+          if (logBtn) openTradeModal({ logId: logBtn.dataset.logid });
         });
 
         // Trade Modal Events (with 5-second Undo Toast on Delete)
@@ -3833,64 +3796,111 @@
         });
         onById('tDrip', 'change', () => {
           state.tradeDripTouched = true;
+          if (byId('tDrip').checked) {
+            const sym = byId('tTicker').value.trim().toUpperCase();
+            const acc = byId('tAccount').value.trim();
+            if (!byId('tPrice').value && sym) {
+              const existingH = findHoldingByKey(makePosKey(acc, sym));
+              const mkt = getMarketRecord(sym);
+              if (existingH || mkt) byId('tPrice').value = existingH ? existingH.price : mkt.price;
+            }
+            if (Number(byId('tShares').value) > 0 && Number(byId('tPrice').value) > 0) {
+              recalcDripAmountFromQtyPrice();
+            }
+          }
           syncTradeDivFields();
         });
-        onById('tDivAmount', 'input', () => {
-          if (state.tradeModalType === 'dividend' && byId('tDrip').checked && !state.divSharesTouched) {
-            const amt = Number(byId('tDivAmount').value) || 0;
-            const px = Number(byId('tPrice').value) || 0;
-            if (amt > 0 && px > 0) byId('tShares').value = (amt / px).toFixed(6);
-          }
-          updateTradePreview();
-        });
+        onById('tDivAmount', 'input', updateTradePreview);
         onById('tShares', 'input', () => {
-          if (state.tradeModalType === 'dividend') state.divSharesTouched = true;
+          recalcDripAmountFromQtyPrice();
           updateTradePreview();
         });
         onById('tPrice', 'input', () => {
-          if (state.tradeModalType === 'dividend' && byId('tDrip').checked && !state.divSharesTouched) {
-            const amt = Number(byId('tDivAmount').value) || 0;
-            const px = Number(byId('tPrice').value) || 0;
-            if (amt > 0 && px > 0) byId('tShares').value = (amt / px).toFixed(6);
-          }
+          recalcDripAmountFromQtyPrice();
           updateTradePreview();
         });
         onById('tFees', 'input', updateTradePreview);
         onById('tradeForm', 'submit', saveTradeForm);
         onById('btnDeleteTrade', 'click', () => {
-          const id = byId('editTradeId').value;
-          const idx = state.transactions.findIndex(t => t.id === id);
+          const editTxId = byId('editTradeId').value;
+          const editLogId = byId('editLogId').value;
+          const scheduleKey = byId('tScheduleKey').value;
+
+          // Case 1: Dismissing an unlogged scheduled calendar payout
+          if (!editTxId && !editLogId && scheduleKey) {
+            const label = byId('tTicker').value.trim().toUpperCase() || (scheduleKey.split('|')[0].split('::')[1] || 'scheduled');
+            if (!state.dismissedPayouts.includes(scheduleKey)) {
+              state.dismissedPayouts.push(scheduleKey);
+            }
+            saveState(true);
+            byId('tradeModal').classList.add('hidden');
+            renderAll();
+            showUndoToast('Removed ' + label + ' unlogged payout', () => {
+              state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== scheduleKey);
+              saveState(true);
+              renderAll();
+              showToast('Restored ' + label + ' scheduled payout');
+            });
+            return;
+          }
+
+          // Case 2: Deleting a logged payout (Cash or DRIP, plus any linked DRIP trade)
+          if (editLogId) {
+            const logIdx = state.logs.findIndex(l => l.id === editLogId);
+            if (logIdx < 0) return;
+            const removedLog = state.logs[logIdx];
+            const linkedTx = (editTxId ? state.transactions.find(t => t.id === editTxId) : null) || findLinkedTxForLog(removedLog);
+            const txIdx = linkedTx ? state.transactions.findIndex(t => t.id === linkedTx.id) : -1;
+            const wasDismissed = Boolean(removedLog.linkedScheduleKey && state.dismissedPayouts.includes(removedLog.linkedScheduleKey));
+
+            state.logs.splice(logIdx, 1);
+            if (txIdx >= 0) {
+              state.transactions.splice(txIdx, 1);
+              rebuildHoldingsFromLedger();
+            }
+            if (wasDismissed) {
+              state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== removedLog.linkedScheduleKey);
+            }
+            saveState(true);
+            byId('tradeModal').classList.add('hidden');
+            renderAll();
+            if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
+            const tag = removedLog.drip ? ' DRIP' : ' payout';
+            showUndoToast('Deleted ' + removedLog.symbol + tag, () => {
+              state.logs.splice(Math.min(logIdx, state.logs.length), 0, removedLog);
+              if (linkedTx && txIdx >= 0) {
+                state.transactions.splice(Math.min(txIdx, state.transactions.length), 0, linkedTx);
+                rebuildHoldingsFromLedger();
+              }
+              if (wasDismissed && !state.dismissedPayouts.includes(removedLog.linkedScheduleKey)) {
+                state.dismissedPayouts.push(removedLog.linkedScheduleKey);
+              }
+              saveState(true);
+              renderAll();
+              if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
+              showToast('Restored ' + removedLog.symbol + tag);
+            });
+            return;
+          }
+
+          // Case 3: Deleting a Buy, Sell, or unlinked DRIP trade
+          const idx = state.transactions.findIndex(t => t.id === editTxId);
           if (idx < 0) return;
           const removed = state.transactions[idx];
-          const linkedLog = findLinkedLogForTx(removed);
-          const logIdx = linkedLog ? state.logs.findIndex(l => l.id === linkedLog.id) : -1;
-          const wasDismissed = Boolean(linkedLog && linkedLog.linkedScheduleKey && state.dismissedPayouts.includes(linkedLog.linkedScheduleKey));
-
           state.transactions.splice(idx, 1);
-          if (logIdx >= 0) {
-            state.logs.splice(logIdx, 1);
-            if (wasDismissed) {
-              state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== linkedLog.linkedScheduleKey);
-            }
-          }
           rebuildHoldingsFromLedger();
           saveState(true);
           byId('tradeModal').classList.add('hidden');
           renderAll();
           if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
-          showUndoToast('Deleted ' + removed.symbol + (removed.type === 'drip' ? ' DRIP' : ' trade'), () => {
+          const tag = removed.type === 'drip' ? ' DRIP' : ' trade';
+          showUndoToast('Deleted ' + removed.symbol + tag, () => {
             state.transactions.splice(Math.min(idx, state.transactions.length), 0, removed);
-            if (linkedLog && logIdx >= 0) {
-              state.logs.splice(Math.min(logIdx, state.logs.length), 0, linkedLog);
-              if (wasDismissed && !state.dismissedPayouts.includes(linkedLog.linkedScheduleKey)) {
-                state.dismissedPayouts.push(linkedLog.linkedScheduleKey);
-              }
-            }
             rebuildHoldingsFromLedger();
             saveState(true);
             renderAll();
             if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
-            showToast('Restored ' + removed.symbol + (removed.type === 'drip' ? ' DRIP' : ' trade'));
+            showToast('Restored ' + removed.symbol + tag);
           });
         });
 
@@ -3953,81 +3963,11 @@
           showToast('Saved stock settings');
         });
 
-        // Log Payout Modal (with 5-second Undo Toast on Delete)
-        onById('btnOpenLogModal', 'click', () => openLogModal());
-        onById('btnCloseLogModal', 'click', () => byId('logModal').classList.add('hidden'));
-        onById('lHoldingSelect', 'change', () => {
-          const h = findHoldingById(byId('lHoldingSelect').value);
-          if (h && !byId('editLogId').value) {
-            byId('lDrip').checked = Boolean(h.drip);
-            byId('lAddDripShares').checked = Boolean(h.drip) && h.assetType === 'equity';
-          }
-          updateLogDripPreview();
-        });
-        onById('lDrip', 'change', updateLogDripPreview);
-        onById('lAmount', 'input', updateLogDripPreview);
-        onById('logForm', 'submit', saveLogForm);
-        onById('btnDeleteLog', 'click', () => {
-          const id = byId('editLogId').value;
-          const scheduleKey = byId('lScheduleKey').value;
-
-          // Case 1: Deleting an unlogged (scheduled) calendar payout
-          if (!id && scheduleKey) {
-            const h = findHoldingById(byId('lHoldingSelect').value);
-            const label = h ? h.symbol : (scheduleKey.split('|')[0].split('::')[1] || 'scheduled');
-            if (!state.dismissedPayouts.includes(scheduleKey)) {
-              state.dismissedPayouts.push(scheduleKey);
-            }
-            saveState(true);
-            byId('logModal').classList.add('hidden');
-            renderAll();
-            showUndoToast('Removed ' + label + ' unlogged payout', () => {
-              state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== scheduleKey);
-              saveState(true);
-              renderAll();
-              showToast('Restored ' + label + ' scheduled payout');
-            });
-            return;
-          }
-
-          // Case 2: Deleting an existing logged payout
-          const idx = state.logs.findIndex(l => l.id === id);
-          if (idx < 0) return;
-          const removed = state.logs[idx];
-          const linkedTx = findLinkedTxForLog(removed);
-          const txIdx = linkedTx ? state.transactions.findIndex(t => t.id === linkedTx.id) : -1;
-          const wasDismissed = Boolean(removed.linkedScheduleKey && state.dismissedPayouts.includes(removed.linkedScheduleKey));
-
-          state.logs.splice(idx, 1);
-          if (txIdx >= 0) {
-            state.transactions.splice(txIdx, 1);
-            rebuildHoldingsFromLedger();
-          }
-          if (wasDismissed) {
-            state.dismissedPayouts = state.dismissedPayouts.filter(k => k !== removed.linkedScheduleKey);
-          }
-          saveState(true);
-          byId('logModal').classList.add('hidden');
-          renderAll();
-          if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
-          showUndoToast('Deleted ' + removed.symbol + ' payout', () => {
-            state.logs.splice(Math.min(idx, state.logs.length), 0, removed);
-            if (linkedTx && txIdx >= 0) {
-              state.transactions.splice(Math.min(txIdx, state.transactions.length), 0, linkedTx);
-              rebuildHoldingsFromLedger();
-            }
-            if (wasDismissed && !state.dismissedPayouts.includes(removed.linkedScheduleKey)) {
-              state.dismissedPayouts.push(removed.linkedScheduleKey);
-            }
-            saveState(true);
-            renderAll();
-            if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
-            showToast('Restored ' + removed.symbol + ' payout');
-          });
-        });
+        // Data Tab Received Payouts Log (routed through unified tradeModal)
+        onById('btnOpenLogModal', 'click', () => openTradeModal({ type: 'dividend' }));
         onById('incomeLogList', 'click', e => {
           const btn = e.target.closest('.edit-log-btn');
-          if (btn) openLogModal({ logId: btn.dataset.logid });
+          if (btn) openTradeModal({ logId: btn.dataset.logid });
         });
 
         // Data Tab: Market Feed, PWA Kit, Cloud Sync, CSV, Backup
