@@ -2826,6 +2826,54 @@
         byId('tTotalPreview').textContent = fmtMoneyExact(total);
       }
 
+      function getLedgerFilteredHoldingOpts() {
+        if (state.activeTab !== 'holdings' || state.holdingsView !== 'ledger') return {};
+        const q = state.searchQuery.trim().toLowerCase();
+        if (!q) return {};
+
+        const candidates = getFilteredHoldings(true);
+
+        // 1. Exact ticker match (handles short tickers like "O" or "T" without substring collisions)
+        let matches = candidates.filter(h => h.symbol.toLowerCase() === q);
+
+        // 2. Partial ticker/name search that uniquely narrows to one holding
+        if (!matches.length) {
+          const partial = candidates.filter(h =>
+            (h.symbol + ' ' + (h.name || '')).toLowerCase().includes(q)
+          );
+          const uniqueSyms = new Set(partial.map(h => h.symbol.toUpperCase()));
+          if (uniqueSyms.size === 1) matches = partial;
+        }
+
+        if (matches.length) {
+          const primary = matches.slice().sort((a, b) => holdingValue(b) - holdingValue(a))[0];
+          return {
+            account: primary.account,
+            symbol: primary.symbol,
+            assetType: primary.assetType
+          };
+        }
+
+        // 3. Fallback for holdings that only have dividend logs in the filtered ledger
+        const logMatches = getFilteredLogs().filter(l =>
+          String(l.symbol || '').toLowerCase() === q ||
+          (String(l.symbol || '') + ' ' + String(l.name || '')).toLowerCase().includes(q)
+        );
+        const exactLogMatches = logMatches.filter(l => String(l.symbol || '').toLowerCase() === q);
+        const pickedLogs = exactLogMatches.length ? exactLogMatches : logMatches;
+        const uniqueLogSyms = new Set(pickedLogs.map(l => String(l.symbol || '').toUpperCase()).filter(Boolean));
+        if (uniqueLogSyms.size === 1) {
+          const first = pickedLogs[0];
+          return {
+            account: first.account || (state.accountFilter !== 'All Accounts' ? state.accountFilter : undefined),
+            symbol: String(first.symbol || '').toUpperCase(),
+            assetType: first.assetType || 'equity'
+          };
+        }
+
+        return {};
+      }
+
       function openTradeModal(opts) {
         const o = opts || {};
         let editLog = o.logId ? state.logs.find(l => l.id === o.logId) : null;
@@ -3565,7 +3613,7 @@
         });
 
         // Header Quick Trade & Sync Status Pill
-        onById('btnQuickTrade', 'click', () => openTradeModal());
+        onById('btnQuickTrade', 'click', () => openTradeModal(getLedgerFilteredHoldingOpts()));
         onById('syncStatusPill', 'click', () => {
           state.activeTab = 'data';
           saveUiPrefs();
@@ -3712,7 +3760,7 @@
         // Holdings & Ledger
         onById('btnViewPositions', 'click', () => { state.holdingsView = 'positions'; saveUiPrefs(); renderHoldingsAndLedger(); });
         onById('btnViewLedger', 'click', () => { state.holdingsView = 'ledger'; saveUiPrefs(); renderHoldingsAndLedger(); });
-        onById('btnLedgerAddTrade', 'click', () => openTradeModal());
+        onById('btnLedgerAddTrade', 'click', () => openTradeModal(getLedgerFilteredHoldingOpts()));
         onById('holdingSearch', 'input', e => { state.searchQuery = e.target.value; renderHoldingsAndLedger(); });
         onById('holdingSort', 'change', e => {
           if (state.holdingsView === 'positions') state.positionsSort = e.target.value;
