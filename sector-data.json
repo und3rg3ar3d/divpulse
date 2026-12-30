@@ -1,0 +1,4779 @@
+{
+  "schemaVersion": 1,
+  "taxonomy": "GICS-11",
+  "canonicalSectors": [
+    "Communication Services",
+    "Consumer Discretionary",
+    "Consumer Staples",
+    "Energy",
+    "Financials",
+    "Health Care",
+    "Industrials",
+    "Information Technology",
+    "Materials",
+    "Real Estate",
+    "Utilities"
+  ],
+  "generatedAt": "2026-12-30T18:28:13Z",
+  "asOfDate": "2026-12-30",
+  "tickerCount": 108,
+  "etfCount": 28,
+  "stockCount": 80,
+  "missingBreakdownTickers": [],
+  "tickers": {
+    "AAPL": {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Consumer Electronics",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "ABBV": {
+      "symbol": "ABBV",
+      "name": "AbbVie Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Drug Manufacturers - General",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Health Care": 1.0
+      },
+      "sectorsNormalized": {
+        "Health Care": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Health Care": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "ACN": {
+      "symbol": "ACN",
+      "name": "Accenture plc",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Information Technology Services",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "ADC": {
+      "symbol": "ADC",
+      "name": "Agree Realty Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "REIT - Retail",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 1.0
+      },
+      "sectorsNormalized": {
+        "Real Estate": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "AEP": {
+      "symbol": "AEP",
+      "name": "American Electric Power Company",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Utilities - Regulated Electric",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Utilities": 1.0
+      },
+      "sectorsNormalized": {
+        "Utilities": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Utilities": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "AMAT": {
+      "symbol": "AMAT",
+      "name": "Applied Materials, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Semiconductor Equipment & Materials",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "AMT": {
+      "symbol": "AMT",
+      "name": "American Tower Corporation (REI",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "REIT - Specialty",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 1.0
+      },
+      "sectorsNormalized": {
+        "Real Estate": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "ARCC": {
+      "symbol": "ARCC",
+      "name": "Ares Capital Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Asset Management",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "AVGO": {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Semiconductors",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "AXP": {
+      "symbol": "AXP",
+      "name": "American Express Company",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Credit Services",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "BAC": {
+      "symbol": "BAC",
+      "name": "Bank of America Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Banks - Diversified",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "BLK": {
+      "symbol": "BLK",
+      "name": "BlackRock, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Asset Management",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "BMY": {
+      "symbol": "BMY",
+      "name": "Bristol-Myers Squibb Company",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Drug Manufacturers - General",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Health Care": 1.0
+      },
+      "sectorsNormalized": {
+        "Health Care": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Health Care": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "CASY": {
+      "symbol": "CASY",
+      "name": "Caseys General Stores, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Specialty Retail",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Discretionary": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "CAT": {
+      "symbol": "CAT",
+      "name": "Caterpillar, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Farm & Heavy Construction Machinery",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Industrials": 1.0
+      },
+      "sectorsNormalized": {
+        "Industrials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Industrials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "CL": {
+      "symbol": "CL",
+      "name": "Colgate-Palmolive Company",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Household & Personal Products",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "COP": {
+      "symbol": "COP",
+      "name": "ConocoPhillips",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Oil & Gas E&P",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Energy": 1.0
+      },
+      "sectorsNormalized": {
+        "Energy": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Energy": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "COST": {
+      "symbol": "COST",
+      "name": "Costco Wholesale Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Discount Stores",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "CSCO": {
+      "symbol": "CSCO",
+      "name": "Cisco Systems, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Communication Equipment",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "CSWC": {
+      "symbol": "CSWC",
+      "name": "Capital Southwest Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Asset Management",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "CVX": {
+      "symbol": "CVX",
+      "name": "Chevron Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Oil & Gas Integrated",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Energy": 1.0
+      },
+      "sectorsNormalized": {
+        "Energy": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Energy": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "D": {
+      "symbol": "D",
+      "name": "Dominion Energy, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Utilities - Regulated Electric",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Utilities": 1.0
+      },
+      "sectorsNormalized": {
+        "Utilities": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Utilities": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "DE": {
+      "symbol": "DE",
+      "name": "Deere & Company",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Farm & Heavy Construction Machinery",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Industrials": 1.0
+      },
+      "sectorsNormalized": {
+        "Industrials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Industrials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "DGRO": {
+      "symbol": "DGRO",
+      "name": "iShares Core Dividend Growth ET",
+      "assetClass": "etf",
+      "category": "Large Value",
+      "fundFamily": "iShares",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.997,
+        "bond": 0.0,
+        "cash": 0.003,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 0.1941,
+        "Information Technology": 0.1792,
+        "Health Care": 0.1773,
+        "Consumer Staples": 0.1297,
+        "Industrials": 0.1032,
+        "Utilities": 0.072,
+        "Consumer Discretionary": 0.0657,
+        "Energy": 0.0533,
+        "Materials": 0.0241,
+        "Communication Services": 0.0015
+      },
+      "sectorsNormalized": {
+        "Financials": 0.194,
+        "Information Technology": 0.1792,
+        "Health Care": 0.1773,
+        "Consumer Staples": 0.1297,
+        "Industrials": 0.1032,
+        "Utilities": 0.072,
+        "Consumer Discretionary": 0.0657,
+        "Energy": 0.0533,
+        "Materials": 0.0241,
+        "Communication Services": 0.0015
+      },
+      "sectorWeightSum": 1.0001,
+      "portfolioBreakdown": {
+        "Financials": 0.194,
+        "Information Technology": 0.1792,
+        "Health Care": 0.1773,
+        "Consumer Staples": 0.1297,
+        "Industrials": 0.1032,
+        "Utilities": 0.072,
+        "Consumer Discretionary": 0.0657,
+        "Energy": 0.0533,
+        "Materials": 0.0241,
+        "Communication Services": 0.0015
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0317
+        },
+        {
+          "symbol": "ABBV",
+          "name": "AbbVie Inc",
+          "weight": 0.0306
+        },
+        {
+          "symbol": "XOM",
+          "name": "ExxonMobil Holdings Corp",
+          "weight": 0.0292
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0289
+        },
+        {
+          "symbol": "JNJ",
+          "name": "Johnson & Johnson",
+          "weight": 0.028
+        },
+        {
+          "symbol": "PG",
+          "name": "Procter & Gamble Co",
+          "weight": 0.0263
+        },
+        {
+          "symbol": "JPM",
+          "name": "JPMorgan Chase & Co",
+          "weight": 0.0258
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0242
+        },
+        {
+          "symbol": "HD",
+          "name": "The Home Depot Inc",
+          "weight": 0.0226
+        },
+        {
+          "symbol": "PM",
+          "name": "Philip Morris International Inc",
+          "weight": 0.0202
+        }
+      ],
+      "source": "yfinance"
+    },
+    "DIA": {
+      "symbol": "DIA",
+      "name": "State Street SPDR Dow Jones Ind",
+      "assetClass": "etf",
+      "category": "Large Value",
+      "fundFamily": "State Street Investment Management",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9989,
+        "bond": 0.0,
+        "cash": 0.0011,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 0.2691,
+        "Information Technology": 0.179,
+        "Health Care": 0.1444,
+        "Industrials": 0.1358,
+        "Consumer Discretionary": 0.1086,
+        "Communication Services": 0.0496,
+        "Consumer Staples": 0.0467,
+        "Materials": 0.042,
+        "Energy": 0.0248
+      },
+      "sectorsNormalized": {
+        "Financials": 0.2691,
+        "Information Technology": 0.179,
+        "Health Care": 0.1444,
+        "Industrials": 0.1358,
+        "Consumer Discretionary": 0.1086,
+        "Communication Services": 0.0496,
+        "Consumer Staples": 0.0467,
+        "Materials": 0.042,
+        "Energy": 0.0248
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 0.2691,
+        "Information Technology": 0.179,
+        "Health Care": 0.1444,
+        "Industrials": 0.1358,
+        "Consumer Discretionary": 0.1086,
+        "Communication Services": 0.0496,
+        "Consumer Staples": 0.0467,
+        "Materials": 0.042,
+        "Energy": 0.0248
+      },
+      "topHoldings": [
+        {
+          "symbol": "GS",
+          "name": "The Goldman Sachs Group Inc",
+          "weight": 0.097
+        },
+        {
+          "symbol": "CAT",
+          "name": "Caterpillar Inc",
+          "weight": 0.0669
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0569
+        },
+        {
+          "symbol": "AMGN",
+          "name": "Amgen Inc",
+          "weight": 0.0545
+        },
+        {
+          "symbol": "V",
+          "name": "Visa Inc Class A",
+          "weight": 0.0501
+        },
+        {
+          "symbol": "TRV",
+          "name": "The Travelers Companies Inc",
+          "weight": 0.0472
+        },
+        {
+          "symbol": "SHW",
+          "name": "Sherwin-Williams Co",
+          "weight": 0.042
+        },
+        {
+          "symbol": "HD",
+          "name": "The Home Depot Inc",
+          "weight": 0.0415
+        },
+        {
+          "symbol": "UNH",
+          "name": "UnitedHealth Group Inc",
+          "weight": 0.0415
+        },
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0414
+        }
+      ],
+      "source": "yfinance"
+    },
+    "DIVO": {
+      "symbol": "DIVO",
+      "name": "Amplify CWP Enhanced Dividend I",
+      "assetClass": "etf",
+      "category": "Derivative Income",
+      "fundFamily": "Amplify ETFs",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.8923,
+        "bond": 0.0,
+        "cash": 0.1065,
+        "other": 0.0012
+      },
+      "sectorsRaw": {
+        "Financials": 0.2689,
+        "Information Technology": 0.1471,
+        "Health Care": 0.147,
+        "Industrials": 0.1357,
+        "Energy": 0.0662,
+        "Consumer Discretionary": 0.0556,
+        "Communication Services": 0.0543,
+        "Consumer Staples": 0.0512,
+        "Materials": 0.0479,
+        "Utilities": 0.0261
+      },
+      "sectorsNormalized": {
+        "Financials": 0.2689,
+        "Information Technology": 0.1471,
+        "Health Care": 0.147,
+        "Industrials": 0.1357,
+        "Energy": 0.0662,
+        "Consumer Discretionary": 0.0556,
+        "Communication Services": 0.0543,
+        "Consumer Staples": 0.0512,
+        "Materials": 0.0479,
+        "Utilities": 0.0261
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 0.2398,
+        "Information Technology": 0.1313,
+        "Health Care": 0.1312,
+        "Industrials": 0.1211,
+        "Cash & Equivalents": 0.1065,
+        "Energy": 0.0591,
+        "Consumer Discretionary": 0.0496,
+        "Communication Services": 0.0485,
+        "Consumer Staples": 0.0457,
+        "Materials": 0.0427,
+        "Utilities": 0.0233,
+        "Other / Unclassified": 0.0012
+      },
+      "topHoldings": [
+        {
+          "symbol": "AGPXX",
+          "name": "Invesco Shrt-Trm Inv Gov&Agcy Instl",
+          "weight": 0.0629
+        },
+        {
+          "symbol": "AMGN",
+          "name": "Amgen Inc",
+          "weight": 0.0595
+        },
+        {
+          "symbol": "V",
+          "name": "Visa Inc Class A",
+          "weight": 0.0582
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0566
+        },
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0539
+        },
+        {
+          "symbol": "CAT",
+          "name": "Caterpillar Inc",
+          "weight": 0.0513
+        },
+        {
+          "symbol": "JPM",
+          "name": "JPMorgan Chase & Co",
+          "weight": 0.0488
+        },
+        {
+          "symbol": "GS",
+          "name": "The Goldman Sachs Group Inc",
+          "weight": 0.0485
+        },
+        {
+          "symbol": "SOFR",
+          "name": "Amplify Samsung SOFR ETF",
+          "weight": 0.0431
+        },
+        {
+          "symbol": "AXP",
+          "name": "American Express Co",
+          "weight": 0.0422
+        }
+      ],
+      "source": "yfinance"
+    },
+    "DUK": {
+      "symbol": "DUK",
+      "name": "Duke Energy Corporation (Holdin",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Utilities - Regulated Electric",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Utilities": 1.0
+      },
+      "sectorsNormalized": {
+        "Utilities": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Utilities": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "ED": {
+      "symbol": "ED",
+      "name": "Consolidated Edison, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Utilities - Regulated Electric",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Utilities": 1.0
+      },
+      "sectorsNormalized": {
+        "Utilities": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Utilities": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "ELV": {
+      "symbol": "ELV",
+      "name": "Elevance Health, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Healthcare Plans",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Health Care": 1.0
+      },
+      "sectorsNormalized": {
+        "Health Care": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Health Care": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "EQNR": {
+      "symbol": "EQNR",
+      "name": "Equinor ASA",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Oil & Gas Integrated",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Energy": 1.0
+      },
+      "sectorsNormalized": {
+        "Energy": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Energy": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "ET": {
+      "symbol": "ET",
+      "name": "Energy Transfer LP",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Oil & Gas Midstream",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Energy": 1.0
+      },
+      "sectorsNormalized": {
+        "Energy": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Energy": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "FDVV": {
+      "symbol": "FDVV",
+      "name": "Fidelity High Dividend ETF",
+      "assetClass": "etf",
+      "category": "Large Value",
+      "fundFamily": "Fidelity Investments",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9972,
+        "bond": 0.0,
+        "cash": 0.0108,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.2809,
+        "Financials": 0.1785,
+        "Consumer Discretionary": 0.1334,
+        "Consumer Staples": 0.1204,
+        "Real Estate": 0.0979,
+        "Utilities": 0.0889,
+        "Health Care": 0.0367,
+        "Communication Services": 0.0323,
+        "Industrials": 0.0309
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.281,
+        "Financials": 0.1785,
+        "Consumer Discretionary": 0.1334,
+        "Consumer Staples": 0.1204,
+        "Real Estate": 0.0979,
+        "Utilities": 0.0889,
+        "Health Care": 0.0367,
+        "Communication Services": 0.0323,
+        "Industrials": 0.0309
+      },
+      "sectorWeightSum": 0.9999,
+      "portfolioBreakdown": {
+        "Information Technology": 0.281,
+        "Financials": 0.1785,
+        "Consumer Discretionary": 0.1334,
+        "Consumer Staples": 0.1204,
+        "Real Estate": 0.0979,
+        "Utilities": 0.0889,
+        "Health Care": 0.0367,
+        "Communication Services": 0.0323,
+        "Industrials": 0.0309
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0741
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0536
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0522
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0271
+        },
+        {
+          "symbol": "JPM",
+          "name": "JPMorgan Chase & Co",
+          "weight": 0.0264
+        },
+        {
+          "symbol": "DELL",
+          "name": "Dell Technologies Inc Ordinary Shares - Class C",
+          "weight": 0.0226
+        },
+        {
+          "symbol": "KO",
+          "name": "Coca-Cola Co",
+          "weight": 0.0225
+        },
+        {
+          "symbol": "PG",
+          "name": "Procter & Gamble Co",
+          "weight": 0.0211
+        },
+        {
+          "symbol": "BBY",
+          "name": "Best Buy Co Inc",
+          "weight": 0.0205
+        },
+        {
+          "symbol": "PM",
+          "name": "Philip Morris International Inc",
+          "weight": 0.0181
+        }
+      ],
+      "source": "yfinance"
+    },
+    "FYEE": {
+      "symbol": "FYEE",
+      "name": "Fidelity Yield Enhanced Equity",
+      "assetClass": "etf",
+      "category": "Derivative Income",
+      "fundFamily": "Fidelity Investments",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9678,
+        "bond": 0.0,
+        "cash": 0.0318,
+        "other": 0.0003
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.3858,
+        "Financials": 0.1335,
+        "Health Care": 0.1045,
+        "Communication Services": 0.0878,
+        "Consumer Discretionary": 0.0873,
+        "Industrials": 0.0806,
+        "Consumer Staples": 0.0459,
+        "Energy": 0.0329,
+        "Real Estate": 0.0176,
+        "Materials": 0.0169,
+        "Utilities": 0.0072
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.3858,
+        "Financials": 0.1335,
+        "Health Care": 0.1045,
+        "Communication Services": 0.0878,
+        "Consumer Discretionary": 0.0873,
+        "Industrials": 0.0806,
+        "Consumer Staples": 0.0459,
+        "Energy": 0.0329,
+        "Real Estate": 0.0176,
+        "Materials": 0.0169,
+        "Utilities": 0.0072
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 0.3735,
+        "Financials": 0.1292,
+        "Health Care": 0.1011,
+        "Communication Services": 0.085,
+        "Consumer Discretionary": 0.0845,
+        "Industrials": 0.078,
+        "Consumer Staples": 0.0444,
+        "Cash & Equivalents": 0.0318,
+        "Energy": 0.0318,
+        "Real Estate": 0.017,
+        "Materials": 0.0164,
+        "Utilities": 0.007,
+        "Other / Unclassified": 0.0003
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0828
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0566
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0532
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0425
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0248
+        },
+        {
+          "symbol": "META",
+          "name": "Meta Platforms Inc Class A",
+          "weight": 0.0243
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "weight": 0.0242
+        },
+        {
+          "symbol": "LLY",
+          "name": "Eli Lilly and Co",
+          "weight": 0.0218
+        },
+        {
+          "symbol": "BRK-B",
+          "name": "Berkshire Hathaway Inc Class B",
+          "weight": 0.0215
+        }
+      ],
+      "source": "yfinance"
+    },
+    "FZILX": {
+      "symbol": "FZILX",
+      "name": "Fidelity International Index Fu",
+      "assetClass": "mutualfund",
+      "category": "Foreign Large Blend",
+      "fundFamily": "Fidelity Investments",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9989,
+        "bond": 0.0,
+        "cash": 0.0001,
+        "other": 0.0009
+      },
+      "sectorsRaw": {
+        "Financials": 0.2456,
+        "Information Technology": 0.1996,
+        "Industrials": 0.1401,
+        "Consumer Discretionary": 0.0769,
+        "Health Care": 0.0748,
+        "Materials": 0.0629,
+        "Energy": 0.0535,
+        "Consumer Staples": 0.0515,
+        "Communication Services": 0.0473,
+        "Utilities": 0.0304,
+        "Real Estate": 0.0176
+      },
+      "sectorsNormalized": {
+        "Financials": 0.2454,
+        "Information Technology": 0.1996,
+        "Industrials": 0.1401,
+        "Consumer Discretionary": 0.0769,
+        "Health Care": 0.0748,
+        "Materials": 0.0629,
+        "Energy": 0.0535,
+        "Consumer Staples": 0.0515,
+        "Communication Services": 0.0473,
+        "Utilities": 0.0304,
+        "Real Estate": 0.0176
+      },
+      "sectorWeightSum": 1.0002,
+      "portfolioBreakdown": {
+        "Financials": 0.2454,
+        "Information Technology": 0.1996,
+        "Industrials": 0.1401,
+        "Consumer Discretionary": 0.0769,
+        "Health Care": 0.0748,
+        "Materials": 0.0629,
+        "Energy": 0.0535,
+        "Consumer Staples": 0.0515,
+        "Communication Services": 0.0473,
+        "Utilities": 0.0304,
+        "Real Estate": 0.0176
+      },
+      "topHoldings": [
+        {
+          "symbol": "2330.TW",
+          "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+          "weight": 0.0446
+        },
+        {
+          "symbol": "005930.KQ",
+          "name": "Samsung Electronics Co Ltd",
+          "weight": 0.0193
+        },
+        {
+          "symbol": "ASML.AS",
+          "name": "ASML Holding NV",
+          "weight": 0.0158
+        },
+        {
+          "symbol": "000660.KQ",
+          "name": "SK hynix Inc",
+          "weight": 0.0154
+        },
+        {
+          "symbol": "ROP.SW",
+          "name": "Roche Holding AG Ordinary Shares new",
+          "weight": 0.0089
+        },
+        {
+          "symbol": "SHEL.L",
+          "name": "Shell PLC",
+          "weight": 0.0081
+        },
+        {
+          "symbol": "0700.HK",
+          "name": "Tencent Holdings Ltd",
+          "weight": 0.0078
+        },
+        {
+          "symbol": "NOVN.SW",
+          "name": "Novartis AG Registered Shares",
+          "weight": 0.0076
+        }
+      ],
+      "source": "yfinance"
+    },
+    "GDX": {
+      "symbol": "GDX",
+      "name": "VanEck Gold Miners ETF",
+      "assetClass": "etf",
+      "category": "Equity Precious Metals",
+      "fundFamily": "VanEck",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9993,
+        "bond": 0.0,
+        "cash": 0.0007,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Materials": 1.0
+      },
+      "sectorsNormalized": {
+        "Materials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Materials": 1.0
+      },
+      "topHoldings": [
+        {
+          "symbol": "AEM.TO",
+          "name": "Agnico Eagle Mines Ltd",
+          "weight": 0.1159
+        },
+        {
+          "symbol": "NEM",
+          "name": "Newmont Corp",
+          "weight": 0.1144
+        },
+        {
+          "symbol": "ABX.TO",
+          "name": "Barrick Mining Corp",
+          "weight": 0.0793
+        },
+        {
+          "symbol": "FNV.TO",
+          "name": "Franco-Nevada Corp",
+          "weight": 0.0618
+        },
+        {
+          "symbol": "WPM.TO",
+          "name": "Wheaton Precious Metals Corp",
+          "weight": 0.0604
+        },
+        {
+          "symbol": "AU",
+          "name": "Anglogold Ashanti PLC",
+          "weight": 0.0477
+        },
+        {
+          "symbol": "GFI",
+          "name": "Gold Fields Ltd ADR",
+          "weight": 0.0426
+        },
+        {
+          "symbol": "K.TO",
+          "name": "Kinross Gold Corp",
+          "weight": 0.035
+        },
+        {
+          "symbol": "NST.AX",
+          "name": "Northern Star Resources Ltd",
+          "weight": 0.0298
+        },
+        {
+          "symbol": "RGLD",
+          "name": "Royal Gold Inc",
+          "weight": 0.0239
+        }
+      ],
+      "source": "yfinance"
+    },
+    "GIS": {
+      "symbol": "GIS",
+      "name": "General Mills, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Packaged Foods",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "GOOGL": {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Internet Content & Information",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Communication Services": 1.0
+      },
+      "sectorsNormalized": {
+        "Communication Services": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Communication Services": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "HD": {
+      "symbol": "HD",
+      "name": "Home Depot, Inc. (The)",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Home Improvement Retail",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Discretionary": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "HDV": {
+      "symbol": "HDV",
+      "name": "iShares Core High Dividend ETF",
+      "assetClass": "etf",
+      "category": "Large Value",
+      "fundFamily": "iShares",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9973,
+        "bond": 0.0,
+        "cash": 0.0027,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 0.2675,
+        "Energy": 0.2334,
+        "Health Care": 0.1381,
+        "Utilities": 0.1134,
+        "Consumer Discretionary": 0.1063,
+        "Communication Services": 0.0553,
+        "Financials": 0.0467,
+        "Industrials": 0.0172,
+        "Information Technology": 0.0137,
+        "Materials": 0.0085
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 0.2674,
+        "Energy": 0.2334,
+        "Health Care": 0.1381,
+        "Utilities": 0.1134,
+        "Consumer Discretionary": 0.1063,
+        "Communication Services": 0.0553,
+        "Financials": 0.0467,
+        "Industrials": 0.0172,
+        "Information Technology": 0.0137,
+        "Materials": 0.0085
+      },
+      "sectorWeightSum": 1.0001,
+      "portfolioBreakdown": {
+        "Consumer Staples": 0.2674,
+        "Energy": 0.2334,
+        "Health Care": 0.1381,
+        "Utilities": 0.1134,
+        "Consumer Discretionary": 0.1063,
+        "Communication Services": 0.0553,
+        "Financials": 0.0467,
+        "Industrials": 0.0172,
+        "Information Technology": 0.0137,
+        "Materials": 0.0085
+      },
+      "topHoldings": [
+        {
+          "symbol": "XOM",
+          "name": "ExxonMobil Holdings Corp",
+          "weight": 0.0853
+        },
+        {
+          "symbol": "ABBV",
+          "name": "AbbVie Inc",
+          "weight": 0.069
+        },
+        {
+          "symbol": "CVX",
+          "name": "Chevron Corp",
+          "weight": 0.0673
+        },
+        {
+          "symbol": "PG",
+          "name": "Procter & Gamble Co",
+          "weight": 0.0595
+        },
+        {
+          "symbol": "VZ",
+          "name": "Verizon Communications Inc",
+          "weight": 0.0552
+        },
+        {
+          "symbol": "HD",
+          "name": "The Home Depot Inc",
+          "weight": 0.0511
+        },
+        {
+          "symbol": "PM",
+          "name": "Philip Morris International Inc",
+          "weight": 0.0456
+        },
+        {
+          "symbol": "KO",
+          "name": "Coca-Cola Co",
+          "weight": 0.0447
+        },
+        {
+          "symbol": "PEP",
+          "name": "PepsiCo Inc",
+          "weight": 0.0416
+        },
+        {
+          "symbol": "MO",
+          "name": "Altria Group Inc",
+          "weight": 0.0391
+        }
+      ],
+      "source": "yfinance"
+    },
+    "HON": {
+      "symbol": "HON",
+      "name": "Honeywell International Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Conglomerates",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Industrials": 1.0
+      },
+      "sectorsNormalized": {
+        "Industrials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Industrials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "HSY": {
+      "symbol": "HSY",
+      "name": "The Hershey Company",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Confectioners",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "HTGC": {
+      "symbol": "HTGC",
+      "name": "Hercules Capital, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Asset Management",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "IBM": {
+      "symbol": "IBM",
+      "name": "International Business Machines",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Information Technology Services",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "INTC": {
+      "symbol": "INTC",
+      "name": "Intel Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Semiconductors",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "JEPI": {
+      "symbol": "JEPI",
+      "name": "JPMorgan Equity Premium Income",
+      "assetClass": "etf",
+      "category": "Derivative Income",
+      "fundFamily": "JPMorgan",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.8523,
+        "bond": 0.0,
+        "cash": 0.009,
+        "other": 0.1388
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.1858,
+        "Industrials": 0.1379,
+        "Health Care": 0.1288,
+        "Financials": 0.1228,
+        "Consumer Staples": 0.1074,
+        "Consumer Discretionary": 0.1028,
+        "Communication Services": 0.0803,
+        "Utilities": 0.0598,
+        "Energy": 0.0383,
+        "Real Estate": 0.0199,
+        "Materials": 0.0163
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.1857,
+        "Industrials": 0.1379,
+        "Health Care": 0.1288,
+        "Financials": 0.1228,
+        "Consumer Staples": 0.1074,
+        "Consumer Discretionary": 0.1028,
+        "Communication Services": 0.0803,
+        "Utilities": 0.0598,
+        "Energy": 0.0383,
+        "Real Estate": 0.0199,
+        "Materials": 0.0163
+      },
+      "sectorWeightSum": 1.0001,
+      "portfolioBreakdown": {
+        "Information Technology": 0.1582,
+        "Other / Unclassified": 0.1388,
+        "Industrials": 0.1175,
+        "Health Care": 0.1098,
+        "Financials": 0.1047,
+        "Consumer Staples": 0.0915,
+        "Consumer Discretionary": 0.0876,
+        "Communication Services": 0.0684,
+        "Utilities": 0.051,
+        "Energy": 0.0326,
+        "Real Estate": 0.017,
+        "Materials": 0.0139,
+        "Cash & Equivalents": 0.009
+      },
+      "topHoldings": [
+        {
+          "symbol": "MA",
+          "name": "Mastercard Inc Class A",
+          "weight": 0.0207
+        },
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0202
+        },
+        {
+          "symbol": "V",
+          "name": "Visa Inc Class A",
+          "weight": 0.0195
+        },
+        {
+          "symbol": "MMM",
+          "name": "3M Co",
+          "weight": 0.0191
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.019
+        },
+        {
+          "symbol": "NEE",
+          "name": "NextEra Energy Inc",
+          "weight": 0.0185
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0185
+        },
+        {
+          "symbol": "COST",
+          "name": "Costco Wholesale Corp",
+          "weight": 0.0185
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0183
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0181
+        }
+      ],
+      "source": "yfinance"
+    },
+    "JEPQ": {
+      "symbol": "JEPQ",
+      "name": "JPMorgan Nasdaq Equity Premium",
+      "assetClass": "etf",
+      "category": "Derivative Income",
+      "fundFamily": "JPMorgan",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.8159,
+        "bond": 0.0,
+        "cash": 0.0142,
+        "other": 0.1699
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.546,
+        "Communication Services": 0.1273,
+        "Consumer Discretionary": 0.1263,
+        "Consumer Staples": 0.0693,
+        "Health Care": 0.0526,
+        "Industrials": 0.0462,
+        "Utilities": 0.0113,
+        "Materials": 0.0099,
+        "Financials": 0.0051,
+        "Energy": 0.0039,
+        "Real Estate": 0.002
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.5461,
+        "Communication Services": 0.1273,
+        "Consumer Discretionary": 0.1263,
+        "Consumer Staples": 0.0693,
+        "Health Care": 0.0526,
+        "Industrials": 0.0462,
+        "Utilities": 0.0113,
+        "Materials": 0.0099,
+        "Financials": 0.0051,
+        "Energy": 0.0039,
+        "Real Estate": 0.002
+      },
+      "sectorWeightSum": 0.9999,
+      "portfolioBreakdown": {
+        "Information Technology": 0.4456,
+        "Other / Unclassified": 0.1699,
+        "Communication Services": 0.1039,
+        "Consumer Discretionary": 0.103,
+        "Consumer Staples": 0.0565,
+        "Health Care": 0.0429,
+        "Industrials": 0.0377,
+        "Cash & Equivalents": 0.0142,
+        "Utilities": 0.0092,
+        "Materials": 0.0081,
+        "Financials": 0.0042,
+        "Energy": 0.0032,
+        "Real Estate": 0.0016
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0752
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0548
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0546
+        },
+        {
+          "symbol": "GOOG",
+          "name": "Alphabet Inc Class C",
+          "weight": 0.0449
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0429
+        },
+        {
+          "symbol": "MU",
+          "name": "Micron Technology Inc",
+          "weight": 0.0353
+        },
+        {
+          "symbol": "AMD",
+          "name": "Advanced Micro Devices Inc",
+          "weight": 0.0306
+        },
+        {
+          "symbol": "META",
+          "name": "Meta Platforms Inc Class A",
+          "weight": 0.0288
+        },
+        {
+          "symbol": "TSLA",
+          "name": "Tesla Inc",
+          "weight": 0.026
+        },
+        {
+          "symbol": "WMT",
+          "name": "Walmart Inc",
+          "weight": 0.022
+        }
+      ],
+      "source": "yfinance"
+    },
+    "JNJ": {
+      "symbol": "JNJ",
+      "name": "Johnson & Johnson",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Drug Manufacturers - General",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Health Care": 1.0
+      },
+      "sectorsNormalized": {
+        "Health Care": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Health Care": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "JPM": {
+      "symbol": "JPM",
+      "name": "JP Morgan Chase & Co.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Banks - Diversified",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "KMB": {
+      "symbol": "KMB",
+      "name": "Kimberly-Clark Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Household & Personal Products",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "KO": {
+      "symbol": "KO",
+      "name": "Coca-Cola Company (The)",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Beverages - Non-Alcoholic",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "LMT": {
+      "symbol": "LMT",
+      "name": "Lockheed Martin Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Aerospace & Defense",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Industrials": 1.0
+      },
+      "sectorsNormalized": {
+        "Industrials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Industrials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "LOW": {
+      "symbol": "LOW",
+      "name": "Lowe's Companies, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Home Improvement Retail",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Discretionary": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "MAIN": {
+      "symbol": "MAIN",
+      "name": "Main Street Capital Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Asset Management",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "MCD": {
+      "symbol": "MCD",
+      "name": "McDonald's Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Restaurants",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Discretionary": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "MDLZ": {
+      "symbol": "MDLZ",
+      "name": "Mondelez International, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Confectioners",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "MMM": {
+      "symbol": "MMM",
+      "name": "3M Company",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Conglomerates",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Industrials": 1.0
+      },
+      "sectorsNormalized": {
+        "Industrials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Industrials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "MO": {
+      "symbol": "MO",
+      "name": "Altria Group, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Tobacco",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "MRK": {
+      "symbol": "MRK",
+      "name": "Merck & Company, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Drug Manufacturers - General",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Health Care": 1.0
+      },
+      "sectorsNormalized": {
+        "Health Care": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Health Care": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Software - Infrastructure",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "NEE": {
+      "symbol": "NEE",
+      "name": "NextEra Energy, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Utilities - Regulated Electric",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Utilities": 1.0
+      },
+      "sectorsNormalized": {
+        "Utilities": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Utilities": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "NOBL": {
+      "symbol": "NOBL",
+      "name": "ProShares S&P 500 Dividend Aris",
+      "assetClass": "etf",
+      "category": "Large Value",
+      "fundFamily": "ProShares",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9986,
+        "bond": 0.0,
+        "cash": 0.0013,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 0.222,
+        "Industrials": 0.2043,
+        "Financials": 0.1343,
+        "Health Care": 0.1022,
+        "Materials": 0.1012,
+        "Consumer Discretionary": 0.0605,
+        "Utilities": 0.0599,
+        "Information Technology": 0.0456,
+        "Real Estate": 0.0442,
+        "Energy": 0.0258
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 0.222,
+        "Industrials": 0.2043,
+        "Financials": 0.1343,
+        "Health Care": 0.1022,
+        "Materials": 0.1012,
+        "Consumer Discretionary": 0.0605,
+        "Utilities": 0.0599,
+        "Information Technology": 0.0456,
+        "Real Estate": 0.0442,
+        "Energy": 0.0258
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 0.222,
+        "Industrials": 0.2043,
+        "Financials": 0.1343,
+        "Health Care": 0.1022,
+        "Materials": 0.1012,
+        "Consumer Discretionary": 0.0605,
+        "Utilities": 0.0599,
+        "Information Technology": 0.0456,
+        "Real Estate": 0.0442,
+        "Energy": 0.0258
+      },
+      "topHoldings": [
+        {
+          "symbol": "PNR",
+          "name": "Pentair PLC",
+          "weight": 0.0189
+        },
+        {
+          "symbol": "CLX",
+          "name": "Clorox Co",
+          "weight": 0.0184
+        },
+        {
+          "symbol": "ROP",
+          "name": "Roper Technologies Inc",
+          "weight": 0.017
+        },
+        {
+          "symbol": "LOW",
+          "name": "Lowe's Companies Inc",
+          "weight": 0.0168
+        },
+        {
+          "symbol": "SWK",
+          "name": "Stanley Black & Decker Inc",
+          "weight": 0.0161
+        },
+        {
+          "symbol": "ERIE",
+          "name": "Erie Indemnity Co Class A",
+          "weight": 0.0159
+        },
+        {
+          "symbol": "MCD",
+          "name": "McDonald's Corp",
+          "weight": 0.0158
+        },
+        {
+          "symbol": "PPG",
+          "name": "PPG Industries Inc",
+          "weight": 0.0158
+        },
+        {
+          "symbol": "TGT",
+          "name": "Target Corp",
+          "weight": 0.0157
+        },
+        {
+          "symbol": "BDX",
+          "name": "Becton Dickinson & Co",
+          "weight": 0.0156
+        }
+      ],
+      "source": "yfinance"
+    },
+    "NVO": {
+      "symbol": "NVO",
+      "name": "Novo Nordisk A/S",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Drug Manufacturers - General",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Health Care": 1.0
+      },
+      "sectorsNormalized": {
+        "Health Care": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Health Care": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "O": {
+      "symbol": "O",
+      "name": "Realty Income Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "REIT - Retail",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 1.0
+      },
+      "sectorsNormalized": {
+        "Real Estate": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "OBDC": {
+      "symbol": "OBDC",
+      "name": "Blue Owl Capital Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Asset Management",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PAPI": {
+      "symbol": "PAPI",
+      "name": "Parametric Equity Premium Incom",
+      "assetClass": "etf",
+      "category": "Derivative Income",
+      "fundFamily": "Eaton Vance ETFs",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9817,
+        "bond": 0.0,
+        "cash": 0.0183,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Discretionary": 0.1455,
+        "Health Care": 0.1147,
+        "Financials": 0.1083,
+        "Information Technology": 0.1082,
+        "Utilities": 0.1017,
+        "Energy": 0.0991,
+        "Consumer Staples": 0.099,
+        "Industrials": 0.0894,
+        "Materials": 0.0826,
+        "Communication Services": 0.0514
+      },
+      "sectorsNormalized": {
+        "Consumer Discretionary": 0.1456,
+        "Health Care": 0.1147,
+        "Financials": 0.1083,
+        "Information Technology": 0.1082,
+        "Utilities": 0.1017,
+        "Energy": 0.0991,
+        "Consumer Staples": 0.099,
+        "Industrials": 0.0894,
+        "Materials": 0.0826,
+        "Communication Services": 0.0514
+      },
+      "sectorWeightSum": 0.9999,
+      "portfolioBreakdown": {
+        "Consumer Discretionary": 0.1456,
+        "Health Care": 0.1147,
+        "Financials": 0.1083,
+        "Information Technology": 0.1082,
+        "Utilities": 0.1017,
+        "Energy": 0.0991,
+        "Consumer Staples": 0.099,
+        "Industrials": 0.0894,
+        "Materials": 0.0826,
+        "Communication Services": 0.0514
+      },
+      "topHoldings": [
+        {
+          "symbol": "MVRXX",
+          "name": "Morgan Stanley Instl Lqudty Govt Instl",
+          "weight": 0.0218
+        },
+        {
+          "symbol": "PII",
+          "name": "Polaris Inc",
+          "weight": 0.0066
+        },
+        {
+          "symbol": "BMI",
+          "name": "Badger Meter Inc",
+          "weight": 0.0066
+        },
+        {
+          "symbol": "COLM",
+          "name": "Columbia Sportswear Co",
+          "weight": 0.0065
+        },
+        {
+          "symbol": "EXPO",
+          "name": "Exponent Inc",
+          "weight": 0.0064
+        },
+        {
+          "symbol": "RPRX",
+          "name": "Royalty Pharma PLC Class A",
+          "weight": 0.0061
+        },
+        {
+          "symbol": "IPAR",
+          "name": "Interparfums Inc",
+          "weight": 0.0061
+        },
+        {
+          "symbol": "BAM.TO",
+          "name": "Brookfield Asset Management Ltd Ordinary Shares - Class A",
+          "weight": 0.006
+        },
+        {
+          "symbol": "CMCSA",
+          "name": "Comcast Corp Class A",
+          "weight": 0.0059
+        },
+        {
+          "symbol": "ATR",
+          "name": "AptarGroup Inc",
+          "weight": 0.0059
+        }
+      ],
+      "source": "yfinance"
+    },
+    "PAYX": {
+      "symbol": "PAYX",
+      "name": "Paychex, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Software - Application",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PEP": {
+      "symbol": "PEP",
+      "name": "Pepsico, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Beverages - Non-Alcoholic",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PFE": {
+      "symbol": "PFE",
+      "name": "Pfizer, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Drug Manufacturers - General",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Health Care": 1.0
+      },
+      "sectorsNormalized": {
+        "Health Care": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Health Care": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PG": {
+      "symbol": "PG",
+      "name": "Procter & Gamble Company (The)",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Household & Personal Products",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PINE": {
+      "symbol": "PINE",
+      "name": "Alpine Income Property Trust, I",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "REIT - Retail",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 1.0
+      },
+      "sectorsNormalized": {
+        "Real Estate": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PLD": {
+      "symbol": "PLD",
+      "name": "Prologis, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "REIT - Industrial",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 1.0
+      },
+      "sectorsNormalized": {
+        "Real Estate": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PM": {
+      "symbol": "PM",
+      "name": "Philip Morris International Inc",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Tobacco",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PNC": {
+      "symbol": "PNC",
+      "name": "PNC Financial Services Group, I",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Banks - Regional",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PRU": {
+      "symbol": "PRU",
+      "name": "Prudential Financial, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Insurance - Life",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "PSA": {
+      "symbol": "PSA",
+      "name": "Public Storage",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "REIT - Industrial",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 1.0
+      },
+      "sectorsNormalized": {
+        "Real Estate": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "QQQ": {
+      "symbol": "QQQ",
+      "name": "Invesco QQQ Trust, Series 1",
+      "assetClass": "etf",
+      "category": "Large Growth",
+      "fundFamily": "Invesco",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9994,
+        "bond": 0.0,
+        "cash": 0.0006,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.5426,
+        "Communication Services": 0.1235,
+        "Consumer Discretionary": 0.1215,
+        "Consumer Staples": 0.0742,
+        "Industrials": 0.0561,
+        "Health Care": 0.0517,
+        "Utilities": 0.0119,
+        "Materials": 0.0115,
+        "Energy": 0.0047,
+        "Financials": 0.0024
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.5425,
+        "Communication Services": 0.1235,
+        "Consumer Discretionary": 0.1215,
+        "Consumer Staples": 0.0742,
+        "Industrials": 0.0561,
+        "Health Care": 0.0517,
+        "Utilities": 0.0119,
+        "Materials": 0.0115,
+        "Energy": 0.0047,
+        "Financials": 0.0024
+      },
+      "sectorWeightSum": 1.0001,
+      "portfolioBreakdown": {
+        "Information Technology": 0.5425,
+        "Communication Services": 0.1235,
+        "Consumer Discretionary": 0.1215,
+        "Consumer Staples": 0.0742,
+        "Industrials": 0.0561,
+        "Health Care": 0.0517,
+        "Utilities": 0.0119,
+        "Materials": 0.0115,
+        "Energy": 0.0047,
+        "Financials": 0.0024
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.088
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0626
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0616
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0476
+        },
+        {
+          "symbol": "TSLA",
+          "name": "Tesla Inc",
+          "weight": 0.037
+        },
+        {
+          "symbol": "MU",
+          "name": "Micron Technology Inc",
+          "weight": 0.0367
+        },
+        {
+          "symbol": "AMD",
+          "name": "Advanced Micro Devices Inc",
+          "weight": 0.0329
+        },
+        {
+          "symbol": "META",
+          "name": "Meta Platforms Inc Class A",
+          "weight": 0.0321
+        },
+        {
+          "symbol": "WMT",
+          "name": "Walmart Inc",
+          "weight": 0.0297
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "weight": 0.0295
+        }
+      ],
+      "source": "yfinance"
+    },
+    "RSPA": {
+      "symbol": "RSPA",
+      "name": "Invesco S&P 500 Equal Weight In",
+      "assetClass": "etf",
+      "category": "Derivative Income",
+      "fundFamily": "Invesco",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.7665,
+        "bond": 0.0,
+        "cash": 0.2335,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.1615,
+        "Industrials": 0.1528,
+        "Financials": 0.1404,
+        "Health Care": 0.1312,
+        "Consumer Discretionary": 0.1132,
+        "Consumer Staples": 0.0659,
+        "Utilities": 0.0626,
+        "Real Estate": 0.0595,
+        "Energy": 0.0382,
+        "Communication Services": 0.0376,
+        "Materials": 0.0371
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.1615,
+        "Industrials": 0.1528,
+        "Financials": 0.1404,
+        "Health Care": 0.1312,
+        "Consumer Discretionary": 0.1132,
+        "Consumer Staples": 0.0659,
+        "Utilities": 0.0626,
+        "Real Estate": 0.0595,
+        "Energy": 0.0382,
+        "Communication Services": 0.0376,
+        "Materials": 0.0371
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Cash & Equivalents": 0.2335,
+        "Information Technology": 0.1238,
+        "Industrials": 0.1171,
+        "Financials": 0.1076,
+        "Health Care": 0.1006,
+        "Consumer Discretionary": 0.0868,
+        "Consumer Staples": 0.0505,
+        "Utilities": 0.048,
+        "Real Estate": 0.0456,
+        "Energy": 0.0293,
+        "Communication Services": 0.0288,
+        "Materials": 0.0284
+      },
+      "topHoldings": [
+        {
+          "symbol": "IUGXX",
+          "name": "Invesco Premier US Government Money Inst",
+          "weight": 0.1768
+        }
+      ],
+      "source": "yfinance"
+    },
+    "RTX": {
+      "symbol": "RTX",
+      "name": "RTX Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Aerospace & Defense",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Industrials": 1.0
+      },
+      "sectorsNormalized": {
+        "Industrials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Industrials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "SBUX": {
+      "symbol": "SBUX",
+      "name": "Starbucks Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Restaurants",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Discretionary": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Discretionary": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "SCCO": {
+      "symbol": "SCCO",
+      "name": "Southern Copper Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Copper",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Materials": 1.0
+      },
+      "sectorsNormalized": {
+        "Materials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Materials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "SCHD": {
+      "symbol": "SCHD",
+      "name": "Schwab US Dividend Equity ETF",
+      "assetClass": "etf",
+      "category": "Large Value",
+      "fundFamily": "Schwab ETFs",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.999,
+        "bond": 0.0,
+        "cash": 0.001,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 0.207,
+        "Health Care": 0.1807,
+        "Information Technology": 0.1638,
+        "Energy": 0.1466,
+        "Financials": 0.09,
+        "Industrials": 0.0769,
+        "Consumer Discretionary": 0.0737,
+        "Communication Services": 0.0604,
+        "Utilities": 0.0009
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 0.207,
+        "Health Care": 0.1807,
+        "Information Technology": 0.1638,
+        "Energy": 0.1466,
+        "Financials": 0.09,
+        "Industrials": 0.0769,
+        "Consumer Discretionary": 0.0737,
+        "Communication Services": 0.0604,
+        "Utilities": 0.0009
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 0.207,
+        "Health Care": 0.1807,
+        "Information Technology": 0.1638,
+        "Energy": 0.1466,
+        "Financials": 0.09,
+        "Industrials": 0.0769,
+        "Consumer Discretionary": 0.0737,
+        "Communication Services": 0.0604,
+        "Utilities": 0.0009
+      },
+      "topHoldings": [
+        {
+          "symbol": "PG",
+          "name": "Procter & Gamble Co",
+          "weight": 0.0457
+        },
+        {
+          "symbol": "HD",
+          "name": "The Home Depot Inc",
+          "weight": 0.0444
+        },
+        {
+          "symbol": "TXN",
+          "name": "Texas Instruments Inc",
+          "weight": 0.0431
+        },
+        {
+          "symbol": "KO",
+          "name": "Coca-Cola Co",
+          "weight": 0.0431
+        },
+        {
+          "symbol": "AMGN",
+          "name": "Amgen Inc",
+          "weight": 0.0418
+        },
+        {
+          "symbol": "QCOM",
+          "name": "Qualcomm Inc",
+          "weight": 0.0411
+        },
+        {
+          "symbol": "PEP",
+          "name": "PepsiCo Inc",
+          "weight": 0.0401
+        },
+        {
+          "symbol": "CVX",
+          "name": "Chevron Corp",
+          "weight": 0.0391
+        },
+        {
+          "symbol": "COP",
+          "name": "ConocoPhillips",
+          "weight": 0.0388
+        },
+        {
+          "symbol": "ABT",
+          "name": "Abbott Laboratories",
+          "weight": 0.0382
+        }
+      ],
+      "source": "yfinance"
+    },
+    "SCHW": {
+      "symbol": "SCHW",
+      "name": "Charles Schwab Corporation (The",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Capital Markets",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "SCHY": {
+      "symbol": "SCHY",
+      "name": "Schwab International Dividend E",
+      "assetClass": "etf",
+      "category": "Foreign Large Value",
+      "fundFamily": "Schwab ETFs",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9972,
+        "bond": 0.0,
+        "cash": 0.0028,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 0.1584,
+        "Industrials": 0.1545,
+        "Financials": 0.1457,
+        "Communication Services": 0.141,
+        "Health Care": 0.0864,
+        "Energy": 0.0814,
+        "Utilities": 0.0732,
+        "Consumer Discretionary": 0.0703,
+        "Materials": 0.043,
+        "Information Technology": 0.0389,
+        "Real Estate": 0.0075
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 0.1581,
+        "Industrials": 0.1545,
+        "Financials": 0.1457,
+        "Communication Services": 0.141,
+        "Health Care": 0.0864,
+        "Energy": 0.0814,
+        "Utilities": 0.0732,
+        "Consumer Discretionary": 0.0703,
+        "Materials": 0.043,
+        "Information Technology": 0.0389,
+        "Real Estate": 0.0075
+      },
+      "sectorWeightSum": 1.0003,
+      "portfolioBreakdown": {
+        "Consumer Staples": 0.1581,
+        "Industrials": 0.1545,
+        "Financials": 0.1457,
+        "Communication Services": 0.141,
+        "Health Care": 0.0864,
+        "Energy": 0.0814,
+        "Utilities": 0.0732,
+        "Consumer Discretionary": 0.0703,
+        "Materials": 0.043,
+        "Information Technology": 0.0389,
+        "Real Estate": 0.0075
+      },
+      "topHoldings": [
+        {
+          "symbol": "ROP.SW",
+          "name": "Roche Holding AG Ordinary Shares new",
+          "weight": 0.0451
+        },
+        {
+          "symbol": "BATS.L",
+          "name": "British American Tobacco PLC",
+          "weight": 0.0434
+        },
+        {
+          "symbol": "ULVR.L",
+          "name": "Unilever PLC",
+          "weight": 0.041
+        },
+        {
+          "symbol": "ENEL.MI",
+          "name": "Enel SpA",
+          "weight": 0.0406
+        },
+        {
+          "symbol": "GSK.L",
+          "name": "GSK PLC",
+          "weight": 0.0406
+        },
+        {
+          "symbol": "DHL.DE",
+          "name": "DHL AG",
+          "weight": 0.0397
+        },
+        {
+          "symbol": "DG.PA",
+          "name": "Vinci SA",
+          "weight": 0.0391
+        },
+        {
+          "symbol": "ENI.MI",
+          "name": "Eni SpA",
+          "weight": 0.0389
+        },
+        {
+          "symbol": "TTE.PA",
+          "name": "TotalEnergies SE",
+          "weight": 0.038
+        },
+        {
+          "symbol": "WES.AX",
+          "name": "Wesfarmers Ltd",
+          "weight": 0.0376
+        }
+      ],
+      "source": "yfinance"
+    },
+    "SGOV": {
+      "symbol": "SGOV",
+      "name": "iShares 0-3 Month Treasury Bond",
+      "assetClass": "etf",
+      "category": "Ultrashort Bond",
+      "fundFamily": "iShares",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.0,
+        "bond": 0.0313,
+        "cash": 0.9687,
+        "other": 0.0
+      },
+      "sectorsRaw": {},
+      "sectorsNormalized": {},
+      "sectorWeightSum": 0,
+      "portfolioBreakdown": {
+        "Cash & Equivalents": 0.9687,
+        "Fixed Income": 0.0313
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "SLVP": {
+      "symbol": "SLVP",
+      "name": "iShares MSCI Global Silver and",
+      "assetClass": "etf",
+      "category": "Equity Precious Metals",
+      "fundFamily": "iShares",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9998,
+        "bond": 0.0,
+        "cash": 0.0002,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Materials": 1.0
+      },
+      "sectorsNormalized": {
+        "Materials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Materials": 1.0
+      },
+      "topHoldings": [
+        {
+          "symbol": "HL",
+          "name": "Hecla Mining Co",
+          "weight": 0.1193
+        },
+        {
+          "symbol": "PE&OLES.MX",
+          "name": "Industrias Penoles SAB de CV",
+          "weight": 0.1006
+        },
+        {
+          "symbol": "AG.TO",
+          "name": "First Majestic Silver Corp",
+          "weight": 0.0809
+        },
+        {
+          "symbol": "FRES.L",
+          "name": "Fresnillo PLC",
+          "weight": 0.0749
+        },
+        {
+          "symbol": "NEM",
+          "name": "Newmont Corp",
+          "weight": 0.0684
+        },
+        {
+          "symbol": "DSV.TO",
+          "name": "Discovery Mining Ltd",
+          "weight": 0.0473
+        },
+        {
+          "symbol": "AYA.TO",
+          "name": "Aya Gold & Silver Inc",
+          "weight": 0.0472
+        },
+        {
+          "symbol": "WPM.TO",
+          "name": "Wheaton Precious Metals Corp",
+          "weight": 0.0467
+        },
+        {
+          "symbol": "AEM.TO",
+          "name": "Agnico Eagle Mines Ltd",
+          "weight": 0.0455
+        },
+        {
+          "symbol": "EXK",
+          "name": "Endeavour Silver Corp",
+          "weight": 0.0385
+        }
+      ],
+      "source": "yfinance"
+    },
+    "SO": {
+      "symbol": "SO",
+      "name": "Southern Company (The)",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Utilities - Regulated Electric",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Utilities": 1.0
+      },
+      "sectorsNormalized": {
+        "Utilities": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Utilities": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "SPHD": {
+      "symbol": "SPHD",
+      "name": "Invesco S&P 500 High Dividend L",
+      "assetClass": "etf",
+      "category": "Large Value",
+      "fundFamily": "Invesco",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9979,
+        "bond": 0.0,
+        "cash": 0.0021,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 0.1997,
+        "Consumer Staples": 0.1941,
+        "Utilities": 0.1437,
+        "Financials": 0.121,
+        "Energy": 0.1049,
+        "Communication Services": 0.0835,
+        "Health Care": 0.0762,
+        "Consumer Discretionary": 0.0361,
+        "Information Technology": 0.022,
+        "Industrials": 0.0188
+      },
+      "sectorsNormalized": {
+        "Real Estate": 0.1997,
+        "Consumer Staples": 0.1941,
+        "Utilities": 0.1437,
+        "Financials": 0.121,
+        "Energy": 0.1049,
+        "Communication Services": 0.0835,
+        "Health Care": 0.0762,
+        "Consumer Discretionary": 0.0361,
+        "Information Technology": 0.022,
+        "Industrials": 0.0188
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 0.1997,
+        "Consumer Staples": 0.1941,
+        "Utilities": 0.1437,
+        "Financials": 0.121,
+        "Energy": 0.1049,
+        "Communication Services": 0.0835,
+        "Health Care": 0.0762,
+        "Consumer Discretionary": 0.0361,
+        "Information Technology": 0.022,
+        "Industrials": 0.0188
+      },
+      "topHoldings": [
+        {
+          "symbol": "PFE",
+          "name": "Pfizer Inc",
+          "weight": 0.035
+        },
+        {
+          "symbol": "VZ",
+          "name": "Verizon Communications Inc",
+          "weight": 0.032
+        },
+        {
+          "symbol": "KHC",
+          "name": "The Kraft Heinz Co",
+          "weight": 0.0296
+        },
+        {
+          "symbol": "MO",
+          "name": "Altria Group Inc",
+          "weight": 0.0283
+        },
+        {
+          "symbol": "GIS",
+          "name": "General Mills Inc",
+          "weight": 0.0283
+        },
+        {
+          "symbol": "VICI",
+          "name": "VICI Properties Inc Ordinary Shares",
+          "weight": 0.0281
+        },
+        {
+          "symbol": "CCI",
+          "name": "Crown Castle Inc",
+          "weight": 0.028
+        },
+        {
+          "symbol": "CLX",
+          "name": "Clorox Co",
+          "weight": 0.0275
+        },
+        {
+          "symbol": "CMCSA",
+          "name": "Comcast Corp Class A",
+          "weight": 0.0266
+        },
+        {
+          "symbol": "T",
+          "name": "AT&T Inc",
+          "weight": 0.0244
+        }
+      ],
+      "source": "yfinance"
+    },
+    "SPY": {
+      "symbol": "SPY",
+      "name": "State Street SPDR S&P 500 ETF T",
+      "assetClass": "etf",
+      "category": "Large Blend",
+      "fundFamily": "State Street Investment Management",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9987,
+        "bond": 0.0,
+        "cash": 0.0013,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.3579,
+        "Financials": 0.1245,
+        "Health Care": 0.1047,
+        "Consumer Discretionary": 0.0995,
+        "Communication Services": 0.0921,
+        "Industrials": 0.0779,
+        "Consumer Staples": 0.0513,
+        "Energy": 0.0356,
+        "Utilities": 0.0215,
+        "Real Estate": 0.0187,
+        "Materials": 0.0162
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.358,
+        "Financials": 0.1245,
+        "Health Care": 0.1047,
+        "Consumer Discretionary": 0.0995,
+        "Communication Services": 0.0921,
+        "Industrials": 0.0779,
+        "Consumer Staples": 0.0513,
+        "Energy": 0.0356,
+        "Utilities": 0.0215,
+        "Real Estate": 0.0187,
+        "Materials": 0.0162
+      },
+      "sectorWeightSum": 0.9999,
+      "portfolioBreakdown": {
+        "Information Technology": 0.358,
+        "Financials": 0.1245,
+        "Health Care": 0.1047,
+        "Consumer Discretionary": 0.0995,
+        "Communication Services": 0.0921,
+        "Industrials": 0.0779,
+        "Consumer Staples": 0.0513,
+        "Energy": 0.0356,
+        "Utilities": 0.0215,
+        "Real Estate": 0.0187,
+        "Materials": 0.0162
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0815
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0582
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0571
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0401
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "weight": 0.0273
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0243
+        },
+        {
+          "symbol": "META",
+          "name": "Meta Platforms Inc Class A",
+          "weight": 0.022
+        },
+        {
+          "symbol": "GOOG",
+          "name": "Alphabet Inc Class C",
+          "weight": 0.0219
+        },
+        {
+          "symbol": "TSLA",
+          "name": "Tesla Inc",
+          "weight": 0.0184
+        },
+        {
+          "symbol": "LLY",
+          "name": "Eli Lilly and Co",
+          "weight": 0.0176
+        }
+      ],
+      "source": "yfinance"
+    },
+    "SPYD": {
+      "symbol": "SPYD",
+      "name": "State Street SPDR Portfolio S&P",
+      "assetClass": "etf",
+      "category": "Mid-Cap Value",
+      "fundFamily": "State Street Investment Management",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9979,
+        "bond": 0.0,
+        "cash": 0.0022,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 0.2488,
+        "Consumer Staples": 0.1333,
+        "Financials": 0.1239,
+        "Utilities": 0.1117,
+        "Consumer Discretionary": 0.0914,
+        "Information Technology": 0.0613,
+        "Communication Services": 0.0557,
+        "Energy": 0.0529,
+        "Health Care": 0.0434,
+        "Industrials": 0.0415,
+        "Materials": 0.0362
+      },
+      "sectorsNormalized": {
+        "Real Estate": 0.2487,
+        "Consumer Staples": 0.1333,
+        "Financials": 0.1239,
+        "Utilities": 0.1117,
+        "Consumer Discretionary": 0.0914,
+        "Information Technology": 0.0613,
+        "Communication Services": 0.0557,
+        "Energy": 0.0529,
+        "Health Care": 0.0434,
+        "Industrials": 0.0415,
+        "Materials": 0.0362
+      },
+      "sectorWeightSum": 1.0001,
+      "portfolioBreakdown": {
+        "Real Estate": 0.2487,
+        "Consumer Staples": 0.1333,
+        "Financials": 0.1239,
+        "Utilities": 0.1117,
+        "Consumer Discretionary": 0.0914,
+        "Information Technology": 0.0613,
+        "Communication Services": 0.0557,
+        "Energy": 0.0529,
+        "Health Care": 0.0434,
+        "Industrials": 0.0415,
+        "Materials": 0.0362
+      },
+      "topHoldings": [
+        {
+          "symbol": "ACN",
+          "name": "Accenture PLC Class A",
+          "weight": 0.0219
+        },
+        {
+          "symbol": "HAS",
+          "name": "Hasbro Inc",
+          "weight": 0.0162
+        },
+        {
+          "symbol": "TGT",
+          "name": "Target Corp",
+          "weight": 0.016
+        },
+        {
+          "symbol": "SWK",
+          "name": "Stanley Black & Decker Inc",
+          "weight": 0.0159
+        },
+        {
+          "symbol": "HPQ",
+          "name": "HP Inc",
+          "weight": 0.0157
+        },
+        {
+          "symbol": "BBY",
+          "name": "Best Buy Co Inc",
+          "weight": 0.0152
+        },
+        {
+          "symbol": "CLX",
+          "name": "Clorox Co",
+          "weight": 0.015
+        },
+        {
+          "symbol": "MDT",
+          "name": "Medtronic PLC",
+          "weight": 0.0149
+        },
+        {
+          "symbol": "PFE",
+          "name": "Pfizer Inc",
+          "weight": 0.0148
+        },
+        {
+          "symbol": "ARES",
+          "name": "Ares Management Corp Ordinary Shares - Class A",
+          "weight": 0.0148
+        }
+      ],
+      "source": "yfinance"
+    },
+    "SPYI": {
+      "symbol": "SPYI",
+      "name": "NEOS S&P 500 High Income ETF",
+      "assetClass": "etf",
+      "category": "Derivative Income",
+      "fundFamily": "Neos Funds",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.963,
+        "bond": 0.0,
+        "cash": 0.0364,
+        "other": 0.0006
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.3616,
+        "Financials": 0.1209,
+        "Health Care": 0.1047,
+        "Consumer Discretionary": 0.1003,
+        "Communication Services": 0.093,
+        "Industrials": 0.077,
+        "Consumer Staples": 0.0513,
+        "Energy": 0.0356,
+        "Utilities": 0.0212,
+        "Real Estate": 0.0182,
+        "Materials": 0.0161
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.3617,
+        "Financials": 0.1209,
+        "Health Care": 0.1047,
+        "Consumer Discretionary": 0.1003,
+        "Communication Services": 0.093,
+        "Industrials": 0.077,
+        "Consumer Staples": 0.0513,
+        "Energy": 0.0356,
+        "Utilities": 0.0212,
+        "Real Estate": 0.0182,
+        "Materials": 0.0161
+      },
+      "sectorWeightSum": 0.9999,
+      "portfolioBreakdown": {
+        "Information Technology": 0.3483,
+        "Financials": 0.1164,
+        "Health Care": 0.1008,
+        "Consumer Discretionary": 0.0966,
+        "Communication Services": 0.0896,
+        "Industrials": 0.0742,
+        "Consumer Staples": 0.0494,
+        "Cash & Equivalents": 0.0364,
+        "Energy": 0.0343,
+        "Utilities": 0.0204,
+        "Real Estate": 0.0175,
+        "Materials": 0.0155,
+        "Other / Unclassified": 0.0006
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0807
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0579
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0565
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0397
+        },
+        {
+          "symbol": "FXFXX",
+          "name": "First American Treasury Obligs X",
+          "weight": 0.0283
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "weight": 0.0269
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.024
+        },
+        {
+          "symbol": "GOOG",
+          "name": "Alphabet Inc Class C",
+          "weight": 0.0216
+        },
+        {
+          "symbol": "META",
+          "name": "Meta Platforms Inc Class A",
+          "weight": 0.0215
+        },
+        {
+          "symbol": "TSLA",
+          "name": "Tesla Inc",
+          "weight": 0.0182
+        }
+      ],
+      "source": "yfinance"
+    },
+    "STAG": {
+      "symbol": "STAG",
+      "name": "Stag Industrial, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "REIT - Industrial",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 1.0
+      },
+      "sectorsNormalized": {
+        "Real Estate": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "T": {
+      "symbol": "T",
+      "name": "AT&T Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Telecom Services",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Communication Services": 1.0
+      },
+      "sectorsNormalized": {
+        "Communication Services": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Communication Services": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "TGT": {
+      "symbol": "TGT",
+      "name": "Target Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Discount Stores",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "TXN": {
+      "symbol": "TXN",
+      "name": "Texas Instruments Incorporated",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Semiconductors",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 1.0
+      },
+      "sectorsNormalized": {
+        "Information Technology": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "UNH": {
+      "symbol": "UNH",
+      "name": "UnitedHealth Group Incorporated",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Healthcare Plans",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Health Care": 1.0
+      },
+      "sectorsNormalized": {
+        "Health Care": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Health Care": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "UNP": {
+      "symbol": "UNP",
+      "name": "Union Pacific Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Railroads",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Industrials": 1.0
+      },
+      "sectorsNormalized": {
+        "Industrials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Industrials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "USB": {
+      "symbol": "USB",
+      "name": "U.S. Bancorp",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Banks - Regional",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "VBIL": {
+      "symbol": "VBIL",
+      "name": "Vanguard 0-3 Month Treasury Bil",
+      "assetClass": "etf",
+      "category": "Ultrashort Bond",
+      "fundFamily": "Vanguard",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.0,
+        "bond": 0.094,
+        "cash": 0.906,
+        "other": 0.0
+      },
+      "sectorsRaw": {},
+      "sectorsNormalized": {},
+      "sectorWeightSum": 0,
+      "portfolioBreakdown": {
+        "Cash & Equivalents": 0.906,
+        "Fixed Income": 0.094
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "VICI": {
+      "symbol": "VICI",
+      "name": "VICI Properties Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "REIT - Diversified",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Real Estate": 1.0
+      },
+      "sectorsNormalized": {
+        "Real Estate": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Real Estate": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "VIG": {
+      "symbol": "VIG",
+      "name": "Vanguard Div Appreciation ETF",
+      "assetClass": "etf",
+      "category": "Large Blend",
+      "fundFamily": "Vanguard",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9955,
+        "bond": 0.0,
+        "cash": 0.0018,
+        "other": 0.0027
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.2492,
+        "Financials": 0.2124,
+        "Health Care": 0.1953,
+        "Industrials": 0.103,
+        "Consumer Staples": 0.1009,
+        "Consumer Discretionary": 0.044,
+        "Energy": 0.0338,
+        "Materials": 0.0333,
+        "Utilities": 0.0281
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.2492,
+        "Financials": 0.2124,
+        "Health Care": 0.1953,
+        "Industrials": 0.103,
+        "Consumer Staples": 0.1009,
+        "Consumer Discretionary": 0.044,
+        "Energy": 0.0338,
+        "Materials": 0.0333,
+        "Utilities": 0.0281
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 0.2492,
+        "Financials": 0.2124,
+        "Health Care": 0.1953,
+        "Industrials": 0.103,
+        "Consumer Staples": 0.1009,
+        "Consumer Discretionary": 0.044,
+        "Energy": 0.0338,
+        "Materials": 0.0333,
+        "Utilities": 0.0281
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0495
+        },
+        {
+          "symbol": "LLY",
+          "name": "Eli Lilly and Co",
+          "weight": 0.0471
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0444
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0378
+        },
+        {
+          "symbol": "JPM",
+          "name": "JPMorgan Chase & Co",
+          "weight": 0.0362
+        },
+        {
+          "symbol": "V",
+          "name": "Visa Inc Class A",
+          "weight": 0.0288
+        },
+        {
+          "symbol": "XOM",
+          "name": "ExxonMobil Holdings Corp",
+          "weight": 0.028
+        },
+        {
+          "symbol": "JNJ",
+          "name": "Johnson & Johnson",
+          "weight": 0.0276
+        },
+        {
+          "symbol": "WMT",
+          "name": "Walmart Inc",
+          "weight": 0.0245
+        },
+        {
+          "symbol": "MA",
+          "name": "Mastercard Inc Class A",
+          "weight": 0.0226
+        }
+      ],
+      "source": "yfinance"
+    },
+    "VOO": {
+      "symbol": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "assetClass": "etf",
+      "category": "Large Blend",
+      "fundFamily": "Vanguard",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9992,
+        "bond": 0.0,
+        "cash": 0.0005,
+        "other": 0.0003
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.358,
+        "Financials": 0.1243,
+        "Health Care": 0.1047,
+        "Consumer Discretionary": 0.0996,
+        "Communication Services": 0.0921,
+        "Industrials": 0.0779,
+        "Consumer Staples": 0.0513,
+        "Energy": 0.0356,
+        "Utilities": 0.0215,
+        "Real Estate": 0.0187,
+        "Materials": 0.0162
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.3581,
+        "Financials": 0.1243,
+        "Health Care": 0.1047,
+        "Consumer Discretionary": 0.0996,
+        "Communication Services": 0.0921,
+        "Industrials": 0.0779,
+        "Consumer Staples": 0.0513,
+        "Energy": 0.0356,
+        "Utilities": 0.0215,
+        "Real Estate": 0.0187,
+        "Materials": 0.0162
+      },
+      "sectorWeightSum": 0.9999,
+      "portfolioBreakdown": {
+        "Information Technology": 0.3581,
+        "Financials": 0.1243,
+        "Health Care": 0.1047,
+        "Consumer Discretionary": 0.0996,
+        "Communication Services": 0.0921,
+        "Industrials": 0.0779,
+        "Consumer Staples": 0.0513,
+        "Energy": 0.0356,
+        "Utilities": 0.0215,
+        "Real Estate": 0.0187,
+        "Materials": 0.0162
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0816
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0583
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0571
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0401
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "weight": 0.0274
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0244
+        },
+        {
+          "symbol": "META",
+          "name": "Meta Platforms Inc Class A",
+          "weight": 0.0221
+        },
+        {
+          "symbol": "GOOG",
+          "name": "Alphabet Inc Class C",
+          "weight": 0.0219
+        },
+        {
+          "symbol": "TSLA",
+          "name": "Tesla Inc",
+          "weight": 0.0184
+        },
+        {
+          "symbol": "LLY",
+          "name": "Eli Lilly and Co",
+          "weight": 0.0176
+        }
+      ],
+      "source": "yfinance"
+    },
+    "VTI": {
+      "symbol": "VTI",
+      "name": "Vanguard Morningstar Total Stoc",
+      "assetClass": "etf",
+      "category": "Large Blend",
+      "fundFamily": "Vanguard",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9971,
+        "bond": 0.0,
+        "cash": 0.0028,
+        "other": 0.0001
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.3377,
+        "Financials": 0.1271,
+        "Health Care": 0.1116,
+        "Consumer Discretionary": 0.0984,
+        "Industrials": 0.0904,
+        "Communication Services": 0.0855,
+        "Consumer Staples": 0.049,
+        "Energy": 0.0369,
+        "Real Estate": 0.0235,
+        "Utilities": 0.0214,
+        "Materials": 0.0185
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.3377,
+        "Financials": 0.1271,
+        "Health Care": 0.1116,
+        "Consumer Discretionary": 0.0984,
+        "Industrials": 0.0904,
+        "Communication Services": 0.0855,
+        "Consumer Staples": 0.049,
+        "Energy": 0.0369,
+        "Real Estate": 0.0235,
+        "Utilities": 0.0214,
+        "Materials": 0.0185
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 0.3377,
+        "Financials": 0.1271,
+        "Health Care": 0.1116,
+        "Consumer Discretionary": 0.0984,
+        "Industrials": 0.0904,
+        "Communication Services": 0.0855,
+        "Consumer Staples": 0.049,
+        "Energy": 0.0369,
+        "Real Estate": 0.0235,
+        "Utilities": 0.0214,
+        "Materials": 0.0185
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0731
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0512
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0494
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0355
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "weight": 0.0245
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0218
+        },
+        {
+          "symbol": "META",
+          "name": "Meta Platforms Inc Class A",
+          "weight": 0.0198
+        },
+        {
+          "symbol": "GOOG",
+          "name": "Alphabet Inc Class C",
+          "weight": 0.0193
+        },
+        {
+          "symbol": "LLY",
+          "name": "Eli Lilly and Co",
+          "weight": 0.0167
+        },
+        {
+          "symbol": "TSLA",
+          "name": "Tesla Inc",
+          "weight": 0.0165
+        }
+      ],
+      "source": "yfinance"
+    },
+    "VYM": {
+      "symbol": "VYM",
+      "name": "Vanguard High Dividend Yield ET",
+      "assetClass": "etf",
+      "category": "Large Value",
+      "fundFamily": "Vanguard",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9984,
+        "bond": 0.0,
+        "cash": 0.0006,
+        "other": 0.0011
+      },
+      "sectorsRaw": {
+        "Financials": 0.206,
+        "Information Technology": 0.1603,
+        "Health Care": 0.1431,
+        "Industrials": 0.114,
+        "Energy": 0.0991,
+        "Consumer Staples": 0.0878,
+        "Consumer Discretionary": 0.0674,
+        "Utilities": 0.0546,
+        "Communication Services": 0.0346,
+        "Materials": 0.033,
+        "Real Estate": 0.0001
+      },
+      "sectorsNormalized": {
+        "Financials": 0.206,
+        "Information Technology": 0.1603,
+        "Health Care": 0.1431,
+        "Industrials": 0.114,
+        "Energy": 0.0991,
+        "Consumer Staples": 0.0878,
+        "Consumer Discretionary": 0.0674,
+        "Utilities": 0.0546,
+        "Communication Services": 0.0346,
+        "Materials": 0.033,
+        "Real Estate": 0.0001
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 0.206,
+        "Information Technology": 0.1603,
+        "Health Care": 0.1431,
+        "Industrials": 0.114,
+        "Energy": 0.0991,
+        "Consumer Staples": 0.0878,
+        "Consumer Discretionary": 0.0674,
+        "Utilities": 0.0546,
+        "Communication Services": 0.0346,
+        "Materials": 0.033,
+        "Real Estate": 0.0001
+      },
+      "topHoldings": [
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0622
+        },
+        {
+          "symbol": "JPM",
+          "name": "JPMorgan Chase & Co",
+          "weight": 0.0355
+        },
+        {
+          "symbol": "XOM",
+          "name": "ExxonMobil Holdings Corp",
+          "weight": 0.0274
+        },
+        {
+          "symbol": "JNJ",
+          "name": "Johnson & Johnson",
+          "weight": 0.0269
+        },
+        {
+          "symbol": "ABBV",
+          "name": "AbbVie Inc",
+          "weight": 0.0212
+        },
+        {
+          "symbol": "PG",
+          "name": "Procter & Gamble Co",
+          "weight": 0.0166
+        },
+        {
+          "symbol": "CVX",
+          "name": "Chevron Corp",
+          "weight": 0.0162
+        },
+        {
+          "symbol": "CSCO",
+          "name": "Cisco Systems Inc",
+          "weight": 0.016
+        },
+        {
+          "symbol": "KO",
+          "name": "Coca-Cola Co",
+          "weight": 0.0154
+        },
+        {
+          "symbol": "HD",
+          "name": "The Home Depot Inc",
+          "weight": 0.0146
+        }
+      ],
+      "source": "yfinance"
+    },
+    "VYMI": {
+      "symbol": "VYMI",
+      "name": "Vanguard International High Div",
+      "assetClass": "etf",
+      "category": "Foreign Large Value",
+      "fundFamily": "Vanguard",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9932,
+        "bond": 0.0,
+        "cash": 0.0067,
+        "other": 0.0001
+      },
+      "sectorsRaw": {
+        "Financials": 0.4295,
+        "Energy": 0.0908,
+        "Health Care": 0.0724,
+        "Consumer Staples": 0.0712,
+        "Industrials": 0.0651,
+        "Consumer Discretionary": 0.0618,
+        "Materials": 0.0583,
+        "Utilities": 0.0534,
+        "Information Technology": 0.0485,
+        "Communication Services": 0.0379,
+        "Real Estate": 0.0113
+      },
+      "sectorsNormalized": {
+        "Financials": 0.4293,
+        "Energy": 0.0908,
+        "Health Care": 0.0724,
+        "Consumer Staples": 0.0712,
+        "Industrials": 0.0651,
+        "Consumer Discretionary": 0.0618,
+        "Materials": 0.0583,
+        "Utilities": 0.0534,
+        "Information Technology": 0.0485,
+        "Communication Services": 0.0379,
+        "Real Estate": 0.0113
+      },
+      "sectorWeightSum": 1.0002,
+      "portfolioBreakdown": {
+        "Financials": 0.4293,
+        "Energy": 0.0908,
+        "Health Care": 0.0724,
+        "Consumer Staples": 0.0712,
+        "Industrials": 0.0651,
+        "Consumer Discretionary": 0.0618,
+        "Materials": 0.0583,
+        "Utilities": 0.0534,
+        "Information Technology": 0.0485,
+        "Communication Services": 0.0379,
+        "Real Estate": 0.0113
+      },
+      "topHoldings": [
+        {
+          "symbol": "ROP.SW",
+          "name": "Roche Holding AG Ordinary Shares new",
+          "weight": 0.0187
+        },
+        {
+          "symbol": "HSBA.L",
+          "name": "HSBC Holdings PLC",
+          "weight": 0.0156
+        },
+        {
+          "symbol": "NOVN.SW",
+          "name": "Novartis AG Registered Shares",
+          "weight": 0.0155
+        },
+        {
+          "symbol": "SHEL.L",
+          "name": "Shell PLC",
+          "weight": 0.0154
+        },
+        {
+          "symbol": "NESN.SW",
+          "name": "Nestle SA",
+          "weight": 0.0147
+        },
+        {
+          "symbol": "RY",
+          "name": "Royal Bank of Canada",
+          "weight": 0.0145
+        },
+        {
+          "symbol": "7203.T",
+          "name": "Toyota Motor Corp",
+          "weight": 0.0122
+        },
+        {
+          "symbol": "8306.T",
+          "name": "Mitsubishi UFJ Financial Group Inc",
+          "weight": 0.0121
+        },
+        {
+          "symbol": "ALV.DE",
+          "name": "Allianz SE",
+          "weight": 0.0107
+        },
+        {
+          "symbol": "TD",
+          "name": "The Toronto-Dominion Bank",
+          "weight": 0.0105
+        }
+      ],
+      "source": "yfinance"
+    },
+    "VZ": {
+      "symbol": "VZ",
+      "name": "Verizon Communications Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Telecom Services",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Communication Services": 1.0
+      },
+      "sectorsNormalized": {
+        "Communication Services": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Communication Services": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "WEC": {
+      "symbol": "WEC",
+      "name": "WEC Energy Group, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Utilities - Regulated Electric",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Utilities": 1.0
+      },
+      "sectorsNormalized": {
+        "Utilities": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Utilities": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "WMT": {
+      "symbol": "WMT",
+      "name": "Walmart Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Discount Stores",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Consumer Staples": 1.0
+      },
+      "sectorsNormalized": {
+        "Consumer Staples": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "XOM": {
+      "symbol": "XOM",
+      "name": "ExxonMobil Holdings Corporation",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Oil & Gas Integrated",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Energy": 1.0
+      },
+      "sectorsNormalized": {
+        "Energy": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Energy": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    }
+  }
+}
