@@ -14,14 +14,12 @@
     "Real Estate",
     "Utilities"
   ],
-  "generatedAt": "2026-12-30T19:00:14Z",
+  "generatedAt": "2026-12-30T19:04:56Z",
   "asOfDate": "2026-12-30",
   "tickerCount": 116,
   "etfCount": 34,
   "stockCount": 82,
-  "missingBreakdownTickers": [
-    "FXIAX"
-  ],
+  "missingBreakdownTickers": [],
   "tickers": {
     "AAPL": {
       "symbol": "AAPL",
@@ -1163,19 +1161,111 @@
       ],
       "source": "yfinance"
     },
-    "FXIAX": {
-      "symbol": "FXIAX",
-      "name": "FXIAX",
+    "FXAIX": {
+      "symbol": "FXAIX",
+      "name": "Fidelity 500 Index Fund",
       "assetClass": "mutualfund",
-      "category": null,
-      "fundFamily": null,
+      "category": "Large Blend",
+      "fundFamily": "Fidelity Investments",
       "industry": null,
-      "assetClasses": {},
-      "sectorsRaw": {},
-      "sectorsNormalized": {},
-      "sectorWeightSum": 0,
-      "portfolioBreakdown": {},
-      "topHoldings": [],
+      "assetClasses": {
+        "stock": 0.9998,
+        "bond": 0.0,
+        "cash": 0.0003,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.3824,
+        "Financials": 0.1203,
+        "Health Care": 0.1025,
+        "Consumer Discretionary": 0.0919,
+        "Communication Services": 0.0842,
+        "Industrials": 0.0761,
+        "Consumer Staples": 0.0488,
+        "Energy": 0.0391,
+        "Utilities": 0.0209,
+        "Real Estate": 0.018,
+        "Materials": 0.0158
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.3824,
+        "Financials": 0.1203,
+        "Health Care": 0.1025,
+        "Consumer Discretionary": 0.0919,
+        "Communication Services": 0.0842,
+        "Industrials": 0.0761,
+        "Consumer Staples": 0.0488,
+        "Energy": 0.0391,
+        "Utilities": 0.0209,
+        "Real Estate": 0.018,
+        "Materials": 0.0158
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 0.3824,
+        "Financials": 0.1203,
+        "Health Care": 0.1025,
+        "Consumer Discretionary": 0.0919,
+        "Communication Services": 0.0842,
+        "Industrials": 0.0761,
+        "Consumer Staples": 0.0488,
+        "Energy": 0.0391,
+        "Utilities": 0.0209,
+        "Real Estate": 0.018,
+        "Materials": 0.0158
+      },
+      "topHoldings": [
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.077
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0758
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0593
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0361
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "weight": 0.0251
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0237
+        },
+        {
+          "symbol": "META",
+          "name": "Meta Platforms Inc Class A",
+          "weight": 0.0208
+        },
+        {
+          "symbol": "GOOG",
+          "name": "Alphabet Inc Class C",
+          "weight": 0.0202
+        },
+        {
+          "symbol": "LLY",
+          "name": "Eli Lilly and Co",
+          "weight": 0.0174
+        },
+        {
+          "symbol": "TSLA",
+          "name": "Tesla Inc",
+          "weight": 0.0172
+        }
+      ],
       "source": "yfinance"
     },
     "FYEE": {
