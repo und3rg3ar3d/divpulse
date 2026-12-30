@@ -848,6 +848,21 @@
           </div>
         </div>
 
+        <!-- Sector Breakdown (ETFs & Mutual Funds only) -->
+        <div id="hdSectorCard" class="hidden bg-[#131C31] border border-[#1E293B] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sector Breakdown</h4>
+              <p id="hdSectorSub" class="text-[10px] text-slate-500 truncate mt-0.5">—</p>
+            </div>
+            <div id="hdSectorBasisWrap" class="hidden inline-flex bg-[#0B1120] p-0.5 rounded-xl border border-[#1E293B] flex-shrink-0">
+              <button id="btnHdSectorTotal" type="button" class="px-2 py-0.5 text-[10px] font-bold rounded-lg transition">Total</button>
+              <button id="btnHdSectorEquity" type="button" class="px-2 py-0.5 text-[10px] font-bold rounded-lg transition">Equity</button>
+            </div>
+          </div>
+          <div id="hdSectorList" class="space-y-2.5"></div>
+        </div>
+
         <!-- Collapsible Recent Payouts (Ex-Date / Pay Date) from market-data.json -->
         <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl overflow-hidden">
           <button id="btnToggleHdPayouts" type="button" class="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-slate-300">
@@ -1022,6 +1037,7 @@
         allocMode: 'income',       // 'income' | 'value'
         allocView: 'ticker',       // 'ticker' | 'account' | 'class' | 'sector'
         sectorBasis: 'portfolio',  // 'portfolio' | 'equity'
+        hdSectorBasis: 'portfolio',// 'portfolio' | 'equity'
         expandedSector: null,
         groupByTicker: true,
         calYear: TODAY_YEAR,
@@ -1643,6 +1659,10 @@
               safeSet(SECTOR_CACHE_KEY, JSON.stringify(data));
               updateMarketFeedUI();
               if (state.activeTab === 'allocations' && state.allocView === 'sector') renderAllocations();
+              if (!byId('holdingDetailModal').classList.contains('hidden')) {
+                const openSym = byId('hdTicker').value;
+                if (openSym) renderHoldingSectorSection(openSym, byId('hdAssetType').value);
+              }
               if (!silent) showToast('Sector feed refreshed (' + Object.keys(data.tickers).length + ' tickers)');
               return true;
             }
@@ -3520,6 +3540,87 @@
         if (!byId('holdingDetailModal').classList.contains('hidden')) openHoldingDetail(byId('hdTicker').value);
       }
 
+      function renderHoldingSectorSection(sym, assetType, primaryAssetClass) {
+        const card = byId('hdSectorCard');
+        if (!card) return;
+        const isBond = assetType === 'bond';
+        const mkt = !isBond ? getMarketRecord(sym) : null;
+        const sRec = !isBond ? getSectorRecord(sym) : null;
+        const fundCls = (sRec && sRec.assetClass) || (mkt && mkt.assetClass) || primaryAssetClass || '';
+        const isFund = !isBond && (
+          fundCls === 'etf' ||
+          fundCls === 'mutualfund' ||
+          (!sRec && !mkt && /^[A-Z]{5}$/.test(sym) && sym.endsWith('X'))
+        );
+
+        if (!isFund) {
+          card.classList.add('hidden');
+          return;
+        }
+
+        card.classList.remove('hidden');
+        const subEl = byId('hdSectorSub');
+        const basisWrap = byId('hdSectorBasisWrap');
+        const listEl = byId('hdSectorList');
+
+        const metaParts = [];
+        if (sRec && sRec.category) metaParts.push(sRec.category);
+        if (sRec && sRec.fundFamily) metaParts.push(sRec.fundFamily);
+        if (subEl) subEl.textContent = metaParts.length ? metaParts.join(' · ') : 'GICS Sector Weights';
+
+        const pb = (sRec && sRec.portfolioBreakdown && Object.keys(sRec.portfolioBreakdown).length) ? sRec.portfolioBreakdown : null;
+        const sn = (sRec && sRec.sectorsNormalized && Object.keys(sRec.sectorsNormalized).length) ? sRec.sectorsNormalized : null;
+
+        // Show Total | Equity toggle only when the fund has both equity sectors and a non-equity sleeve (cash/ELNs/bonds)
+        const hasToggle = Boolean(pb && sn && (
+          Object.keys(pb).length !== Object.keys(sn).length ||
+          Object.keys(pb).some(k => Math.abs((Number(pb[k]) || 0) - (Number(sn[k]) || 0)) > 0.005)
+        ));
+
+        if (basisWrap) basisWrap.classList.toggle('hidden', !hasToggle);
+        const useEquity = hasToggle && state.hdSectorBasis === 'equity';
+        if (hasToggle) {
+          byId('btnHdSectorTotal').className = 'px-2 py-0.5 text-[10px] font-bold rounded-lg transition ' + (!useEquity ? 'bg-emerald-500 text-slate-950' : 'text-slate-400');
+          byId('btnHdSectorEquity').className = 'px-2 py-0.5 text-[10px] font-bold rounded-lg transition ' + (useEquity ? 'bg-sky-500 text-slate-950' : 'text-slate-400');
+        }
+
+        const weightsObj = useEquity ? sn : (pb || sn);
+        if (!weightsObj) {
+          listEl.innerHTML = '<p class="text-[11px] text-slate-500 text-center py-2">' +
+            (state.sectorData
+              ? ('No sector breakdown found in sector-data.json for ' + escHtml(sym) + '.')
+              : 'sector-data.json not loaded yet — tap Refresh on Data tab.') +
+            '</p>';
+          return;
+        }
+
+        const entries = Object.entries(weightsObj)
+          .map(([name, w]) => ({ name, pct: (Number(w) || 0) * 100 }))
+          .filter(r => r.pct > 0)
+          .sort((a, b) => b.pct - a.pct);
+
+        if (!entries.length) {
+          listEl.innerHTML = '<p class="text-[11px] text-slate-500 text-center py-2">No sector weights available.</p>';
+          return;
+        }
+
+        listEl.innerHTML = entries.map((r, i) => {
+          const color = SECTOR_COLORS[r.name] || ALLOC_PALETTE[i % ALLOC_PALETTE.length];
+          return '<div class="space-y-1">' +
+            '<div class="flex items-center justify-between text-xs gap-2">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="w-2 h-2 rounded-full flex-shrink-0" style="background:' + color + '"></span>' +
+                '<span class="font-semibold text-slate-200 truncate">' + escHtml(r.name) + '</span>' +
+              '</div>' +
+              '<span class="font-bold text-white flex-shrink-0">' + r.pct.toFixed(1) + '%</span>' +
+            '</div>' +
+            '<div class="w-full h-1.5 bg-[#0B1120] rounded-full overflow-hidden">' +
+              '<div class="h-full rounded-full" style="width:' + Math.min(100, r.pct) + '%;background:' + color + '"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
       function openHoldingDetail(keyOrTicker) {
         const raw = String(keyOrTicker || '').trim();
         const sym = raw.includes('::') ? raw.split('::')[1].toUpperCase() : raw.toUpperCase();
@@ -3602,6 +3703,9 @@
         byId('hdGrowth5Y').textContent = mkt && mkt.growth5Y != null ? fmtPct(mkt.growth5Y) : '—';
         byId('hdFrequency').textContent = primary.frequency || 'quarterly';
         byId('hdPayoutRatio').textContent = mkt && mkt.payoutRatio != null ? (Number(mkt.payoutRatio).toFixed(1) + '%') : 'N/A';
+
+        // Populate Sector Breakdown card for ETFs & Mutual Funds
+        renderHoldingSectorSection(sym, primary.assetType, primary.assetClass);
 
         // Populate collapsible Recent Payouts from market-data.json
         const pPanel = byId('hdPayoutsPanel');
@@ -4253,6 +4357,16 @@
 
         // Holding Detail Full-Screen Page Events
         onById('btnCloseDetailModal', 'click', () => byId('holdingDetailModal').classList.add('hidden'));
+        onById('btnHdSectorTotal', 'click', () => {
+          if (state.hdSectorBasis === 'portfolio') return;
+          state.hdSectorBasis = 'portfolio';
+          renderHoldingSectorSection(byId('hdTicker').value, byId('hdAssetType').value);
+        });
+        onById('btnHdSectorEquity', 'click', () => {
+          if (state.hdSectorBasis === 'equity') return;
+          state.hdSectorBasis = 'equity';
+          renderHoldingSectorSection(byId('hdTicker').value, byId('hdAssetType').value);
+        });
         onById('btnToggleHdPayouts', 'click', () => {
           const p = byId('hdPayoutsPanel');
           p.classList.toggle('hidden');
