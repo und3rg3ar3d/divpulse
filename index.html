@@ -853,10 +853,19 @@
           </div>
         </div>
 
-        <!-- Jump to Pre-Filtered Trade Ledger -->
-        <button id="btnHdViewLedger" type="button" class="w-full bg-[#131C31] hover:bg-slate-800 border border-[#1E293B] text-sky-400 font-bold text-xs py-3 rounded-2xl transition flex items-center justify-center gap-1.5">
-          View Trade History →
-        </button>
+        <!-- Collapsible Trade History (Open by default) -->
+        <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl overflow-hidden">
+          <button id="btnToggleHdHistory" type="button" class="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-slate-300">
+            <span class="flex items-center gap-1.5">
+              <span>Trade History</span>
+              <span id="hdHistoryCount" class="text-[10px] font-semibold text-slate-400"></span>
+            </span>
+            <span id="hdHistoryChevron" class="text-slate-400">▾</span>
+          </button>
+          <div id="hdHistoryPanel" class="px-3 pb-3 border-t border-[#1E293B] pt-2.5 max-h-80 overflow-y-auto space-y-2">
+            <p class="text-[11px] text-slate-500 text-center py-2">No transactions recorded yet.</p>
+          </div>
+        </div>
 
         <!-- Collapsible Manual Rate & Dividend Settings (Minimized by default) -->
         <div class="bg-[#131C31] border border-[#1E293B] rounded-2xl overflow-hidden">
@@ -2627,11 +2636,59 @@
         }
       }
 
-      function renderDivLogLedgerRowHtml(l) {
+      function buildLedgerEntries(txList, logList, sortDir) {
+        const txs = sortTxChrono(txList);
+
+        // Track DRIP trades so linked DRIP payouts aren't double-listed alongside their DRIP trade row
+        const dripTxIds = new Set(txs.filter(tx => tx.type === 'drip').map(tx => tx.id));
+        const linkedLogIds = new Set(
+          txs.filter(tx => tx.type === 'drip' && tx.linkedLogId)
+            .map(tx => tx.linkedLogId)
+        );
+        const dripTradeKeys = new Set(
+          txs.filter(tx => tx.type === 'drip')
+            .map(tx => [tx.date, tx.account, tx.symbol].join('|'))
+        );
+
+        // Include Cash (Non-DRIP) dividends & bond coupons (plus any DRIP log without a matching DRIP trade)
+        const divLogs = logList.filter(l => {
+          if (linkedLogIds.has(l.id)) return false;
+          if (l.linkedTxId && dripTxIds.has(l.linkedTxId)) return false;
+          if (l.drip && dripTradeKeys.has([l.date, l.account, l.symbol].join('|'))) return false;
+          return true;
+        });
+
+        const entries = txs.map(tx => ({
+          kind: 'tx',
+          date: String(tx.date || ''),
+          order: TX_ORDER[tx.type] ?? 1,
+          id: String(tx.id || ''),
+          data: tx
+        })).concat(divLogs.map(l => ({
+          kind: 'log',
+          date: String(l.date || ''),
+          order: 4,
+          id: String(l.id || ''),
+          data: l
+        })));
+
+        entries.sort((a, b) => {
+          const d = a.date.localeCompare(b.date);
+          if (d !== 0) return d;
+          if (a.order !== b.order) return a.order - b.order;
+          return a.id.localeCompare(b.id);
+        });
+        if (sortDir !== 'dateAsc') entries.reverse();
+
+        return { entries, txCount: txs.length, divCount: divLogs.length };
+      }
+
+      function renderDivLogLedgerRowHtml(l, bgClass) {
         const isBond = l.assetType === 'bond';
         const badgeCls = isBond ? 'bg-amber-500/20 text-amber-300' : 'bg-teal-500/20 text-teal-300';
         const badgeText = isBond ? 'COUPON' : 'DIV';
-        return '<button type="button" data-logid="' + escHtml(l.id) + '" class="edit-log-btn w-full text-left bg-[#131C31] border border-[#1E293B] hover:border-slate-500 rounded-xl p-2.5 flex items-center justify-between gap-2 transition">' +
+        const bg = bgClass || 'bg-[#131C31]';
+        return '<button type="button" data-logid="' + escHtml(l.id) + '" class="edit-log-btn w-full text-left ' + bg + ' border border-[#1E293B] hover:border-slate-500 rounded-xl p-2.5 flex items-center justify-between gap-2 transition">' +
           '<div class="min-w-0">' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ' + badgeCls + '">' + badgeText + '</span>' +
@@ -2647,7 +2704,7 @@
         '</button>';
       }
 
-      function renderTxRowHtml(tx) {
+      function renderTxRowHtml(tx, bgClass) {
         const isDrip = tx.type === 'drip';
         const isSell = tx.type === 'sell';
         const preCls = isDrip
@@ -2655,7 +2712,8 @@
           : (isSell ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300');
         const preLabel = isDrip ? 'DIV' : (isSell ? 'SELL' : 'BUY');
         const total = tx.assetType === 'bond' ? tx.shares * (tx.price / 100) : tx.shares * tx.price;
-        return '<button type="button" data-txid="' + escHtml(tx.id) + '" class="edit-tx-btn w-full text-left bg-[#131C31] border border-[#1E293B] hover:border-slate-500 rounded-xl p-2.5 flex items-center justify-between gap-2 transition">' +
+        const bg = bgClass || 'bg-[#131C31]';
+        return '<button type="button" data-txid="' + escHtml(tx.id) + '" class="edit-tx-btn w-full text-left ' + bg + ' border border-[#1E293B] hover:border-slate-500 rounded-xl p-2.5 flex items-center justify-between gap-2 transition">' +
           '<div class="min-w-0">' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ' + preCls + '">' + preLabel + '</span>' +
@@ -3281,7 +3339,10 @@
         const raw = String(keyOrTicker || '').trim();
         const sym = raw.includes('::') ? raw.split('::')[1].toUpperCase() : raw.toUpperCase();
         const matches = allHoldingsUnion().filter(h => h.symbol.toUpperCase() === sym);
-        if (!matches.length) return;
+        if (!matches.length) {
+          byId('holdingDetailModal').classList.add('hidden');
+          return;
+        }
 
         const sortedMatches = matches.slice().sort((a, b) => holdingValue(b) - holdingValue(a));
         const primary = sortedMatches[0];
@@ -3373,6 +3434,24 @@
         }
         pPanel.classList.add('hidden');
         byId('hdPayoutsChevron').textContent = '▸';
+
+        // Populate collapsible Trade History (Open by default, newest first)
+        const symLogs = state.logs.filter(l => String(l.symbol || '').toUpperCase() === sym);
+        const hLedger = buildLedgerEntries(symTxs, symLogs, 'dateDesc');
+        const hPanel = byId('hdHistoryPanel');
+        const hCount = byId('hdHistoryCount');
+        if (hCount) hCount.textContent = '(' + hLedger.entries.length + ')';
+        if (hLedger.entries.length) {
+          hPanel.innerHTML = hLedger.entries.map(entry =>
+            entry.kind === 'log'
+              ? renderDivLogLedgerRowHtml(entry.data, 'bg-[#0B1120]')
+              : renderTxRowHtml(entry.data, 'bg-[#0B1120]')
+          ).join('');
+        } else {
+          hPanel.innerHTML = '<p class="text-[11px] text-slate-500 text-center py-2">No transactions recorded yet.</p>';
+        }
+        hPanel.classList.remove('hidden');
+        byId('hdHistoryChevron').textContent = '▾';
 
         // Collapsed manual settings
         byId('hdDefaultDrip').checked = Boolean(primary.drip);
@@ -3991,16 +4070,16 @@
             type: 'dividend'
           });
         });
-        onById('btnHdViewLedger', 'click', () => {
-          const sym = byId('hdTicker').value;
-          byId('holdingDetailModal').classList.add('hidden');
-          state.activeTab = 'holdings';
-          state.holdingsView = 'ledger';
-          state.searchQuery = sym;
-          state.ledgerSort = 'dateDesc';
-          if (byId('holdingSearch')) byId('holdingSearch').value = sym;
-          saveUiPrefs();
-          renderAll();
+        onById('btnToggleHdHistory', 'click', () => {
+          const p = byId('hdHistoryPanel');
+          p.classList.toggle('hidden');
+          byId('hdHistoryChevron').textContent = p.classList.contains('hidden') ? '▸' : '▾';
+        });
+        onById('hdHistoryPanel', 'click', e => {
+          const txBtn = e.target.closest('.edit-tx-btn');
+          if (txBtn) { openTradeModal({ txId: txBtn.dataset.txid }); return; }
+          const logBtn = e.target.closest('.edit-log-btn');
+          if (logBtn) openTradeModal({ logId: logBtn.dataset.logid });
         });
         onById('btnToggleHdSettings', 'click', () => {
           const f = byId('stockSettingsForm');
