@@ -1,0 +1,27 @@
+{
+  "description": "Optional fallback or pinned sector/asset-class overrides when automated providers return incomplete data. Set force: true to override live data.",
+  "overrides": {
+    "SGOV": {
+      "force": false,
+      "category": "Ultrashort Bond",
+      "assetClasses": {
+        "stock": 0.0,
+        "bond": 1.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectors": {}
+    },
+    "VBIL": {
+      "force": false,
+      "category": "Ultrashort Bond",
+      "assetClasses": {
+        "stock": 0.0,
+        "bond": 1.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectors": {}
+    }
+  }
+}
