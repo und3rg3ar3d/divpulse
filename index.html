@@ -2828,21 +2828,44 @@
 
       function getLedgerFilteredHoldingOpts() {
         if (state.activeTab !== 'holdings' || state.holdingsView !== 'ledger') return {};
-        const q = state.searchQuery.trim().toLowerCase();
+        const searchEl = byId('holdingSearch');
+        const rawQ = String((searchEl && searchEl.value) || state.searchQuery || '').trim();
+        const q = rawQ.toLowerCase();
         if (!q) return {};
+
+        const matchesSearch = (obj) =>
+          (String(obj.symbol || '') + ' ' + String(obj.name || '') + ' ' + String(obj.account || '')).toLowerCase().includes(q);
 
         const candidates = getFilteredHoldings(true);
 
-        // 1. Exact ticker match (handles short tickers like "O" or "T" without substring collisions)
-        let matches = candidates.filter(h => h.symbol.toLowerCase() === q);
+        // 1. Exact ticker match in holdings (handles short tickers like "O" or "T")
+        let matches = candidates.filter(h => String(h.symbol || '').toLowerCase() === q);
 
-        // 2. Partial ticker/name search that uniquely narrows to one holding
+        // 2. Narrowed down to a single holding in the currently visible Trade Ledger
         if (!matches.length) {
-          const partial = candidates.filter(h =>
-            (h.symbol + ' ' + (h.name || '')).toLowerCase().includes(q)
+          const visibleTxs = state.transactions.filter(tx => {
+            if (state.assetFilter !== 'all' && tx.assetType !== state.assetFilter) return false;
+            if (state.accountFilter !== 'All Accounts' && tx.account !== state.accountFilter) return false;
+            return matchesSearch(tx);
+          });
+          const visibleLogs = getFilteredLogs().filter(matchesSearch);
+          const ledgerSyms = new Set(
+            visibleTxs.map(t => String(t.symbol || '').toUpperCase())
+              .concat(visibleLogs.map(l => String(l.symbol || '').toUpperCase()))
+              .filter(Boolean)
           );
-          const uniqueSyms = new Set(partial.map(h => h.symbol.toUpperCase()));
-          if (uniqueSyms.size === 1) matches = partial;
+          if (ledgerSyms.size === 1) {
+            const sym = Array.from(ledgerSyms)[0];
+            matches = candidates.filter(h => String(h.symbol || '').toUpperCase() === sym);
+            if (!matches.length) {
+              const first = visibleTxs[0] || visibleLogs[0];
+              return {
+                account: (first && first.account) || (state.accountFilter !== 'All Accounts' ? state.accountFilter : undefined),
+                symbol: sym,
+                assetType: (first && first.assetType) || 'equity'
+              };
+            }
+          }
         }
 
         if (matches.length) {
@@ -2854,28 +2877,21 @@
           };
         }
 
-        // 3. Fallback for holdings that only have dividend logs in the filtered ledger
-        const logMatches = getFilteredLogs().filter(l =>
-          String(l.symbol || '').toLowerCase() === q ||
-          (String(l.symbol || '') + ' ' + String(l.name || '')).toLowerCase().includes(q)
-        );
-        const exactLogMatches = logMatches.filter(l => String(l.symbol || '').toLowerCase() === q);
-        const pickedLogs = exactLogMatches.length ? exactLogMatches : logMatches;
-        const uniqueLogSyms = new Set(pickedLogs.map(l => String(l.symbol || '').toUpperCase()).filter(Boolean));
-        if (uniqueLogSyms.size === 1) {
-          const first = pickedLogs[0];
-          return {
-            account: first.account || (state.accountFilter !== 'All Accounts' ? state.accountFilter : undefined),
-            symbol: String(first.symbol || '').toUpperCase(),
-            assetType: first.assetType || 'equity'
-          };
+        // 3. Fallback: exact ticker in market-data.json even if no trades exist yet
+        const upperQ = rawQ.toUpperCase();
+        if (getMarketRecord(upperQ)) {
+          return { symbol: upperQ, assetType: 'equity' };
         }
 
         return {};
       }
 
       function openTradeModal(opts) {
-        const o = opts || {};
+        const raw = (opts && typeof opts === 'object' && !(opts instanceof Event)) ? opts : {};
+        const ledgerDefaults = (!raw.txId && !raw.logId && !raw.symbol && !raw.scheduleKey)
+          ? getLedgerFilteredHoldingOpts()
+          : {};
+        const o = { ...ledgerDefaults, ...raw };
         let editLog = o.logId ? state.logs.find(l => l.id === o.logId) : null;
         let editTx = o.txId ? state.transactions.find(t => t.id === o.txId) : null;
 
