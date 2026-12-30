@@ -14,12 +14,14 @@
     "Real Estate",
     "Utilities"
   ],
-  "generatedAt": "2026-12-30T18:28:13Z",
+  "generatedAt": "2026-12-30T19:00:14Z",
   "asOfDate": "2026-12-30",
-  "tickerCount": 108,
-  "etfCount": 28,
-  "stockCount": 80,
-  "missingBreakdownTickers": [],
+  "tickerCount": 116,
+  "etfCount": 34,
+  "stockCount": 82,
+  "missingBreakdownTickers": [
+    "FXIAX"
+  ],
   "tickers": {
     "AAPL": {
       "symbol": "AAPL",
@@ -1161,6 +1163,21 @@
       ],
       "source": "yfinance"
     },
+    "FXIAX": {
+      "symbol": "FXIAX",
+      "name": "FXIAX",
+      "assetClass": "mutualfund",
+      "category": null,
+      "fundFamily": null,
+      "industry": null,
+      "assetClasses": {},
+      "sectorsRaw": {},
+      "sectorsNormalized": {},
+      "sectorWeightSum": 0,
+      "portfolioBreakdown": {},
+      "topHoldings": [],
+      "source": "yfinance"
+    },
     "FYEE": {
       "symbol": "FYEE",
       "name": "Fidelity Yield Enhanced Equity",
@@ -1645,6 +1662,110 @@
         "Industrials": 1.0
       },
       "topHoldings": [],
+      "source": "yfinance"
+    },
+    "HRAUX": {
+      "symbol": "HRAUX",
+      "name": "Carillon Eagle Mid Cap Growth F",
+      "assetClass": "mutualfund",
+      "category": "Mid-Cap Growth",
+      "fundFamily": "Carillon Family of Funds",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9924,
+        "bond": 0.0,
+        "cash": 0.0077,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.3314,
+        "Industrials": 0.2116,
+        "Health Care": 0.151,
+        "Consumer Discretionary": 0.1307,
+        "Financials": 0.0639,
+        "Energy": 0.0366,
+        "Communication Services": 0.0295,
+        "Real Estate": 0.0219,
+        "Materials": 0.016,
+        "Utilities": 0.0074
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.3314,
+        "Industrials": 0.2116,
+        "Health Care": 0.151,
+        "Consumer Discretionary": 0.1307,
+        "Financials": 0.0639,
+        "Energy": 0.0366,
+        "Communication Services": 0.0295,
+        "Real Estate": 0.0219,
+        "Materials": 0.016,
+        "Utilities": 0.0074
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 0.3314,
+        "Industrials": 0.2116,
+        "Health Care": 0.151,
+        "Consumer Discretionary": 0.1307,
+        "Financials": 0.0639,
+        "Energy": 0.0366,
+        "Communication Services": 0.0295,
+        "Real Estate": 0.0219,
+        "Materials": 0.016,
+        "Utilities": 0.0074
+      },
+      "topHoldings": [
+        {
+          "symbol": "DDOG",
+          "name": "Datadog Inc Class A",
+          "weight": 0.0303
+        },
+        {
+          "symbol": "NET",
+          "name": "Cloudflare Inc",
+          "weight": 0.0292
+        },
+        {
+          "symbol": "NTRA",
+          "name": "Natera Inc",
+          "weight": 0.0284
+        },
+        {
+          "symbol": "LITE",
+          "name": "Lumentum Holdings Inc",
+          "weight": 0.0245
+        },
+        {
+          "symbol": "SNOW",
+          "name": "Snowflake Inc Ordinary Shares",
+          "weight": 0.0235
+        },
+        {
+          "symbol": "HOOD",
+          "name": "Robinhood Markets Inc Class A",
+          "weight": 0.0214
+        },
+        {
+          "symbol": "COR",
+          "name": "Cencora Inc",
+          "weight": 0.0204
+        },
+        {
+          "symbol": "WAB",
+          "name": "Westinghouse Air Brake Technologies Corp",
+          "weight": 0.0194
+        },
+        {
+          "symbol": "LPLA",
+          "name": "LPL Financial Holdings Inc",
+          "weight": 0.0184
+        },
+        {
+          "symbol": "TER",
+          "name": "Teradyne Inc",
+          "weight": 0.0178
+        }
+      ],
       "source": "yfinance"
     },
     "HSY": {
@@ -2251,6 +2372,32 @@
       "sectorWeightSum": 1.0,
       "portfolioBreakdown": {
         "Consumer Staples": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "MP": {
+      "symbol": "MP",
+      "name": "MP Materials Corp.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Other Industrial Metals & Mining",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Materials": 1.0
+      },
+      "sectorsNormalized": {
+        "Materials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Materials": 1.0
       },
       "topHoldings": [],
       "source": "yfinance"
@@ -2983,6 +3130,115 @@
       ],
       "source": "yfinance"
     },
+    "RERGX": {
+      "symbol": "RERGX",
+      "name": "EuroPacific Growth Fund Cl R-6",
+      "assetClass": "mutualfund",
+      "category": "Foreign Large Growth",
+      "fundFamily": "Capital Group",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9674,
+        "bond": 0.0,
+        "cash": 0.0253,
+        "other": 0.0072
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.2408,
+        "Financials": 0.1777,
+        "Industrials": 0.1673,
+        "Materials": 0.1019,
+        "Consumer Discretionary": 0.0697,
+        "Communication Services": 0.0669,
+        "Health Care": 0.0535,
+        "Energy": 0.0419,
+        "Consumer Staples": 0.04,
+        "Utilities": 0.0356,
+        "Real Estate": 0.0049
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.2406,
+        "Financials": 0.1777,
+        "Industrials": 0.1673,
+        "Materials": 0.1019,
+        "Consumer Discretionary": 0.0697,
+        "Communication Services": 0.0669,
+        "Health Care": 0.0535,
+        "Energy": 0.0419,
+        "Consumer Staples": 0.04,
+        "Utilities": 0.0356,
+        "Real Estate": 0.0049
+      },
+      "sectorWeightSum": 1.0002,
+      "portfolioBreakdown": {
+        "Information Technology": 0.2329,
+        "Financials": 0.1719,
+        "Industrials": 0.1619,
+        "Materials": 0.0986,
+        "Consumer Discretionary": 0.0674,
+        "Communication Services": 0.0647,
+        "Health Care": 0.0518,
+        "Energy": 0.0405,
+        "Consumer Staples": 0.0387,
+        "Utilities": 0.0344,
+        "Cash & Equivalents": 0.0253,
+        "Other / Unclassified": 0.0072,
+        "Real Estate": 0.0047
+      },
+      "topHoldings": [
+        {
+          "symbol": "2330.TW",
+          "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+          "weight": 0.0697
+        },
+        {
+          "symbol": "000660.KQ",
+          "name": "SK hynix Inc",
+          "weight": 0.0399
+        },
+        {
+          "symbol": "9984.T",
+          "name": "SoftBank Group Corp",
+          "weight": 0.0256
+        },
+        {
+          "symbol": "ASML.AS",
+          "name": "ASML Holding NV",
+          "weight": 0.0197
+        },
+        {
+          "symbol": "005930.KQ",
+          "name": "Samsung Electronics Co Ltd",
+          "weight": 0.0158
+        },
+        {
+          "symbol": "UCG.MI",
+          "name": "UniCredit SpA",
+          "weight": 0.0147
+        },
+        {
+          "symbol": "SAP.DE",
+          "name": "SAP SE",
+          "weight": 0.014
+        },
+        {
+          "symbol": "CVE.TO",
+          "name": "Cenovus Energy Inc",
+          "weight": 0.0127
+        },
+        {
+          "symbol": "AIR.PA",
+          "name": "Airbus SE",
+          "weight": 0.0121
+        },
+        {
+          "symbol": "6098.T",
+          "name": "Recruit Holdings Co Ltd",
+          "weight": 0.0111
+        }
+      ],
+      "source": "yfinance"
+    },
     "RSPA": {
       "symbol": "RSPA",
       "name": "Invesco S&P 500 Equal Weight In",
@@ -3070,6 +3326,116 @@
         "Industrials": 1.0
       },
       "topHoldings": [],
+      "source": "yfinance"
+    },
+    "RWIGX": {
+      "symbol": "RWIGX",
+      "name": "Capital World Growth and Income",
+      "assetClass": "mutualfund",
+      "category": "World Large-Stock Blend",
+      "fundFamily": "Capital Group",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9533,
+        "bond": 0.0021,
+        "cash": 0.0298,
+        "other": 0.0148
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.3076,
+        "Industrials": 0.1336,
+        "Financials": 0.1175,
+        "Communication Services": 0.0926,
+        "Health Care": 0.0781,
+        "Materials": 0.0694,
+        "Consumer Discretionary": 0.068,
+        "Consumer Staples": 0.0504,
+        "Energy": 0.039,
+        "Utilities": 0.0339,
+        "Real Estate": 0.0099
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.3076,
+        "Industrials": 0.1336,
+        "Financials": 0.1175,
+        "Communication Services": 0.0926,
+        "Health Care": 0.0781,
+        "Materials": 0.0694,
+        "Consumer Discretionary": 0.068,
+        "Consumer Staples": 0.0504,
+        "Energy": 0.039,
+        "Utilities": 0.0339,
+        "Real Estate": 0.0099
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Information Technology": 0.2932,
+        "Industrials": 0.1274,
+        "Financials": 0.112,
+        "Communication Services": 0.0883,
+        "Health Care": 0.0745,
+        "Materials": 0.0662,
+        "Consumer Discretionary": 0.0648,
+        "Consumer Staples": 0.048,
+        "Energy": 0.0372,
+        "Utilities": 0.0323,
+        "Cash & Equivalents": 0.0298,
+        "Other / Unclassified": 0.0148,
+        "Real Estate": 0.0094,
+        "Fixed Income": 0.0021
+      },
+      "topHoldings": [
+        {
+          "symbol": "2330.TW",
+          "name": "Taiwan Semiconductor Manufacturing Co Ltd",
+          "weight": 0.0575
+        },
+        {
+          "symbol": "AVGO",
+          "name": "Broadcom Inc",
+          "weight": 0.0333
+        },
+        {
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight": 0.0264
+        },
+        {
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight": 0.0254
+        },
+        {
+          "symbol": "PM",
+          "name": "Philip Morris International Inc",
+          "weight": 0.0232
+        },
+        {
+          "symbol": "AAPL",
+          "name": "Apple Inc",
+          "weight": 0.0206
+        },
+        {
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight": 0.0206
+        },
+        {
+          "symbol": "INTC",
+          "name": "Intel Corp",
+          "weight": 0.0199
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc Class A",
+          "weight": 0.0199
+        },
+        {
+          "symbol": "MU",
+          "name": "Micron Technology Inc",
+          "weight": 0.0197
+        }
+      ],
       "source": "yfinance"
     },
     "SBUX": {
@@ -3480,6 +3846,32 @@
       "sectorWeightSum": 1.0,
       "portfolioBreakdown": {
         "Utilities": 1.0
+      },
+      "topHoldings": [],
+      "source": "yfinance"
+    },
+    "SOFI": {
+      "symbol": "SOFI",
+      "name": "SoFi Technologies, Inc.",
+      "assetClass": "stock",
+      "category": null,
+      "fundFamily": null,
+      "industry": "Credit Services",
+      "assetClasses": {
+        "stock": 1.0,
+        "bond": 0.0,
+        "cash": 0.0,
+        "other": 0.0
+      },
+      "sectorsRaw": {
+        "Financials": 1.0
+      },
+      "sectorsNormalized": {
+        "Financials": 1.0
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Financials": 1.0
       },
       "topHoldings": [],
       "source": "yfinance"
@@ -3989,6 +4381,116 @@
       "topHoldings": [],
       "source": "yfinance"
     },
+    "TRRMX": {
+      "symbol": "TRRMX",
+      "name": "T. Rowe Price 2050 Retirement F",
+      "assetClass": "mutualfund",
+      "category": "Target-Date 2050",
+      "fundFamily": "T. Rowe Price",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9526,
+        "bond": 0.0289,
+        "cash": 0.0125,
+        "other": 0.006
+      },
+      "sectorsRaw": {
+        "Information Technology": 0.276,
+        "Financials": 0.1476,
+        "Health Care": 0.1078,
+        "Industrials": 0.1047,
+        "Consumer Discretionary": 0.0907,
+        "Communication Services": 0.0618,
+        "Energy": 0.059,
+        "Materials": 0.0439,
+        "Real Estate": 0.0438,
+        "Consumer Staples": 0.0435,
+        "Utilities": 0.0213
+      },
+      "sectorsNormalized": {
+        "Information Technology": 0.2759,
+        "Financials": 0.1476,
+        "Health Care": 0.1078,
+        "Industrials": 0.1047,
+        "Consumer Discretionary": 0.0907,
+        "Communication Services": 0.0618,
+        "Energy": 0.059,
+        "Materials": 0.0439,
+        "Real Estate": 0.0438,
+        "Consumer Staples": 0.0435,
+        "Utilities": 0.0213
+      },
+      "sectorWeightSum": 1.0001,
+      "portfolioBreakdown": {
+        "Information Technology": 0.2629,
+        "Financials": 0.1406,
+        "Health Care": 0.1027,
+        "Industrials": 0.0997,
+        "Consumer Discretionary": 0.0864,
+        "Communication Services": 0.0589,
+        "Energy": 0.0562,
+        "Materials": 0.0418,
+        "Real Estate": 0.0417,
+        "Consumer Staples": 0.0414,
+        "Fixed Income": 0.0289,
+        "Utilities": 0.0203,
+        "Cash & Equivalents": 0.0125,
+        "Other / Unclassified": 0.006
+      },
+      "topHoldings": [
+        {
+          "symbol": "TRZAX",
+          "name": "T. Rowe Price Value Z",
+          "weight": 0.1801
+        },
+        {
+          "symbol": "TRJZX",
+          "name": "T. Rowe Price Growth Stock Z",
+          "weight": 0.1687
+        },
+        {
+          "symbol": "TRZLX",
+          "name": "T. Rowe Price US Large-Cap Core Z",
+          "weight": 0.0971
+        },
+        {
+          "symbol": "TRHZX",
+          "name": "T. Rowe Price Equity Index 500 Z",
+          "weight": 0.0861
+        },
+        {
+          "symbol": "TROZX",
+          "name": "T. Rowe Price International Value Eq Z",
+          "weight": 0.0767
+        },
+        {
+          "symbol": "TRZSX",
+          "name": "T. Rowe Price Overseas Stock Z",
+          "weight": 0.0737
+        },
+        {
+          "symbol": "TRNZX",
+          "name": "T. Rowe Price International Stock Z",
+          "weight": 0.0595
+        },
+        {
+          "symbol": "TRZRX",
+          "name": "T. Rowe Price Real Assets Z",
+          "weight": 0.0578
+        },
+        {
+          "symbol": "TRFZX",
+          "name": "T. Rowe Price Em Mkts Discv Stk Z",
+          "weight": 0.0299
+        },
+        {
+          "symbol": "TRTZX",
+          "name": "T. Rowe Price Mid-Cap Value Z",
+          "weight": 0.0297
+        }
+      ],
+      "source": "yfinance"
+    },
     "TXN": {
       "symbol": "TXN",
       "name": "Texas Instruments Incorporated",
@@ -4239,6 +4741,113 @@
           "symbol": "MA",
           "name": "Mastercard Inc Class A",
           "weight": 0.0226
+        }
+      ],
+      "source": "yfinance"
+    },
+    "VIMAX": {
+      "symbol": "VIMAX",
+      "name": "Vanguard Mid-Cap Index Fund Adm",
+      "assetClass": "mutualfund",
+      "category": "Mid-Cap Blend",
+      "fundFamily": "Vanguard",
+      "industry": null,
+      "assetClasses": {
+        "stock": 0.9976,
+        "bond": 0.0,
+        "cash": 0.0021,
+        "other": 0.0003
+      },
+      "sectorsRaw": {
+        "Industrials": 0.182,
+        "Information Technology": 0.1503,
+        "Financials": 0.1497,
+        "Health Care": 0.1027,
+        "Consumer Discretionary": 0.0923,
+        "Energy": 0.0831,
+        "Utilities": 0.0821,
+        "Consumer Staples": 0.0522,
+        "Real Estate": 0.0512,
+        "Materials": 0.0383,
+        "Communication Services": 0.0161
+      },
+      "sectorsNormalized": {
+        "Industrials": 0.182,
+        "Information Technology": 0.1503,
+        "Financials": 0.1497,
+        "Health Care": 0.1027,
+        "Consumer Discretionary": 0.0923,
+        "Energy": 0.0831,
+        "Utilities": 0.0821,
+        "Consumer Staples": 0.0522,
+        "Real Estate": 0.0512,
+        "Materials": 0.0383,
+        "Communication Services": 0.0161
+      },
+      "sectorWeightSum": 1.0,
+      "portfolioBreakdown": {
+        "Industrials": 0.182,
+        "Information Technology": 0.1503,
+        "Financials": 0.1497,
+        "Health Care": 0.1027,
+        "Consumer Discretionary": 0.0923,
+        "Energy": 0.0831,
+        "Utilities": 0.0821,
+        "Consumer Staples": 0.0522,
+        "Real Estate": 0.0512,
+        "Materials": 0.0383,
+        "Communication Services": 0.0161
+      },
+      "topHoldings": [
+        {
+          "symbol": "NET",
+          "name": "Cloudflare Inc",
+          "weight": 0.0104
+        },
+        {
+          "symbol": "MPC",
+          "name": "Marathon Petroleum Corp",
+          "weight": 0.0101
+        },
+        {
+          "symbol": "PSX",
+          "name": "Phillips 66",
+          "weight": 0.0095
+        },
+        {
+          "symbol": "VLO",
+          "name": "Valero Energy Corp",
+          "weight": 0.0095
+        },
+        {
+          "symbol": "MSI",
+          "name": "Motorola Solutions Inc",
+          "weight": 0.0088
+        },
+        {
+          "symbol": "PWR",
+          "name": "Quanta Services Inc",
+          "weight": 0.0087
+        },
+        {
+          "symbol": "HWM",
+          "name": "Howmet Aerospace Inc",
+          "weight": 0.0086
+        },
+        {
+          "symbol": "HLT",
+          "name": "Hilton Worldwide Holdings Inc",
+          "weight": 0.0081
+        },
+        {
+          "symbol": "RCL",
+          "name": "Royal Caribbean Group",
+          "weight": 0.0079
+        },
+        {
+          "symbol": "CEG",
+          "name": "Constellation Energy Corp",
+          "weight": 0.0078
         }
       ],
       "source": "yfinance"
