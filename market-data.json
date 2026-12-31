@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T02:24:07Z",
-  "asOfDate": "2026-12-30",
-  "tickerCount": 108,
+  "generatedAt": "2026-12-31T02:07:47Z",
+  "asOfDate": "2026-12-31",
+  "tickerCount": 116,
   "tickers": {
     "AAPL": {
       "symbol": "AAPL",
       "name": "Apple Inc.",
       "assetClass": "stock",
-      "price": 343.4,
+      "price": 339.98,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.08,
@@ -16,8 +16,8 @@
       "growth1Y": 3.88,
       "growth3Y": 4.04,
       "growth5Y": null,
-      "perf1Y": 25.74,
-      "perf5Y": 92.91,
+      "perf1Y": 25.44,
+      "perf5Y": 93.39,
       "payoutRatio": 11.8,
       "payMonths": [
         2,
@@ -155,7 +155,7 @@
       "symbol": "ABBV",
       "name": "AbbVie Inc.",
       "assetClass": "stock",
-      "price": 295.04,
+      "price": 291.99,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.92,
@@ -163,8 +163,8 @@
       "growth1Y": 5.49,
       "growth3Y": 5.34,
       "growth5Y": null,
-      "perf1Y": 27.49,
-      "perf5Y": 115.71,
+      "perf1Y": 27.81,
+      "perf5Y": 117.9,
       "payoutRatio": 117.3,
       "payMonths": [
         2,
@@ -309,7 +309,7 @@
       "symbol": "ACN",
       "name": "Accenture plc",
       "assetClass": "stock",
-      "price": 230.71,
+      "price": 231.25,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.84,
@@ -317,8 +317,8 @@
       "growth1Y": 11.94,
       "growth3Y": 2.24,
       "growth5Y": null,
-      "perf1Y": -16.11,
-      "perf5Y": -45.05,
+      "perf1Y": -14.97,
+      "perf5Y": -44.35,
       "payoutRatio": 46.9,
       "payMonths": [
         4,
@@ -443,16 +443,16 @@
       "symbol": "ADC",
       "name": "Agree Realty Corporation",
       "assetClass": "stock",
-      "price": 73.89,
+      "price": 72.7,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 3.252,
-      "ttmRate": 3.192,
-      "growth1Y": 3.91,
-      "growth3Y": 3.03,
+      "ttmRate": 3.201,
+      "growth1Y": 3.89,
+      "growth3Y": 3.12,
       "growth5Y": 30.0,
-      "perf1Y": 2.54,
-      "perf5Y": 4.15,
+      "perf1Y": 1.83,
+      "perf5Y": 3.55,
       "payoutRatio": 163.6,
       "payMonths": [
         1,
@@ -845,7 +845,7 @@
       "symbol": "AEP",
       "name": "American Electric Power Company",
       "assetClass": "stock",
-      "price": 126.41,
+      "price": 124.86,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.88,
@@ -853,8 +853,8 @@
       "growth1Y": 2.14,
       "growth3Y": 4.27,
       "growth5Y": null,
-      "perf1Y": 9.71,
-      "perf5Y": 43.08,
+      "perf1Y": 9.19,
+      "perf5Y": 42.08,
       "payoutRatio": 62.1,
       "payMonths": [
         3,
@@ -992,7 +992,7 @@
       "symbol": "AMAT",
       "name": "Applied Materials, Inc.",
       "assetClass": "stock",
-      "price": 298.04,
+      "price": 291.13,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.12,
@@ -1000,8 +1000,8 @@
       "growth1Y": 15.17,
       "growth3Y": 18.89,
       "growth5Y": null,
-      "perf1Y": 16.07,
-      "perf5Y": 92.42,
+      "perf1Y": 13.3,
+      "perf5Y": 89.4,
       "payoutRatio": 15.7,
       "payMonths": [
         3,
@@ -1146,144 +1146,151 @@
       "symbol": "AMT",
       "name": "American Tower Corporation (REI",
       "assetClass": "stock",
-      "price": 200.89,
+      "price": 196.76,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 7.16,
-      "ttmRate": 5.37,
-      "growth1Y": -21.03,
-      "growth3Y": -5.93,
+      "ttmRate": 7.16,
+      "growth1Y": 5.29,
+      "growth3Y": 3.54,
       "growth5Y": 30.0,
-      "perf1Y": 15.83,
-      "perf5Y": -29.81,
+      "perf1Y": 14.25,
+      "perf5Y": -31.32,
       "payoutRatio": 99.6,
       "payMonths": [
-        1,
-        4,
-        6,
-        10
+        2,
+        5,
+        7,
+        11
       ],
-      "payDay": 20,
-      "typicalExToPayLag": 14,
-      "declared": [],
+      "payDay": 3,
+      "typicalExToPayLag": 34,
+      "declared": [
+        {
+          "exDate": "2026-12-29",
+          "payDate": "2027-02-01",
+          "amount": 1.79,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-23",
-          "payDate": "2022-01-06",
+          "payDate": "2022-01-26",
           "amount": 1.39,
           "isSpecial": false
         },
         {
           "exDate": "2022-04-12",
-          "payDate": "2022-04-26",
+          "payDate": "2022-05-16",
           "amount": 1.4,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-16",
-          "payDate": "2022-06-30",
+          "payDate": "2022-07-20",
           "amount": 1.43,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-07",
-          "payDate": "2022-10-21",
+          "payDate": "2022-11-10",
           "amount": 1.47,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-27",
-          "payDate": "2023-01-10",
+          "payDate": "2023-01-30",
           "amount": 1.56,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-13",
-          "payDate": "2023-04-27",
+          "payDate": "2023-05-17",
           "amount": 1.56,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-15",
-          "payDate": "2023-06-29",
+          "payDate": "2023-07-19",
           "amount": 1.57,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-10",
-          "payDate": "2023-10-24",
+          "payDate": "2023-11-13",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-27",
-          "payDate": "2024-01-10",
+          "payDate": "2024-01-30",
           "amount": 1.7,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-11",
-          "payDate": "2024-04-25",
+          "payDate": "2024-05-15",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-14",
-          "payDate": "2024-06-28",
+          "payDate": "2024-07-18",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-09",
-          "payDate": "2024-10-23",
+          "payDate": "2024-11-12",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-27",
-          "payDate": "2025-01-10",
+          "payDate": "2025-01-30",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-11",
-          "payDate": "2025-04-25",
+          "payDate": "2025-05-15",
           "amount": 1.7,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-13",
-          "payDate": "2025-06-27",
+          "payDate": "2025-07-17",
           "amount": 1.7,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-30",
-          "payDate": "2025-10-14",
+          "payDate": "2025-11-03",
           "amount": 1.7,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-29",
-          "payDate": "2026-01-12",
+          "payDate": "2026-02-01",
           "amount": 1.7,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-14",
-          "payDate": "2026-04-28",
+          "payDate": "2026-05-18",
           "amount": 1.79,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-12",
-          "payDate": "2026-06-26",
+          "payDate": "2026-07-16",
           "amount": 1.79,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-30",
-          "payDate": "2026-10-14",
+          "payDate": "2026-11-03",
           "amount": 1.79,
           "isSpecial": false
         }
@@ -1293,7 +1300,7 @@
       "symbol": "ARCC",
       "name": "Ares Capital Corporation",
       "assetClass": "stock",
-      "price": 18.25,
+      "price": 17.96,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.92,
@@ -1301,8 +1308,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -8.91,
-      "perf5Y": -12.26,
+      "perf1Y": -9.52,
+      "perf5Y": -13.87,
       "payoutRatio": 157.4,
       "payMonths": [
         3,
@@ -1440,7 +1447,7 @@
       "symbol": "AVGO",
       "name": "Broadcom Inc.",
       "assetClass": "stock",
-      "price": 397.98,
+      "price": 393.69,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.88,
@@ -1448,8 +1455,8 @@
       "growth1Y": 10.33,
       "growth3Y": 11.91,
       "growth5Y": 30.0,
-      "perf1Y": 14.76,
-      "perf5Y": 507.63,
+      "perf1Y": 13.91,
+      "perf5Y": 498.1,
       "payoutRatio": 27.9,
       "payMonths": [
         1,
@@ -1460,14 +1467,7 @@
       ],
       "payDay": 2,
       "typicalExToPayLag": 10,
-      "declared": [
-        {
-          "exDate": "2026-12-21",
-          "payDate": "2026-12-31",
-          "amount": 0.72,
-          "isSpecial": false
-        }
-      ],
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2021-12-21",
@@ -1588,6 +1588,12 @@
           "payDate": "2026-10-01",
           "amount": 0.65,
           "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-21",
+          "payDate": "2026-12-31",
+          "amount": 0.72,
+          "isSpecial": false
         }
       ]
     },
@@ -1595,7 +1601,7 @@
       "symbol": "AXP",
       "name": "American Express Company",
       "assetClass": "stock",
-      "price": 305.86,
+      "price": 301.47,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.8,
@@ -1603,8 +1609,8 @@
       "growth1Y": 16.14,
       "growth3Y": 16.52,
       "growth5Y": null,
-      "perf1Y": -19.47,
-      "perf5Y": 86.93,
+      "perf1Y": -18.51,
+      "perf5Y": 86.96,
       "payoutRatio": 15.3,
       "payMonths": [
         2,
@@ -1749,7 +1755,7 @@
       "symbol": "BAC",
       "name": "Bank of America Corporation",
       "assetClass": "stock",
-      "price": 47.19,
+      "price": 46.7,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.28,
@@ -1757,8 +1763,8 @@
       "growth1Y": 11.11,
       "growth3Y": 9.26,
       "growth5Y": null,
-      "perf1Y": -15.92,
-      "perf5Y": 6.06,
+      "perf1Y": -14.74,
+      "perf5Y": 6.07,
       "payoutRatio": 27.6,
       "payMonths": [
         3,
@@ -1896,7 +1902,7 @@
       "symbol": "BLK",
       "name": "BlackRock, Inc.",
       "assetClass": "stock",
-      "price": 1138.94,
+      "price": 1121.94,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 22.92,
@@ -1904,8 +1910,8 @@
       "growth1Y": 9.98,
       "growth3Y": 4.65,
       "growth5Y": null,
-      "perf1Y": 4.91,
-      "perf5Y": 24.93,
+      "perf1Y": 4.64,
+      "perf5Y": 24.4,
       "payoutRatio": 51.0,
       "payMonths": [
         3,
@@ -2043,16 +2049,16 @@
       "symbol": "BMY",
       "name": "Bristol-Myers Squibb Company",
       "assetClass": "stock",
-      "price": 56.41,
+      "price": 56.04,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.52,
-      "ttmRate": 2.52,
-      "growth1Y": 1.61,
-      "growth3Y": 3.39,
+      "ttmRate": 3.15,
+      "growth1Y": 27.02,
+      "growth3Y": 11.38,
       "growth5Y": null,
-      "perf1Y": 4.19,
-      "perf5Y": -8.94,
+      "perf1Y": 4.25,
+      "perf5Y": -9.53,
       "payoutRatio": 55.9,
       "payMonths": [
         2,
@@ -2197,7 +2203,7 @@
       "symbol": "CASY",
       "name": "Caseys General Stores, Inc.",
       "assetClass": "stock",
-      "price": 777.71,
+      "price": 770.8,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.6,
@@ -2205,8 +2211,8 @@
       "growth1Y": 14.02,
       "growth3Y": 14.63,
       "growth5Y": null,
-      "perf1Y": 36.39,
-      "perf5Y": 296.35,
+      "perf1Y": 37.18,
+      "perf5Y": 294.08,
       "payoutRatio": 11.5,
       "payMonths": [
         2,
@@ -2351,7 +2357,7 @@
       "symbol": "CAT",
       "name": "Caterpillar, Inc.",
       "assetClass": "stock",
-      "price": 584.0,
+      "price": 574.12,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.52,
@@ -2359,8 +2365,8 @@
       "growth1Y": 7.53,
       "growth3Y": 7.89,
       "growth5Y": null,
-      "perf1Y": 0.57,
-      "perf5Y": 184.51,
+      "perf1Y": 0.93,
+      "perf5Y": 182.48,
       "payoutRatio": 24.2,
       "payMonths": [
         2,
@@ -2505,7 +2511,7 @@
       "symbol": "CL",
       "name": "Colgate-Palmolive Company",
       "assetClass": "stock",
-      "price": 95.8,
+      "price": 94.2,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.12,
@@ -2513,8 +2519,8 @@
       "growth1Y": 2.43,
       "growth3Y": 3.38,
       "growth5Y": null,
-      "perf1Y": 20.06,
-      "perf5Y": 13.16,
+      "perf1Y": 20.22,
+      "perf5Y": 12.26,
       "payoutRatio": 81.7,
       "payMonths": [
         2,
@@ -2659,7 +2665,7 @@
       "symbol": "COP",
       "name": "ConocoPhillips",
       "assetClass": "stock",
-      "price": 139.56,
+      "price": 138.39,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.72,
@@ -2667,8 +2673,8 @@
       "growth1Y": 8.49,
       "growth3Y": -4.09,
       "growth5Y": 30.0,
-      "perf1Y": 50.35,
-      "perf5Y": 90.41,
+      "perf1Y": 50.66,
+      "perf5Y": 93.35,
       "payoutRatio": 35.4,
       "payMonths": [
         3,
@@ -2854,7 +2860,7 @@
       "symbol": "COST",
       "name": "Costco Wholesale Corporation",
       "assetClass": "stock",
-      "price": 1056.83,
+      "price": 1053.83,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.88,
@@ -2862,8 +2868,8 @@
       "growth1Y": 12.85,
       "growth3Y": 12.97,
       "growth5Y": null,
-      "perf1Y": 20.58,
-      "perf5Y": 86.75,
+      "perf1Y": 21.78,
+      "perf5Y": 86.16,
       "payoutRatio": 26.0,
       "payMonths": [
         2,
@@ -3013,7 +3019,7 @@
       "symbol": "CSCO",
       "name": "Cisco Systems, Inc.",
       "assetClass": "stock",
-      "price": 134.95,
+      "price": 137.38,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.68,
@@ -3021,8 +3027,8 @@
       "growth1Y": 2.45,
       "growth3Y": 2.52,
       "growth5Y": null,
-      "perf1Y": 69.14,
-      "perf5Y": 107.8,
+      "perf1Y": 73.48,
+      "perf5Y": 112.96,
       "payoutRatio": 44.4,
       "payMonths": [
         1,
@@ -3167,7 +3173,7 @@
       "symbol": "CSWC",
       "name": "Capital Southwest Corporation",
       "assetClass": "stock",
-      "price": 23.74,
+      "price": 23.44,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 3.036,
@@ -3175,8 +3181,8 @@
       "growth1Y": 50.0,
       "growth3Y": 50.0,
       "growth5Y": null,
-      "perf1Y": 8.12,
-      "perf5Y": -4.43,
+      "perf1Y": 8.45,
+      "perf5Y": -6.09,
       "payoutRatio": 149.8,
       "payMonths": [
         1,
@@ -3401,7 +3407,7 @@
       "symbol": "CVX",
       "name": "Chevron Corporation",
       "assetClass": "stock",
-      "price": 215.13,
+      "price": 213.12,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 7.12,
@@ -3409,8 +3415,8 @@
       "growth1Y": 4.09,
       "growth3Y": 5.64,
       "growth5Y": null,
-      "perf1Y": 42.12,
-      "perf5Y": 81.56,
+      "perf1Y": 42.48,
+      "perf5Y": 83.32,
       "payoutRatio": 51.8,
       "payMonths": [
         3,
@@ -3548,7 +3554,7 @@
       "symbol": "D",
       "name": "Dominion Energy, Inc.",
       "assetClass": "stock",
-      "price": 67.07,
+      "price": 66.26,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.672,
@@ -3556,8 +3562,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": 13.48,
-      "perf5Y": -14.39,
+      "perf1Y": 13.2,
+      "perf5Y": -14.63,
       "payoutRatio": 88.1,
       "payMonths": [
         3,
@@ -3695,7 +3701,7 @@
       "symbol": "DE",
       "name": "Deere & Company",
       "assetClass": "stock",
-      "price": 636.11,
+      "price": 627.68,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.48,
@@ -3703,8 +3709,8 @@
       "growth1Y": 0.0,
       "growth3Y": 6.8,
       "growth5Y": 30.0,
-      "perf1Y": 36.33,
-      "perf5Y": 86.91,
+      "perf1Y": 35.27,
+      "perf5Y": 85.51,
       "payoutRatio": 36.1,
       "payMonths": [
         2,
@@ -3849,7 +3855,7 @@
       "symbol": "DGRO",
       "name": "iShares Core Dividend Growth ET",
       "assetClass": "etf",
-      "price": 79.53,
+      "price": 78.83,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.576,
@@ -3857,8 +3863,8 @@
       "growth1Y": 8.61,
       "growth3Y": 6.19,
       "growth5Y": null,
-      "perf1Y": 13.31,
-      "perf5Y": 43.12,
+      "perf1Y": 13.53,
+      "perf5Y": 43.09,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -3996,7 +4002,7 @@
       "symbol": "DIA",
       "name": "State Street SPDR Dow Jones Ind",
       "assetClass": "etf",
-      "price": 503.8,
+      "price": 498.8,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 7.249,
@@ -4004,8 +4010,8 @@
       "growth1Y": 5.36,
       "growth3Y": 2.13,
       "growth5Y": 30.0,
-      "perf1Y": 3.5,
-      "perf5Y": 38.46,
+      "perf1Y": 3.96,
+      "perf5Y": 38.67,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -4397,7 +4403,7 @@
       "symbol": "DIVO",
       "name": "Amplify CWP Enhanced Dividend I",
       "assetClass": "etf",
-      "price": 45.34,
+      "price": 44.77,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 2.04,
@@ -4405,8 +4411,8 @@
       "growth1Y": -28.8,
       "growth3Y": 6.1,
       "growth5Y": 30.0,
-      "perf1Y": -1.43,
-      "perf5Y": 19.17,
+      "perf1Y": -1.2,
+      "perf5Y": 18.72,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -4792,7 +4798,7 @@
       "symbol": "DUK",
       "name": "Duke Energy Corporation (Holdin",
       "assetClass": "stock",
-      "price": 128.91,
+      "price": 127.99,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.34,
@@ -4800,8 +4806,8 @@
       "growth1Y": 1.9,
       "growth3Y": 1.93,
       "growth5Y": null,
-      "perf1Y": 10.17,
-      "perf5Y": 23.2,
+      "perf1Y": 9.69,
+      "perf5Y": 22.89,
       "payoutRatio": 62.8,
       "payMonths": [
         3,
@@ -4939,7 +4945,7 @@
       "symbol": "ED",
       "name": "Consolidated Edison, Inc.",
       "assetClass": "stock",
-      "price": 117.88,
+      "price": 116.61,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.552,
@@ -4947,8 +4953,8 @@
       "growth1Y": 4.47,
       "growth3Y": 3.11,
       "growth5Y": null,
-      "perf1Y": 18.61,
-      "perf5Y": 38.27,
+      "perf1Y": 18.42,
+      "perf5Y": 38.16,
       "payoutRatio": 56.4,
       "payMonths": [
         3,
@@ -5086,7 +5092,7 @@
       "symbol": "ELV",
       "name": "Elevance Health, Inc.",
       "assetClass": "stock",
-      "price": 394.92,
+      "price": 392.07,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.88,
@@ -5094,8 +5100,8 @@
       "growth1Y": 0.58,
       "growth3Y": 5.14,
       "growth5Y": null,
-      "perf1Y": 11.51,
-      "perf5Y": -16.49,
+      "perf1Y": 13.36,
+      "perf5Y": -14.8,
       "payoutRatio": 29.2,
       "payMonths": [
         3,
@@ -5233,7 +5239,7 @@
       "symbol": "EQNR",
       "name": "Equinor ASA",
       "assetClass": "stock",
-      "price": 39.73,
+      "price": 39.31,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.56,
@@ -5241,8 +5247,8 @@
       "growth1Y": 5.48,
       "growth3Y": 5.48,
       "growth5Y": null,
-      "perf1Y": 70.14,
-      "perf5Y": 46.93,
+      "perf1Y": 70.3,
+      "perf5Y": 50.89,
       "payoutRatio": 31.5,
       "payMonths": [
         2,
@@ -5380,7 +5386,7 @@
       "symbol": "ET",
       "name": "Energy Transfer LP",
       "assetClass": "stock",
-      "price": 19.47,
+      "price": 19.52,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.372,
@@ -5388,8 +5394,8 @@
       "growth1Y": 3.04,
       "growth3Y": 3.14,
       "growth5Y": null,
-      "perf1Y": 20.49,
-      "perf5Y": 139.95,
+      "perf1Y": 19.67,
+      "perf5Y": 136.57,
       "payoutRatio": 89.1,
       "payMonths": [
         2,
@@ -5527,7 +5533,7 @@
       "symbol": "FDVV",
       "name": "Fidelity High Dividend ETF",
       "assetClass": "etf",
-      "price": 60.04,
+      "price": 59.43,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.321,
@@ -5535,8 +5541,8 @@
       "growth1Y": -19.25,
       "growth3Y": -6.03,
       "growth5Y": 30.0,
-      "perf1Y": 5.38,
-      "perf5Y": 49.19,
+      "perf1Y": 5.35,
+      "perf5Y": 48.98,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -5670,11 +5676,158 @@
         }
       ]
     },
+    "FXAIX": {
+      "symbol": "FXAIX",
+      "name": "Fidelity 500 Index Fund",
+      "assetClass": "etf",
+      "price": 254.57,
+      "frequency": "quarterly",
+      "paymentsPerYear": 4,
+      "annualRate": 2.917,
+      "ttmRate": 2.917,
+      "growth1Y": 10.16,
+      "growth3Y": 6.7,
+      "growth5Y": null,
+      "perf1Y": 7.06,
+      "perf5Y": 55.29,
+      "payoutRatio": null,
+      "payMonths": [
+        4,
+        7,
+        10,
+        12
+      ],
+      "payDay": 15,
+      "typicalExToPayLag": 5,
+      "declared": [],
+      "divHistory": [
+        {
+          "exDate": "2022-04-08",
+          "payDate": "2022-04-13",
+          "amount": 0.462,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-07-01",
+          "payDate": "2022-07-06",
+          "amount": 0.577,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-10-07",
+          "payDate": "2022-10-12",
+          "amount": 0.581,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-12-16",
+          "payDate": "2022-12-21",
+          "amount": 0.636,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-04-05",
+          "payDate": "2023-04-10",
+          "amount": 0.538,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-07-07",
+          "payDate": "2023-07-12",
+          "amount": 0.602,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-10-06",
+          "payDate": "2023-10-11",
+          "amount": 0.559,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-12-15",
+          "payDate": "2023-12-20",
+          "amount": 0.702,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-04-05",
+          "payDate": "2024-04-10",
+          "amount": 0.553,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-07-05",
+          "payDate": "2024-07-10",
+          "amount": 0.625,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-10-04",
+          "payDate": "2024-10-09",
+          "amount": 0.642,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-12-20",
+          "payDate": "2024-12-25",
+          "amount": 0.723,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-04-04",
+          "payDate": "2025-04-09",
+          "amount": 0.597,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-07-11",
+          "payDate": "2025-07-16",
+          "amount": 0.654,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-10-03",
+          "payDate": "2025-10-08",
+          "amount": 0.672,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-12-19",
+          "payDate": "2025-12-24",
+          "amount": 0.725,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-04-10",
+          "payDate": "2026-04-15",
+          "amount": 0.668,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-07-10",
+          "payDate": "2026-07-15",
+          "amount": 0.695,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-10-02",
+          "payDate": "2026-10-07",
+          "amount": 0.713,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-18",
+          "payDate": "2026-12-23",
+          "amount": 0.841,
+          "isSpecial": false
+        }
+      ]
+    },
     "FYEE": {
       "symbol": "FYEE",
       "name": "Fidelity Yield Enhanced Equity",
       "assetClass": "etf",
-      "price": 28.55,
+      "price": 28.37,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.727,
@@ -5682,7 +5835,7 @@
       "growth1Y": 34.27,
       "growth3Y": 34.27,
       "growth5Y": null,
-      "perf1Y": -1.11,
+      "perf1Y": -1.04,
       "perf5Y": null,
       "payoutRatio": null,
       "payMonths": [
@@ -5767,7 +5920,7 @@
       "symbol": "FZILX",
       "name": "Fidelity International Index Fu",
       "assetClass": "etf",
-      "price": 15.44,
+      "price": 15.38,
       "frequency": "semiannual",
       "paymentsPerYear": 2,
       "annualRate": 0.357,
@@ -5775,8 +5928,8 @@
       "growth1Y": -9.39,
       "growth3Y": 2.66,
       "growth5Y": 30.0,
-      "perf1Y": 4.6,
-      "perf5Y": 28.96,
+      "perf1Y": 4.68,
+      "perf5Y": 28.77,
       "payoutRatio": null,
       "payMonths": [
         12
@@ -5827,7 +5980,7 @@
       "symbol": "GDX",
       "name": "VanEck Gold Miners ETF",
       "assetClass": "etf",
-      "price": 75.25,
+      "price": 74.08,
       "frequency": "semiannual",
       "paymentsPerYear": 2,
       "annualRate": 0.808,
@@ -5835,8 +5988,8 @@
       "growth1Y": 27.65,
       "growth3Y": 17.35,
       "growth5Y": 8.6,
-      "perf1Y": -16.03,
-      "perf5Y": 141.22,
+      "perf1Y": -12.35,
+      "perf5Y": 134.94,
       "payoutRatio": null,
       "payMonths": [
         12
@@ -5887,7 +6040,7 @@
       "symbol": "GIS",
       "name": "General Mills, Inc.",
       "assetClass": "stock",
-      "price": 30.98,
+      "price": 30.18,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.44,
@@ -5895,8 +6048,8 @@
       "growth1Y": 0.83,
       "growth3Y": 2.59,
       "growth5Y": null,
-      "perf1Y": -33.35,
-      "perf5Y": -53.23,
+      "perf1Y": -33.97,
+      "perf5Y": -54.02,
       "payoutRatio": 59.4,
       "payMonths": [
         1,
@@ -6042,7 +6195,7 @@
       "symbol": "GOOGL",
       "name": "Alphabet Inc.",
       "assetClass": "stock",
-      "price": 285.55,
+      "price": 282.05,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 0.88,
@@ -6050,8 +6203,8 @@
       "growth1Y": 4.82,
       "growth3Y": 4.82,
       "growth5Y": null,
-      "perf1Y": -7.45,
-      "perf5Y": 98.47,
+      "perf1Y": -8.93,
+      "perf5Y": 97.13,
       "payoutRatio": 4.5,
       "payMonths": [
         3,
@@ -6135,7 +6288,7 @@
       "symbol": "HD",
       "name": "Home Depot, Inc. (The)",
       "assetClass": "stock",
-      "price": 330.36,
+      "price": 324.49,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 9.32,
@@ -6143,8 +6296,8 @@
       "growth1Y": 1.3,
       "growth3Y": 3.69,
       "growth5Y": null,
-      "perf1Y": -5.21,
-      "perf5Y": -19.12,
+      "perf1Y": -4.92,
+      "perf5Y": -20.4,
       "payoutRatio": 64.5,
       "payMonths": [
         3,
@@ -6282,7 +6435,7 @@
       "symbol": "HDV",
       "name": "iShares Core High Dividend ETF",
       "assetClass": "etf",
-      "price": 30.58,
+      "price": 30.28,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 0.9116,
@@ -6290,8 +6443,8 @@
       "growth1Y": 16.54,
       "growth3Y": 5.4,
       "growth5Y": null,
-      "perf1Y": 24.93,
-      "perf5Y": 51.07,
+      "perf1Y": 25.08,
+      "perf5Y": 51.4,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -6457,7 +6610,7 @@
       "symbol": "HON",
       "name": "Honeywell International Inc.",
       "assetClass": "stock",
-      "price": 236.18,
+      "price": 233.21,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.8,
@@ -6465,8 +6618,8 @@
       "growth1Y": -15.28,
       "growth3Y": -1.86,
       "growth5Y": null,
-      "perf1Y": 13.48,
-      "perf5Y": 14.74,
+      "perf1Y": 14.26,
+      "perf5Y": 14.59,
       "payoutRatio": 38.9,
       "payMonths": [
         3,
@@ -6600,11 +6753,65 @@
         }
       ]
     },
+    "HRAUX": {
+      "symbol": "HRAUX",
+      "name": "Carillon Eagle Mid Cap Growth F",
+      "assetClass": "etf",
+      "price": 61.78,
+      "frequency": "annual",
+      "paymentsPerYear": 1,
+      "annualRate": 9.98,
+      "ttmRate": 0.0,
+      "growth1Y": 0.0,
+      "growth3Y": 0.0,
+      "growth5Y": null,
+      "perf1Y": -15.61,
+      "perf5Y": -37.17,
+      "payoutRatio": null,
+      "payMonths": [
+        12
+      ],
+      "payDay": 31,
+      "typicalExToPayLag": 5,
+      "declared": [],
+      "divHistory": [
+        {
+          "exDate": "2021-12-20",
+          "payDate": "2021-12-25",
+          "amount": 9.754,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-12-19",
+          "payDate": "2022-12-24",
+          "amount": 0.928,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-12-19",
+          "payDate": "2023-12-24",
+          "amount": 9.126,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-12-30",
+          "payDate": "2025-01-04",
+          "amount": 10.13,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-12-26",
+          "payDate": "2025-12-31",
+          "amount": 9.98,
+          "isSpecial": false
+        }
+      ]
+    },
     "HSY": {
       "symbol": "HSY",
       "name": "The Hershey Company",
       "assetClass": "stock",
-      "price": 179.0,
+      "price": 175.74,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.808,
@@ -6612,8 +6819,8 @@
       "growth1Y": 5.99,
       "growth3Y": 9.23,
       "growth5Y": null,
-      "perf1Y": -2.14,
-      "perf5Y": -5.76,
+      "perf1Y": -0.98,
+      "perf5Y": -7.48,
       "payoutRatio": 64.8,
       "payMonths": [
         3,
@@ -6751,7 +6958,7 @@
       "symbol": "HTGC",
       "name": "Hercules Capital, Inc.",
       "assetClass": "stock",
-      "price": 16.13,
+      "price": 15.92,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.88,
@@ -6759,8 +6966,8 @@
       "growth1Y": 0.0,
       "growth3Y": -0.35,
       "growth5Y": null,
-      "perf1Y": -13.48,
-      "perf5Y": -2.3,
+      "perf1Y": -13.88,
+      "perf5Y": -2.77,
       "payoutRatio": 100.5,
       "payMonths": [
         3,
@@ -6898,7 +7105,7 @@
       "symbol": "IBM",
       "name": "International Business Machines",
       "assetClass": "stock",
-      "price": 284.51,
+      "price": 285.59,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.76,
@@ -6906,8 +7113,8 @@
       "growth1Y": 0.6,
       "growth3Y": 0.6,
       "growth5Y": null,
-      "perf1Y": -7.64,
-      "perf5Y": 110.43,
+      "perf1Y": -6.94,
+      "perf5Y": 112.86,
       "payoutRatio": 57.5,
       "payMonths": [
         3,
@@ -7045,7 +7252,7 @@
       "symbol": "INTC",
       "name": "Intel Corporation",
       "assetClass": "stock",
-      "price": 57.5,
+      "price": 56.57,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 0.5,
@@ -7053,8 +7260,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": 61.44,
-      "perf5Y": 12.95,
+      "perf1Y": 56.76,
+      "perf5Y": 11.65,
       "payoutRatio": 0.0,
       "payMonths": [
         3,
@@ -7138,16 +7345,16 @@
       "symbol": "JEPI",
       "name": "JPMorgan Equity Premium Income",
       "assetClass": "etf",
-      "price": 57.13,
+      "price": 56.71,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 4.602,
-      "ttmRate": 4.602,
-      "growth1Y": -1.86,
-      "growth3Y": -0.11,
+      "annualRate": 4.175,
+      "ttmRate": 4.175,
+      "growth1Y": -11.57,
+      "growth3Y": -3.3,
       "growth5Y": 30.0,
-      "perf1Y": -1.53,
-      "perf5Y": -9.42,
+      "perf1Y": -1.47,
+      "perf5Y": -9.59,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -7533,16 +7740,16 @@
       "symbol": "JEPQ",
       "name": "JPMorgan Nasdaq Equity Premium",
       "assetClass": "etf",
-      "price": 55.42,
+      "price": 55.15,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 7.037,
-      "ttmRate": 7.037,
-      "growth1Y": 17.22,
-      "growth3Y": 12.05,
+      "annualRate": 6.461,
+      "ttmRate": 6.461,
+      "growth1Y": 5.52,
+      "growth3Y": 8.91,
       "growth5Y": null,
-      "perf1Y": -6.34,
-      "perf5Y": 8.78,
+      "perf1Y": -6.32,
+      "perf5Y": 8.46,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -7898,7 +8105,7 @@
       "symbol": "JNJ",
       "name": "Johnson & Johnson",
       "assetClass": "stock",
-      "price": 259.8,
+      "price": 257.93,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.36,
@@ -7906,8 +8113,8 @@
       "growth1Y": 3.5,
       "growth3Y": 4.22,
       "growth5Y": null,
-      "perf1Y": 24.8,
-      "perf5Y": 50.39,
+      "perf1Y": 25.17,
+      "perf5Y": 51.87,
       "payoutRatio": 80.1,
       "payMonths": [
         3,
@@ -8045,7 +8252,7 @@
       "symbol": "JPM",
       "name": "JP Morgan Chase & Co.",
       "assetClass": "stock",
-      "price": 311.19,
+      "price": 308.22,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.6,
@@ -8053,8 +8260,8 @@
       "growth1Y": 10.81,
       "growth3Y": 14.94,
       "growth5Y": null,
-      "perf1Y": -5.03,
-      "perf5Y": 96.5,
+      "perf1Y": -3.88,
+      "perf5Y": 96.52,
       "payoutRatio": 25.8,
       "payMonths": [
         1,
@@ -8199,7 +8406,7 @@
       "symbol": "KMB",
       "name": "Kimberly-Clark Corporation",
       "assetClass": "stock",
-      "price": 101.47,
+      "price": 99.76,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.12,
@@ -8207,8 +8414,8 @@
       "growth1Y": 1.59,
       "growth3Y": 2.75,
       "growth5Y": null,
-      "perf1Y": 1.87,
-      "perf5Y": -27.3,
+      "perf1Y": 0.44,
+      "perf5Y": -29.0,
       "payoutRatio": 97.3,
       "payMonths": [
         1,
@@ -8347,7 +8554,7 @@
       "symbol": "KO",
       "name": "Coca-Cola Company (The)",
       "assetClass": "stock",
-      "price": 94.7,
+      "price": 94.11,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.12,
@@ -8355,8 +8562,8 @@
       "growth1Y": 3.92,
       "growth3Y": 4.83,
       "growth5Y": null,
-      "perf1Y": 35.77,
-      "perf5Y": 61.38,
+      "perf1Y": 34.98,
+      "perf5Y": 59.94,
       "payoutRatio": 62.0,
       "payMonths": [
         3,
@@ -8494,7 +8701,7 @@
       "symbol": "LMT",
       "name": "Lockheed Martin Corporation",
       "assetClass": "stock",
-      "price": 627.32,
+      "price": 634.31,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 14.4,
@@ -8502,8 +8709,8 @@
       "growth1Y": 4.49,
       "growth3Y": 4.71,
       "growth5Y": null,
-      "perf1Y": 29.1,
-      "perf5Y": 76.37,
+      "perf1Y": 28.32,
+      "perf5Y": 76.51,
       "payoutRatio": 49.0,
       "payMonths": [
         4,
@@ -8513,14 +8720,7 @@
       ],
       "payDay": 1,
       "typicalExToPayLag": 30,
-      "declared": [
-        {
-          "exDate": "2026-12-01",
-          "payDate": "2026-12-31",
-          "amount": 3.6,
-          "isSpecial": false
-        }
-      ],
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2022-02-28",
@@ -8635,6 +8835,12 @@
           "payDate": "2026-10-01",
           "amount": 3.45,
           "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-01",
+          "payDate": "2026-12-31",
+          "amount": 3.6,
+          "isSpecial": false
         }
       ]
     },
@@ -8642,7 +8848,7 @@
       "symbol": "LOW",
       "name": "Lowe's Companies, Inc.",
       "assetClass": "stock",
-      "price": 220.0,
+      "price": 215.55,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.0,
@@ -8650,8 +8856,8 @@
       "growth1Y": 4.26,
       "growth3Y": 4.45,
       "growth5Y": null,
-      "perf1Y": -10.13,
-      "perf5Y": -14.3,
+      "perf1Y": -9.77,
+      "perf5Y": -14.89,
       "payoutRatio": 41.1,
       "payMonths": [
         2,
@@ -8796,7 +9002,7 @@
       "symbol": "MAIN",
       "name": "Main Street Capital Corporation",
       "assetClass": "stock",
-      "price": 60.12,
+      "price": 59.76,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 3.6,
@@ -8804,8 +9010,8 @@
       "growth1Y": 2.84,
       "growth3Y": 5.59,
       "growth5Y": 30.0,
-      "perf1Y": -0.64,
-      "perf5Y": 35.35,
+      "perf1Y": 0.62,
+      "perf5Y": 34.02,
       "payoutRatio": 89.1,
       "payMonths": [
         1,
@@ -9324,7 +9530,7 @@
       "symbol": "MCD",
       "name": "McDonald's Corporation",
       "assetClass": "stock",
-      "price": 290.14,
+      "price": 288.72,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 7.72,
@@ -9332,8 +9538,8 @@
       "growth1Y": 4.74,
       "growth3Y": 6.43,
       "growth5Y": null,
-      "perf1Y": -7.36,
-      "perf5Y": 7.71,
+      "perf1Y": -5.96,
+      "perf5Y": 8.23,
       "payoutRatio": 58.9,
       "payMonths": [
         3,
@@ -9471,16 +9677,16 @@
       "symbol": "MDLZ",
       "name": "Mondelez International, Inc.",
       "assetClass": "stock",
-      "price": 64.4,
+      "price": 63.17,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.08,
-      "ttmRate": 2.02,
-      "growth1Y": 5.76,
-      "growth3Y": 7.63,
+      "ttmRate": 2.04,
+      "growth1Y": 5.15,
+      "growth3Y": 7.99,
       "growth5Y": 30.0,
-      "perf1Y": 17.72,
-      "perf5Y": -2.17,
+      "perf1Y": 17.01,
+      "perf5Y": -2.88,
       "payoutRatio": 63.7,
       "payMonths": [
         1,
@@ -9625,7 +9831,7 @@
       "symbol": "MMM",
       "name": "3M Company",
       "assetClass": "stock",
-      "price": 190.66,
+      "price": 188.44,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.12,
@@ -9633,8 +9839,8 @@
       "growth1Y": 6.85,
       "growth3Y": -14.64,
       "growth5Y": null,
-      "perf1Y": 16.81,
-      "perf5Y": 27.47,
+      "perf1Y": 17.9,
+      "perf5Y": 28.37,
       "payoutRatio": 45.8,
       "payMonths": [
         3,
@@ -9772,7 +9978,7 @@
       "symbol": "MO",
       "name": "Altria Group, Inc.",
       "assetClass": "stock",
-      "price": 77.78,
+      "price": 77.26,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.44,
@@ -9780,8 +9986,8 @@
       "growth1Y": 4.33,
       "growth3Y": 4.16,
       "growth5Y": 30.0,
-      "perf1Y": 34.65,
-      "perf5Y": 64.15,
+      "perf1Y": 34.99,
+      "perf5Y": 64.13,
       "payoutRatio": 88.4,
       "payMonths": [
         1,
@@ -9922,11 +10128,37 @@
         }
       ]
     },
+    "MP": {
+      "symbol": "MP",
+      "name": "MP Materials Corp.",
+      "assetClass": "stock",
+      "price": 42.05,
+      "frequency": "quarterly",
+      "paymentsPerYear": 4,
+      "annualRate": 0.0,
+      "ttmRate": 0.0,
+      "growth1Y": 0.0,
+      "growth3Y": 0.0,
+      "growth5Y": null,
+      "perf1Y": -17.64,
+      "perf5Y": -5.83,
+      "payoutRatio": 0.0,
+      "payMonths": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "payDay": 15,
+      "typicalExToPayLag": 14,
+      "declared": [],
+      "divHistory": []
+    },
     "MRK": {
       "symbol": "MRK",
       "name": "Merck & Company, Inc.",
       "assetClass": "stock",
-      "price": 138.08,
+      "price": 137.2,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.52,
@@ -9934,8 +10166,8 @@
       "growth1Y": 4.57,
       "growth3Y": 5.04,
       "growth5Y": null,
-      "perf1Y": 29.44,
-      "perf5Y": 79.18,
+      "perf1Y": 29.51,
+      "perf5Y": 80.17,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -10074,7 +10306,7 @@
       "symbol": "MSFT",
       "name": "Microsoft Corporation",
       "assetClass": "stock",
-      "price": 461.84,
+      "price": 462.17,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.92,
@@ -10082,8 +10314,8 @@
       "growth1Y": 9.12,
       "growth3Y": 9.97,
       "growth5Y": null,
-      "perf1Y": -4.92,
-      "perf5Y": 36.66,
+      "perf1Y": -5.19,
+      "perf5Y": 37.32,
       "payoutRatio": 19.0,
       "payMonths": [
         3,
@@ -10228,7 +10460,7 @@
       "symbol": "NEE",
       "name": "NextEra Energy, Inc.",
       "assetClass": "stock",
-      "price": 84.15,
+      "price": 83.12,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.492,
@@ -10236,8 +10468,8 @@
       "growth1Y": 9.88,
       "growth3Y": 10.01,
       "growth5Y": null,
-      "perf1Y": 4.64,
-      "perf5Y": -9.3,
+      "perf1Y": 4.83,
+      "perf5Y": -9.87,
       "payoutRatio": 43.9,
       "payMonths": [
         3,
@@ -10375,7 +10607,7 @@
       "symbol": "NOBL",
       "name": "ProShares S&P 500 Dividend Aris",
       "assetClass": "etf",
-      "price": 58.91,
+      "price": 58.29,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.273,
@@ -10383,8 +10615,8 @@
       "growth1Y": 14.43,
       "growth3Y": 8.49,
       "growth5Y": 30.0,
-      "perf1Y": 12.08,
-      "perf5Y": 20.29,
+      "perf1Y": 12.15,
+      "perf5Y": 20.0,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -10528,7 +10760,7 @@
       "symbol": "NVO",
       "name": "Novo Nordisk A/S",
       "assetClass": "stock",
-      "price": 40.31,
+      "price": 39.83,
       "frequency": "semiannual",
       "paymentsPerYear": 2,
       "annualRate": 1.158,
@@ -10536,8 +10768,8 @@
       "growth1Y": 10.16,
       "growth3Y": 21.39,
       "growth5Y": null,
-      "perf1Y": -22.61,
-      "perf5Y": -27.23,
+      "perf1Y": -21.68,
+      "perf5Y": -28.02,
       "payoutRatio": 45.4,
       "payMonths": [
         4,
@@ -10613,16 +10845,16 @@
       "symbol": "O",
       "name": "Realty Income Corporation",
       "assetClass": "stock",
-      "price": 59.71,
+      "price": 58.91,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 3.288,
-      "ttmRate": 3.254,
-      "growth1Y": 1.06,
-      "growth3Y": 2.05,
+      "ttmRate": 3.258,
+      "growth1Y": -6.65,
+      "growth3Y": 2.09,
       "growth5Y": 30.0,
-      "perf1Y": 6.02,
-      "perf5Y": -16.42,
+      "perf1Y": 5.1,
+      "perf5Y": -16.59,
       "payoutRatio": 222.3,
       "payMonths": [
         1,
@@ -11015,16 +11247,16 @@
       "symbol": "OBDC",
       "name": "Blue Owl Capital Corporation",
       "assetClass": "stock",
-      "price": 10.72,
+      "price": 10.46,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 0.04,
-      "ttmRate": 1.39,
-      "growth1Y": -10.9,
-      "growth3Y": -4.38,
-      "growth5Y": 30.0,
-      "perf1Y": -15.79,
-      "perf5Y": -24.03,
+      "ttmRate": 1.03,
+      "growth1Y": -33.97,
+      "growth3Y": -13.47,
+      "growth5Y": 27.14,
+      "perf1Y": -15.39,
+      "perf5Y": -24.29,
       "payoutRatio": 202.9,
       "payMonths": [
         1,
@@ -11255,7 +11487,7 @@
       "symbol": "PAPI",
       "name": "Parametric Equity Premium Incom",
       "assetClass": "etf",
-      "price": 27.24,
+      "price": 26.99,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 1.906,
@@ -11263,7 +11495,7 @@
       "growth1Y": -2.56,
       "growth3Y": 30.0,
       "growth5Y": null,
-      "perf1Y": 4.38,
+      "perf1Y": 4.66,
       "perf5Y": null,
       "payoutRatio": null,
       "payMonths": [
@@ -11512,7 +11744,7 @@
       "symbol": "PAYX",
       "name": "Paychex, Inc.",
       "assetClass": "stock",
-      "price": 114.23,
+      "price": 114.3,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.76,
@@ -11520,8 +11752,8 @@
       "growth1Y": 10.19,
       "growth3Y": 10.36,
       "growth5Y": null,
-      "perf1Y": -0.24,
-      "perf5Y": -16.51,
+      "perf1Y": 0.2,
+      "perf5Y": -16.32,
       "payoutRatio": 91.9,
       "payMonths": [
         2,
@@ -11659,7 +11891,7 @@
       "symbol": "PEP",
       "name": "Pepsico, Inc.",
       "assetClass": "stock",
-      "price": 141.85,
+      "price": 138.78,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.92,
@@ -11667,8 +11899,8 @@
       "growth1Y": 4.25,
       "growth3Y": 5.84,
       "growth5Y": null,
-      "perf1Y": -1.7,
-      "perf5Y": -18.14,
+      "perf1Y": -1.66,
+      "perf5Y": -18.34,
       "payoutRatio": 73.0,
       "payMonths": [
         1,
@@ -11807,7 +12039,7 @@
       "symbol": "PFE",
       "name": "Pfizer, Inc.",
       "assetClass": "stock",
-      "price": 26.67,
+      "price": 26.55,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.72,
@@ -11815,8 +12047,8 @@
       "growth1Y": 0.0,
       "growth3Y": 1.6,
       "growth5Y": null,
-      "perf1Y": 6.5,
-      "perf5Y": -54.25,
+      "perf1Y": 6.68,
+      "perf5Y": -54.83,
       "payoutRatio": 245.7,
       "payMonths": [
         3,
@@ -11961,7 +12193,7 @@
       "symbol": "PG",
       "name": "Procter & Gamble Company (The)",
       "assetClass": "stock",
-      "price": 175.31,
+      "price": 173.85,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.356,
@@ -11969,8 +12201,8 @@
       "growth1Y": 3.49,
       "growth3Y": 4.99,
       "growth5Y": null,
-      "perf1Y": 21.15,
-      "perf5Y": 7.73,
+      "perf1Y": 21.26,
+      "perf5Y": 7.17,
       "payoutRatio": 64.6,
       "payMonths": [
         2,
@@ -12108,7 +12340,7 @@
       "symbol": "PINE",
       "name": "Alpine Income Property Trust, I",
       "assetClass": "stock",
-      "price": 16.87,
+      "price": 16.66,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.28,
@@ -12116,8 +12348,8 @@
       "growth1Y": 8.77,
       "growth3Y": 4.07,
       "growth5Y": null,
-      "perf1Y": 1.76,
-      "perf5Y": -18.22,
+      "perf1Y": 1.87,
+      "perf5Y": -15.82,
       "payoutRatio": 245.9,
       "payMonths": [
         1,
@@ -12128,14 +12360,7 @@
       ],
       "payDay": 2,
       "typicalExToPayLag": 21,
-      "declared": [
-        {
-          "exDate": "2026-12-10",
-          "payDate": "2026-12-31",
-          "amount": 0.32,
-          "isSpecial": false
-        }
-      ],
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2022-03-09",
@@ -12250,6 +12475,12 @@
           "payDate": "2026-10-01",
           "amount": 0.32,
           "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-10",
+          "payDate": "2026-12-31",
+          "amount": 0.32,
+          "isSpecial": false
         }
       ]
     },
@@ -12257,7 +12488,7 @@
       "symbol": "PLD",
       "name": "Prologis, Inc.",
       "assetClass": "stock",
-      "price": 131.64,
+      "price": 129.58,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.28,
@@ -12265,8 +12496,8 @@
       "growth1Y": 5.94,
       "growth3Y": 7.14,
       "growth5Y": null,
-      "perf1Y": 3.5,
-      "perf5Y": -20.69,
+      "perf1Y": 2.46,
+      "perf5Y": -21.81,
       "payoutRatio": 93.0,
       "payMonths": [
         4,
@@ -12276,14 +12507,7 @@
       ],
       "payDay": 1,
       "typicalExToPayLag": 15,
-      "declared": [
-        {
-          "exDate": "2026-12-16",
-          "payDate": "2026-12-31",
-          "amount": 1.07,
-          "isSpecial": false
-        }
-      ],
+      "declared": [],
       "divHistory": [
         {
           "exDate": "2022-03-17",
@@ -12398,6 +12622,12 @@
           "payDate": "2026-10-01",
           "amount": 1.07,
           "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-16",
+          "payDate": "2026-12-31",
+          "amount": 1.07,
+          "isSpecial": false
         }
       ]
     },
@@ -12405,7 +12635,7 @@
       "symbol": "PM",
       "name": "Philip Morris International Inc",
       "assetClass": "stock",
-      "price": 185.67,
+      "price": 184.48,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.4,
@@ -12413,8 +12643,8 @@
       "growth1Y": 8.87,
       "growth3Y": 6.1,
       "growth5Y": 30.0,
-      "perf1Y": 15.31,
-      "perf5Y": 97.01,
+      "perf1Y": 14.65,
+      "perf5Y": 95.44,
       "payoutRatio": 87.7,
       "payMonths": [
         1,
@@ -12559,7 +12789,7 @@
       "symbol": "PNC",
       "name": "PNC Financial Services Group, I",
       "assetClass": "stock",
-      "price": 203.3,
+      "price": 200.42,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 8.0,
@@ -12567,8 +12797,8 @@
       "growth1Y": 12.12,
       "growth3Y": 6.65,
       "growth5Y": null,
-      "perf1Y": -5.03,
-      "perf5Y": 1.06,
+      "perf1Y": -4.09,
+      "perf5Y": 1.39,
       "payoutRatio": 37.8,
       "payMonths": [
         2,
@@ -12706,7 +12936,7 @@
       "symbol": "PRU",
       "name": "Prudential Financial, Inc.",
       "assetClass": "stock",
-      "price": 112.09,
+      "price": 111.02,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.6,
@@ -12714,8 +12944,8 @@
       "growth1Y": 3.7,
       "growth3Y": 3.85,
       "growth5Y": null,
-      "perf1Y": -1.76,
-      "perf5Y": 3.07,
+      "perf1Y": -1.09,
+      "perf5Y": 3.56,
       "payoutRatio": 50.5,
       "payMonths": [
         3,
@@ -12853,7 +13083,7 @@
       "symbol": "PSA",
       "name": "Public Storage",
       "assetClass": "stock",
-      "price": 325.34,
+      "price": 321.7,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 12.0,
@@ -12861,8 +13091,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": 24.93,
-      "perf5Y": -12.57,
+      "perf1Y": 25.46,
+      "perf5Y": -13.14,
       "payoutRatio": 126.2,
       "payMonths": [
         1,
@@ -13007,7 +13237,7 @@
       "symbol": "QQQ",
       "name": "Invesco QQQ Trust, Series 1",
       "assetClass": "etf",
-      "price": 674.72,
+      "price": 669.63,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.478,
@@ -13015,8 +13245,8 @@
       "growth1Y": 24.44,
       "growth3Y": 11.1,
       "growth5Y": 30.0,
-      "perf1Y": 8.78,
-      "perf5Y": 69.52,
+      "perf1Y": 8.67,
+      "perf5Y": 69.59,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -13162,11 +13392,96 @@
         }
       ]
     },
+    "RERGX": {
+      "symbol": "RERGX",
+      "name": "EuroPacific Growth Fund Cl R-6",
+      "assetClass": "etf",
+      "price": 53.19,
+      "frequency": "quarterly",
+      "paymentsPerYear": 4,
+      "annualRate": 8.133,
+      "ttmRate": 8.133,
+      "growth1Y": -3.77,
+      "growth3Y": 30.0,
+      "growth5Y": null,
+      "perf1Y": -11.85,
+      "perf5Y": -17.4,
+      "payoutRatio": null,
+      "payMonths": [
+        6,
+        12
+      ],
+      "payDay": 22,
+      "typicalExToPayLag": 5,
+      "declared": [],
+      "divHistory": [
+        {
+          "exDate": "2022-06-13",
+          "payDate": "2022-06-18",
+          "amount": 0.268,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-12-15",
+          "payDate": "2022-12-20",
+          "amount": 0.723,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-06-12",
+          "payDate": "2023-06-17",
+          "amount": 0.205,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-12-14",
+          "payDate": "2023-12-19",
+          "amount": 1.953,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-06-10",
+          "payDate": "2024-06-15",
+          "amount": 1.393,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-12-19",
+          "payDate": "2024-12-24",
+          "amount": 2.409,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-06-09",
+          "payDate": "2025-06-14",
+          "amount": 1.664,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-12-18",
+          "payDate": "2025-12-23",
+          "amount": 6.788,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-06-15",
+          "payDate": "2026-06-20",
+          "amount": 3.717,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-17",
+          "payDate": "2026-12-22",
+          "amount": 4.416,
+          "isSpecial": false
+        }
+      ]
+    },
     "RSPA": {
       "symbol": "RSPA",
       "name": "Invesco S&P 500 Equal Weight In",
       "assetClass": "etf",
-      "price": 52.5,
+      "price": 52.12,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 4.883,
@@ -13174,7 +13489,7 @@
       "growth1Y": 4.79,
       "growth3Y": 4.79,
       "growth5Y": null,
-      "perf1Y": 2.33,
+      "perf1Y": 2.24,
       "perf5Y": null,
       "payoutRatio": null,
       "payMonths": [
@@ -13375,7 +13690,7 @@
       "symbol": "RTX",
       "name": "RTX Corporation",
       "assetClass": "stock",
-      "price": 208.96,
+      "price": 209.3,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.92,
@@ -13383,8 +13698,8 @@
       "growth1Y": 7.49,
       "growth3Y": 7.35,
       "growth5Y": null,
-      "perf1Y": 13.54,
-      "perf5Y": 145.05,
+      "perf1Y": 13.31,
+      "perf5Y": 142.81,
       "payoutRatio": 45.9,
       "payMonths": [
         3,
@@ -13518,11 +13833,158 @@
         }
       ]
     },
+    "RWIGX": {
+      "symbol": "RWIGX",
+      "name": "Capital World Growth and Income",
+      "assetClass": "etf",
+      "price": 65.72,
+      "frequency": "quarterly",
+      "paymentsPerYear": 4,
+      "annualRate": 10.418,
+      "ttmRate": 10.418,
+      "growth1Y": 34.24,
+      "growth3Y": 30.0,
+      "growth5Y": null,
+      "perf1Y": -7.84,
+      "perf5Y": 4.02,
+      "payoutRatio": null,
+      "payMonths": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "payDay": 20,
+      "typicalExToPayLag": 5,
+      "declared": [],
+      "divHistory": [
+        {
+          "exDate": "2022-03-14",
+          "payDate": "2022-03-19",
+          "amount": 0.249,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-06-13",
+          "payDate": "2022-06-18",
+          "amount": 0.395,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-09-12",
+          "payDate": "2022-09-17",
+          "amount": 0.242,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-12-13",
+          "payDate": "2022-12-18",
+          "amount": 0.375,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-03-13",
+          "payDate": "2023-03-18",
+          "amount": 0.246,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-06-12",
+          "payDate": "2023-06-17",
+          "amount": 0.396,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-09-11",
+          "payDate": "2023-09-16",
+          "amount": 0.251,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-12-12",
+          "payDate": "2023-12-17",
+          "amount": 1.354,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-03-11",
+          "payDate": "2024-03-16",
+          "amount": 0.252,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-06-10",
+          "payDate": "2024-06-15",
+          "amount": 0.402,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-09-16",
+          "payDate": "2024-09-21",
+          "amount": 0.254,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-12-17",
+          "payDate": "2024-12-22",
+          "amount": 4.317,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-03-10",
+          "payDate": "2025-03-15",
+          "amount": 0.253,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-06-09",
+          "payDate": "2025-06-14",
+          "amount": 0.402,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-09-15",
+          "payDate": "2025-09-20",
+          "amount": 0.257,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-12-16",
+          "payDate": "2025-12-21",
+          "amount": 6.849,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-03-16",
+          "payDate": "2026-03-21",
+          "amount": 0.26,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-06-15",
+          "payDate": "2026-06-20",
+          "amount": 0.407,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-09-14",
+          "payDate": "2026-09-19",
+          "amount": 0.264,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-15",
+          "payDate": "2026-12-20",
+          "amount": 9.487,
+          "isSpecial": false
+        }
+      ]
+    },
     "SBUX": {
       "symbol": "SBUX",
       "name": "Starbucks Corporation",
       "assetClass": "stock",
-      "price": 107.82,
+      "price": 107.37,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.52,
@@ -13530,8 +13992,8 @@
       "growth1Y": 1.63,
       "growth3Y": 4.85,
       "growth5Y": null,
-      "perf1Y": 26.81,
-      "perf5Y": -7.18,
+      "perf1Y": 26.0,
+      "perf5Y": -7.82,
       "payoutRatio": 112.2,
       "payMonths": [
         2,
@@ -13669,7 +14131,7 @@
       "symbol": "SCCO",
       "name": "Southern Copper Corporation",
       "assetClass": "stock",
-      "price": 140.91,
+      "price": 139.6,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.305,
@@ -13677,8 +14139,8 @@
       "growth1Y": 3.06,
       "growth3Y": -6.7,
       "growth5Y": null,
-      "perf1Y": -0.62,
-      "perf5Y": 152.05,
+      "perf1Y": 0.92,
+      "perf5Y": 146.78,
       "payoutRatio": 52.3,
       "payMonths": [
         2,
@@ -13803,7 +14265,7 @@
       "symbol": "SCHD",
       "name": "Schwab US Dividend Equity ETF",
       "assetClass": "etf",
-      "price": 34.97,
+      "price": 34.71,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.057,
@@ -13811,8 +14273,8 @@
       "growth1Y": 0.96,
       "growth3Y": 6.05,
       "growth5Y": null,
-      "perf1Y": 26.37,
-      "perf5Y": 29.84,
+      "perf1Y": 26.61,
+      "perf5Y": 29.79,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -13950,7 +14412,7 @@
       "symbol": "SCHW",
       "name": "Charles Schwab Corporation (The",
       "assetClass": "stock",
-      "price": 94.92,
+      "price": 93.47,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.28,
@@ -13958,8 +14420,8 @@
       "growth1Y": 18.52,
       "growth3Y": 8.58,
       "growth5Y": null,
-      "perf1Y": -6.57,
-      "perf5Y": 12.69,
+      "perf1Y": -6.31,
+      "perf5Y": 12.87,
       "payoutRatio": 21.0,
       "payMonths": [
         2,
@@ -14097,7 +14559,7 @@
       "symbol": "SCHY",
       "name": "Schwab International Dividend E",
       "assetClass": "etf",
-      "price": 32.3,
+      "price": 32.13,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.196,
@@ -14105,8 +14567,8 @@
       "growth1Y": 12.94,
       "growth3Y": 6.97,
       "growth5Y": 30.0,
-      "perf1Y": 8.18,
-      "perf5Y": 26.4,
+      "perf1Y": 8.28,
+      "perf5Y": 25.88,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -14226,16 +14688,16 @@
       "symbol": "SGOV",
       "name": "iShares 0-3 Month Treasury Bond",
       "assetClass": "etf",
-      "price": 100.39,
+      "price": 100.4,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 3.669,
       "ttmRate": 3.669,
       "growth1Y": -10.84,
       "growth3Y": -9.1,
-      "growth5Y": 30.0,
+      "growth5Y": null,
       "perf1Y": 0.03,
-      "perf5Y": 0.35,
+      "perf5Y": 0.36,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -14255,12 +14717,6 @@
       "typicalExToPayLag": 5,
       "declared": [],
       "divHistory": [
-        {
-          "exDate": "2021-12-16",
-          "payDate": "2021-12-21",
-          "amount": 0.005,
-          "isSpecial": false
-        },
         {
           "exDate": "2022-02-01",
           "payDate": "2022-02-06",
@@ -14627,7 +15083,7 @@
       "symbol": "SLVP",
       "name": "iShares MSCI Global Silver and",
       "assetClass": "etf",
-      "price": 26.47,
+      "price": 25.92,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 0.179,
@@ -14635,8 +15091,8 @@
       "growth1Y": -50.0,
       "growth3Y": 26.23,
       "growth5Y": null,
-      "perf1Y": -25.28,
-      "perf5Y": 111.54,
+      "perf1Y": -22.85,
+      "perf5Y": 105.19,
       "payoutRatio": null,
       "payMonths": [
         6,
@@ -14712,7 +15168,7 @@
       "symbol": "SO",
       "name": "Southern Company (The)",
       "assetClass": "stock",
-      "price": 94.09,
+      "price": 93.27,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.04,
@@ -14720,8 +15176,8 @@
       "growth1Y": 2.72,
       "growth3Y": 2.8,
       "growth5Y": null,
-      "perf1Y": 8.33,
-      "perf5Y": 38.14,
+      "perf1Y": 7.48,
+      "perf5Y": 37.2,
       "payoutRatio": 68.5,
       "payMonths": [
         3,
@@ -14855,11 +15311,37 @@
         }
       ]
     },
+    "SOFI": {
+      "symbol": "SOFI",
+      "name": "SoFi Technologies, Inc.",
+      "assetClass": "stock",
+      "price": 12.7,
+      "frequency": "quarterly",
+      "paymentsPerYear": 4,
+      "annualRate": 0.0,
+      "ttmRate": 0.0,
+      "growth1Y": 0.0,
+      "growth3Y": 0.0,
+      "growth5Y": null,
+      "perf1Y": -52.35,
+      "perf5Y": -19.17,
+      "payoutRatio": 0.0,
+      "payMonths": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "payDay": 15,
+      "typicalExToPayLag": 14,
+      "declared": [],
+      "divHistory": []
+    },
     "SPHD": {
       "symbol": "SPHD",
       "name": "Invesco S&P 500 High Dividend L",
       "assetClass": "etf",
-      "price": 51.64,
+      "price": 51.0,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 2.461,
@@ -14867,8 +15349,8 @@
       "growth1Y": 27.32,
       "growth3Y": 8.99,
       "growth5Y": 30.0,
-      "perf1Y": 7.28,
-      "perf5Y": 14.43,
+      "perf1Y": 7.05,
+      "perf5Y": 14.05,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -15260,7 +15742,7 @@
       "symbol": "SPY",
       "name": "State Street SPDR S&P 500 ETF T",
       "assetClass": "etf",
-      "price": 736.27,
+      "price": 729.61,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 7.927,
@@ -15268,8 +15750,8 @@
       "growth1Y": 8.87,
       "growth3Y": 6.12,
       "growth5Y": 30.0,
-      "perf1Y": 6.99,
-      "perf5Y": 55.11,
+      "perf1Y": 7.04,
+      "perf5Y": 55.02,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -15413,7 +15895,7 @@
       "symbol": "SPYD",
       "name": "State Street SPDR Portfolio S&P",
       "assetClass": "etf",
-      "price": 47.92,
+      "price": 47.26,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.166,
@@ -15421,8 +15903,8 @@
       "growth1Y": 10.68,
       "growth3Y": 5.84,
       "growth5Y": 30.0,
-      "perf1Y": 10.3,
-      "perf5Y": 14.24,
+      "perf1Y": 10.19,
+      "perf5Y": 13.96,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -15566,7 +16048,7 @@
       "symbol": "SPYI",
       "name": "NEOS S&P 500 High Income ETF",
       "assetClass": "etf",
-      "price": 50.9,
+      "price": 50.52,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 5.785,
@@ -15574,8 +16056,8 @@
       "growth1Y": -5.89,
       "growth3Y": 2.88,
       "growth5Y": null,
-      "perf1Y": -3.66,
-      "perf5Y": 3.94,
+      "perf1Y": -3.73,
+      "perf5Y": 3.61,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -15901,16 +16383,16 @@
       "symbol": "STAG",
       "name": "Stag Industrial, Inc.",
       "assetClass": "stock",
-      "price": 37.62,
+      "price": 36.99,
       "frequency": "annual",
       "paymentsPerYear": 1,
       "annualRate": 0.124,
-      "ttmRate": 0.124,
-      "growth1Y": -50.0,
-      "growth3Y": -30.0,
-      "growth5Y": 0.49,
-      "perf1Y": 1.91,
-      "perf5Y": -20.07,
+      "ttmRate": 0.0,
+      "growth1Y": 0.0,
+      "growth3Y": 0.0,
+      "growth5Y": null,
+      "perf1Y": 1.32,
+      "perf5Y": -21.56,
       "payoutRatio": 108.9,
       "payMonths": [
         1
@@ -16244,7 +16726,7 @@
       "symbol": "T",
       "name": "AT&T Inc.",
       "assetClass": "stock",
-      "price": 24.41,
+      "price": 24.21,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.112,
@@ -16252,8 +16734,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -0.69,
-      "perf5Y": 30.8,
+      "perf1Y": -1.45,
+      "perf5Y": 31.38,
       "payoutRatio": 59.4,
       "payMonths": [
         2,
@@ -16398,7 +16880,7 @@
       "symbol": "TGT",
       "name": "Target Corporation",
       "assetClass": "stock",
-      "price": 161.96,
+      "price": 158.41,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.64,
@@ -16406,8 +16888,8 @@
       "growth1Y": 1.77,
       "growth3Y": 1.8,
       "growth5Y": null,
-      "perf1Y": 62.9,
-      "perf5Y": -30.07,
+      "perf1Y": 65.1,
+      "perf5Y": -30.02,
       "payoutRatio": 42.6,
       "payMonths": [
         3,
@@ -16541,11 +17023,65 @@
         }
       ]
     },
+    "TRRMX": {
+      "symbol": "TRRMX",
+      "name": "T. Rowe Price 2050 Retirement F",
+      "assetClass": "etf",
+      "price": 21.49,
+      "frequency": "annual",
+      "paymentsPerYear": 1,
+      "annualRate": 0.859,
+      "ttmRate": 0.0,
+      "growth1Y": 0.0,
+      "growth3Y": 0.0,
+      "growth5Y": null,
+      "perf1Y": -0.55,
+      "perf5Y": 11.08,
+      "payoutRatio": null,
+      "payMonths": [
+        12
+      ],
+      "payDay": 24,
+      "typicalExToPayLag": 5,
+      "declared": [],
+      "divHistory": [
+        {
+          "exDate": "2021-12-21",
+          "payDate": "2021-12-26",
+          "amount": 1.347,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-12-21",
+          "payDate": "2022-12-26",
+          "amount": 1.142,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-12-21",
+          "payDate": "2023-12-26",
+          "amount": 0.752,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-12-20",
+          "payDate": "2024-12-25",
+          "amount": 0.356,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-12-19",
+          "payDate": "2025-12-24",
+          "amount": 0.859,
+          "isSpecial": false
+        }
+      ]
+    },
     "TXN": {
       "symbol": "TXN",
       "name": "Texas Instruments Incorporated",
       "assetClass": "stock",
-      "price": 292.01,
+      "price": 287.08,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 6.08,
@@ -16553,8 +17089,8 @@
       "growth1Y": 5.09,
       "growth3Y": 4.81,
       "growth5Y": null,
-      "perf1Y": 66.89,
-      "perf5Y": 55.85,
+      "perf1Y": 66.21,
+      "perf5Y": 54.94,
       "payoutRatio": 73.7,
       "payMonths": [
         2,
@@ -16692,7 +17228,7 @@
       "symbol": "UNH",
       "name": "UnitedHealth Group Incorporated",
       "assetClass": "stock",
-      "price": 353.85,
+      "price": 349.5,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 9.28,
@@ -16700,8 +17236,8 @@
       "growth1Y": 5.04,
       "growth3Y": 7.95,
       "growth5Y": null,
-      "perf1Y": 7.05,
-      "perf5Y": -29.58,
+      "perf1Y": 7.57,
+      "perf5Y": -29.53,
       "payoutRatio": 51.7,
       "payMonths": [
         3,
@@ -16839,7 +17375,7 @@
       "symbol": "UNP",
       "name": "Union Pacific Corporation",
       "assetClass": "stock",
-      "price": 293.47,
+      "price": 291.18,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 5.68,
@@ -16847,8 +17383,8 @@
       "growth1Y": 2.94,
       "growth3Y": 2.5,
       "growth5Y": 30.0,
-      "perf1Y": 25.48,
-      "perf5Y": 17.38,
+      "perf1Y": 25.13,
+      "perf5Y": 16.49,
       "payoutRatio": 43.4,
       "payMonths": [
         3,
@@ -16992,16 +17528,16 @@
       "symbol": "USB",
       "name": "U.S. Bancorp",
       "assetClass": "stock",
-      "price": 53.32,
+      "price": 52.61,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.16,
-      "ttmRate": 2.1,
-      "growth1Y": 3.96,
-      "growth3Y": 2.85,
+      "ttmRate": 2.12,
+      "growth1Y": 3.92,
+      "growth3Y": 3.18,
       "growth5Y": 30.0,
-      "perf1Y": -2.76,
-      "perf5Y": -4.77,
+      "perf1Y": -2.17,
+      "perf5Y": -5.07,
       "payoutRatio": 40.9,
       "payMonths": [
         1,
@@ -17146,7 +17682,7 @@
       "symbol": "VBIL",
       "name": "Vanguard 0-3 Month Treasury Bil",
       "assetClass": "etf",
-      "price": 75.52,
+      "price": 75.54,
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 2.426,
@@ -17154,7 +17690,7 @@
       "growth1Y": 3.19,
       "growth3Y": 3.19,
       "growth5Y": null,
-      "perf1Y": 0.15,
+      "perf1Y": 0.16,
       "perf5Y": null,
       "payoutRatio": null,
       "payMonths": [
@@ -17307,7 +17843,7 @@
       "symbol": "VICI",
       "name": "VICI Properties Inc.",
       "assetClass": "stock",
-      "price": 24.08,
+      "price": 23.55,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.84,
@@ -17315,8 +17851,8 @@
       "growth1Y": 3.06,
       "growth3Y": 4.17,
       "growth5Y": 30.0,
-      "perf1Y": -13.79,
-      "perf5Y": -19.0,
+      "perf1Y": -14.91,
+      "perf5Y": -20.03,
       "payoutRatio": 83.8,
       "payMonths": [
         1,
@@ -17461,7 +17997,7 @@
       "symbol": "VIG",
       "name": "Vanguard Div Appreciation ETF",
       "assetClass": "etf",
-      "price": 245.28,
+      "price": 243.25,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.831,
@@ -17469,8 +18005,8 @@
       "growth1Y": 7.67,
       "growth3Y": 6.08,
       "growth5Y": 30.0,
-      "perf1Y": 10.27,
-      "perf5Y": 43.03,
+      "perf1Y": 10.55,
+      "perf5Y": 42.81,
       "payoutRatio": null,
       "payMonths": [
         4,
@@ -17610,11 +18146,158 @@
         }
       ]
     },
+    "VIMAX": {
+      "symbol": "VIMAX",
+      "name": "Vanguard Mid-Cap Index Fund Adm",
+      "assetClass": "etf",
+      "price": 398.36,
+      "frequency": "quarterly",
+      "paymentsPerYear": 4,
+      "annualRate": 3.98,
+      "ttmRate": 3.98,
+      "growth1Y": -26.84,
+      "growth3Y": -2.93,
+      "growth5Y": 28.59,
+      "perf1Y": 10.46,
+      "perf5Y": 27.27,
+      "payoutRatio": null,
+      "payMonths": [
+        4,
+        7,
+        10,
+        12
+      ],
+      "payDay": 2,
+      "typicalExToPayLag": 5,
+      "declared": [],
+      "divHistory": [
+        {
+          "exDate": "2021-12-23",
+          "payDate": "2021-12-28",
+          "amount": 1.132,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-03-22",
+          "payDate": "2022-03-27",
+          "amount": 0.922,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-06-22",
+          "payDate": "2022-06-27",
+          "amount": 0.724,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-09-22",
+          "payDate": "2022-09-27",
+          "amount": 0.99,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2022-12-21",
+          "payDate": "2022-12-26",
+          "amount": 1.382,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-03-22",
+          "payDate": "2023-03-27",
+          "amount": 0.935,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-06-22",
+          "payDate": "2023-06-27",
+          "amount": 1.001,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-09-20",
+          "payDate": "2023-09-25",
+          "amount": 0.957,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2023-12-20",
+          "payDate": "2023-12-25",
+          "amount": 1.459,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-03-21",
+          "payDate": "2024-03-26",
+          "amount": 1.199,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-06-27",
+          "payDate": "2024-07-02",
+          "amount": 1.143,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-09-26",
+          "payDate": "2024-10-01",
+          "amount": 1.166,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2024-12-23",
+          "payDate": "2024-12-28",
+          "amount": 1.345,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-03-27",
+          "payDate": "2025-04-01",
+          "amount": 1.437,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-06-30",
+          "payDate": "2025-07-05",
+          "amount": 1.318,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-09-29",
+          "payDate": "2025-10-04",
+          "amount": 1.272,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2025-12-22",
+          "payDate": "2025-12-27",
+          "amount": 1.413,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-03-27",
+          "payDate": "2026-04-01",
+          "amount": 1.318,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-06-26",
+          "payDate": "2026-07-01",
+          "amount": 1.246,
+          "isSpecial": false
+        },
+        {
+          "exDate": "2026-09-28",
+          "payDate": "2026-10-03",
+          "amount": 1.416,
+          "isSpecial": false
+        }
+      ]
+    },
     "VOO": {
       "symbol": "VOO",
       "name": "Vanguard S&P 500 ETF",
       "assetClass": "etf",
-      "price": 676.87,
+      "price": 670.86,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 7.701,
@@ -17622,8 +18305,8 @@
       "growth1Y": 8.96,
       "growth3Y": 6.6,
       "growth5Y": 30.0,
-      "perf1Y": 6.99,
-      "perf5Y": 55.15,
+      "perf1Y": 7.0,
+      "perf5Y": 55.04,
       "payoutRatio": null,
       "payMonths": [
         4,
@@ -17767,7 +18450,7 @@
       "symbol": "VTI",
       "name": "Vanguard Morningstar Total Stoc",
       "assetClass": "etf",
-      "price": 362.76,
+      "price": 359.52,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.123,
@@ -17775,8 +18458,8 @@
       "growth1Y": 9.77,
       "growth3Y": 6.5,
       "growth5Y": 30.0,
-      "perf1Y": 7.16,
-      "perf5Y": 50.28,
+      "perf1Y": 7.2,
+      "perf5Y": 50.25,
       "payoutRatio": null,
       "payMonths": [
         4,
@@ -17920,7 +18603,7 @@
       "symbol": "VYM",
       "name": "Vanguard High Dividend Yield ET",
       "assetClass": "etf",
-      "price": 161.46,
+      "price": 160.0,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.729,
@@ -17928,8 +18611,8 @@
       "growth1Y": -22.05,
       "growth3Y": -7.77,
       "growth5Y": 23.78,
-      "perf1Y": 11.31,
-      "perf5Y": 44.24,
+      "perf1Y": 11.58,
+      "perf5Y": 44.02,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -18067,7 +18750,7 @@
       "symbol": "VYMI",
       "name": "Vanguard International High Div",
       "assetClass": "etf",
-      "price": 97.19,
+      "price": 96.84,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.744,
@@ -18075,8 +18758,8 @@
       "growth1Y": 12.94,
       "growth3Y": 7.1,
       "growth5Y": 30.0,
-      "perf1Y": 7.64,
-      "perf5Y": 44.75,
+      "perf1Y": 7.8,
+      "perf5Y": 44.69,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -18220,7 +18903,7 @@
       "symbol": "VZ",
       "name": "Verizon Communications Inc.",
       "assetClass": "stock",
-      "price": 51.45,
+      "price": 51.23,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.832,
@@ -18228,8 +18911,8 @@
       "growth1Y": 3.3,
       "growth3Y": 2.36,
       "growth5Y": null,
-      "perf1Y": 26.8,
-      "perf5Y": -1.76,
+      "perf1Y": 27.1,
+      "perf5Y": -0.98,
       "payoutRatio": 71.8,
       "payMonths": [
         2,
@@ -18374,7 +19057,7 @@
       "symbol": "WEC",
       "name": "WEC Energy Group, Inc.",
       "assetClass": "stock",
-      "price": 117.61,
+      "price": 116.59,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.812,
@@ -18382,8 +19065,8 @@
       "growth1Y": 6.72,
       "growth3Y": 6.91,
       "growth5Y": null,
-      "perf1Y": 11.75,
-      "perf5Y": 21.4,
+      "perf1Y": 11.24,
+      "perf5Y": 21.16,
       "payoutRatio": 68.2,
       "payMonths": [
         3,
@@ -18528,7 +19211,7 @@
       "symbol": "WMT",
       "name": "Walmart Inc.",
       "assetClass": "stock",
-      "price": 124.61,
+      "price": 123.3,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 0.992,
@@ -18536,8 +19219,8 @@
       "growth1Y": 5.53,
       "growth3Y": 9.29,
       "growth5Y": null,
-      "perf1Y": 11.27,
-      "perf5Y": 160.52,
+      "perf1Y": 10.73,
+      "perf5Y": 158.37,
       "payoutRatio": 37.3,
       "payMonths": [
         1,
@@ -18676,7 +19359,7 @@
       "symbol": "XOM",
       "name": "ExxonMobil Holdings Corporation",
       "assetClass": "stock",
-      "price": 162.84,
+      "price": 161.81,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 4.28,
@@ -18684,8 +19367,8 @@
       "growth1Y": 4.0,
       "growth3Y": 4.17,
       "growth5Y": null,
-      "perf1Y": 35.5,
-      "perf5Y": 165.5,
+      "perf1Y": 35.1,
+      "perf5Y": 166.12,
       "payoutRatio": 42.4,
       "payMonths": [
         3,
