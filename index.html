@@ -652,8 +652,12 @@
             <datalist id="knownTickersList"></datalist>
           </div>
           <div>
-            <label id="lblTDate" class="block text-[11px] font-semibold text-slate-400 mb-1">Trade Date</label>
-            <input id="tDate" type="date" required class="w-full bg-[#0B1120] border border-[#1E293B] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+            <label id="lblTDate" for="btnTDatePicker" class="block text-[11px] font-semibold text-slate-400 mb-1">Trade Date</label>
+            <input id="tDate" type="hidden" />
+            <button id="btnTDatePicker" type="button" class="w-full bg-[#0B1120] border border-[#1E293B] hover:border-slate-500 rounded-xl px-3 py-2 text-xs text-white flex items-center justify-between gap-1.5 focus:outline-none focus:border-emerald-500 transition">
+              <span id="tDateDisplay" class="truncate font-medium">—</span>
+              <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+            </button>
           </div>
         </div>
 
@@ -947,6 +951,44 @@
             </div>
           </form>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOM DATE PICKER ==================== -->
+  <div id="datePickerModal" class="fixed inset-0 z-[60] hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#131C31] border border-[#1E293B] w-full max-w-xs rounded-t-3xl sm:rounded-3xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between gap-1.5">
+        <button id="btnDpPrev" type="button" class="w-9 h-9 rounded-xl bg-[#0B1120] border border-[#1E293B] hover:border-slate-500 flex items-center justify-center text-slate-200 text-base active:scale-95 transition">‹</button>
+        <div class="flex items-center gap-1.5 flex-1 justify-center">
+          <button id="btnDpMonth" type="button" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition"></button>
+          <button id="btnDpYear" type="button" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition"></button>
+        </div>
+        <button id="btnDpNext" type="button" class="w-9 h-9 rounded-xl bg-[#0B1120] border border-[#1E293B] hover:border-slate-500 flex items-center justify-center text-slate-200 text-base active:scale-95 transition">›</button>
+      </div>
+
+      <!-- Day Grid View -->
+      <div id="dpDayView" class="space-y-1.5">
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-slate-500">
+          <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+        </div>
+        <div id="dpDayGrid" class="grid grid-cols-7 gap-1"></div>
+      </div>
+
+      <!-- Month Grid View -->
+      <div id="dpMonthView" class="hidden">
+        <div id="dpMonthGrid" class="grid grid-cols-3 gap-1.5"></div>
+      </div>
+
+      <!-- Year Grid View (Prior + Current + Forward) -->
+      <div id="dpYearView" class="hidden space-y-1.5">
+        <p id="dpYearRangeLabel" class="text-[10px] font-semibold text-slate-400 text-center"></p>
+        <div id="dpYearGrid" class="grid grid-cols-3 gap-1.5"></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-[#1E293B]">
+        <button id="btnDpToday" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition">Today</button>
+        <button id="btnDpCancel" type="button" class="px-3 py-1.5 rounded-xl bg-[#0B1120] border border-[#1E293B] text-slate-300 text-xs font-bold hover:border-slate-500 transition">Cancel</button>
       </div>
     </div>
   </div>
@@ -2995,8 +3037,110 @@
       window.__divpulseRerender = renderAll;
 
       // =======================================================================
-      // 10. MODALS: UNIFIED TRADE / DIVIDEND ENTRY & HOLDING DETAIL
+      // 10. MODALS: CUSTOM DATE PICKER, TRADE / DIVIDEND ENTRY & HOLDING DETAIL
       // =======================================================================
+      const dpState = {
+        view: 'day', // 'day' | 'month' | 'year'
+        viewYear: TODAY_YEAR,
+        viewMonth: TODAY_MONTH,
+        yearStart: TODAY_YEAR - 7,
+        selectedIso: TODAY_STR
+      };
+
+      function formatDisplayDate(iso) {
+        const clean = toIsoDate(iso || TODAY_STR);
+        const parts = clean.split('-');
+        const y = Number(parts[0]), m = Number(parts[1]), d = Number(parts[2]);
+        if (!y || !m || !d) return clean;
+        return MONTH_SHORT[m - 1] + ' ' + d + ', ' + y;
+      }
+
+      function setTradeDateValue(iso) {
+        const clean = toIsoDate(iso || TODAY_STR);
+        byId('tDate').value = clean;
+        const disp = byId('tDateDisplay');
+        if (disp) disp.textContent = formatDisplayDate(clean);
+      }
+
+      function openDatePicker() {
+        const cur = toIsoDate(byId('tDate').value || TODAY_STR);
+        const parts = cur.split('-').map(Number);
+        dpState.selectedIso = cur;
+        dpState.viewYear = parts[0] || TODAY_YEAR;
+        dpState.viewMonth = parts[1] || TODAY_MONTH;
+        dpState.yearStart = dpState.viewYear - 7; // 7 prior, current/selected, 4 forward
+        dpState.view = 'day';
+        renderDatePicker();
+        byId('datePickerModal').classList.remove('hidden');
+      }
+
+      function closeDatePicker() {
+        byId('datePickerModal').classList.add('hidden');
+      }
+
+      function renderDatePicker() {
+        const isDay = dpState.view === 'day';
+        const isMonth = dpState.view === 'month';
+        const isYear = dpState.view === 'year';
+
+        const btnM = byId('btnDpMonth');
+        const btnY = byId('btnDpYear');
+        btnM.textContent = MONTH_FULL[dpState.viewMonth - 1] + (isMonth ? ' ▴' : ' ▾');
+        btnY.textContent = String(dpState.viewYear) + (isYear ? ' ▴' : ' ▾');
+        btnM.className = 'px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition ' +
+          (isMonth ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-[#0B1120] border-[#1E293B] text-white hover:border-slate-500');
+        btnY.className = 'px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition ' +
+          (isYear ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-[#0B1120] border-[#1E293B] text-white hover:border-slate-500');
+
+        byId('dpDayView').classList.toggle('hidden', !isDay);
+        byId('dpMonthView').classList.toggle('hidden', !isMonth);
+        byId('dpYearView').classList.toggle('hidden', !isYear);
+
+        if (isDay) {
+          const y = dpState.viewYear, m = dpState.viewMonth;
+          const firstDow = new Date(y, m - 1, 1).getDay();
+          const totalDays = daysInMonth(y, m);
+          let html = '';
+          for (let b = 0; b < firstDow; b++) html += '<div class="h-9"></div>';
+          for (let day = 1; day <= totalDays; day++) {
+            const iso = makeIso(y, m, day);
+            const isSel = iso === dpState.selectedIso;
+            const isToday = iso === TODAY_STR;
+            let cls = 'h-9 rounded-xl border text-xs flex items-center justify-center transition ';
+            if (isSel) cls += 'bg-emerald-500 border-emerald-400 text-slate-950 font-extrabold';
+            else if (isToday) cls += 'bg-emerald-500/15 border-emerald-400/70 text-emerald-300 font-bold';
+            else cls += 'bg-[#0B1120] border-transparent text-slate-200 hover:border-slate-600 font-semibold';
+            html += '<button type="button" data-dpday="' + day + '" class="' + cls + '">' + day + '</button>';
+          }
+          byId('dpDayGrid').innerHTML = html;
+        } else if (isMonth) {
+          byId('dpMonthGrid').innerHTML = MONTH_SHORT.map((lbl, idx) => {
+            const mNum = idx + 1;
+            const isCur = mNum === dpState.viewMonth;
+            const isTodayM = dpState.viewYear === TODAY_YEAR && mNum === TODAY_MONTH;
+            let cls = 'py-2.5 rounded-xl border text-xs transition ';
+            if (isCur) cls += 'bg-emerald-500 border-emerald-400 text-slate-950 font-extrabold';
+            else if (isTodayM) cls += 'bg-emerald-500/15 border-emerald-400/70 text-emerald-300 font-bold';
+            else cls += 'bg-[#0B1120] border-[#1E293B] text-slate-200 hover:border-slate-500 font-semibold';
+            return '<button type="button" data-dpmonth="' + mNum + '" class="' + cls + '">' + lbl + '</button>';
+          }).join('');
+        } else if (isYear) {
+          const start = dpState.yearStart;
+          const end = start + 11;
+          byId('dpYearRangeLabel').textContent = start + ' – ' + end;
+          let html = '';
+          for (let yr = start; yr <= end; yr++) {
+            const isCur = yr === dpState.viewYear;
+            const isTodayY = yr === TODAY_YEAR;
+            let cls = 'py-2.5 rounded-xl border text-xs transition ';
+            if (isCur) cls += 'bg-emerald-500 border-emerald-400 text-slate-950 font-extrabold';
+            else if (isTodayY) cls += 'bg-emerald-500/15 border-emerald-400/70 text-emerald-300 font-bold';
+            else cls += 'bg-[#0B1120] border-[#1E293B] text-slate-200 hover:border-slate-500 font-semibold';
+            html += '<button type="button" data-dpyear="' + yr + '" class="' + cls + '">' + yr + '</button>';
+          }
+          byId('dpYearGrid').innerHTML = html;
+        }
+      }
       function recalcDripAmountFromQtyPrice() {
         if (state.tradeModalType !== 'dividend' || !byId('tDrip').checked) return;
         const sh = Number(byId('tShares').value) || 0;
@@ -3210,7 +3354,7 @@
         byId('tAccount').value = acc;
         byId('tAssetType').value = at;
         byId('tTicker').value = sym;
-        byId('tDate').value = src ? src.date : (o.date || TODAY_STR);
+        setTradeDateValue(src ? src.date : (o.date || TODAY_STR));
         byId('tNote').value = src ? (src.note || '') : (o.note || '');
 
         const mkt = sym ? getMarketRecord(sym) : null;
@@ -4206,6 +4350,69 @@
         // Trade Modal Events (with 5-second Undo Toast on Delete)
         document.querySelectorAll('.txtype-btn').forEach(b => b.addEventListener('click', () => setTradeTypeUI(b.dataset.txtype)));
         onById('btnCloseTradeModal', 'click', () => byId('tradeModal').classList.add('hidden'));
+
+        // Custom Date Picker Events
+        onById('btnTDatePicker', 'click', openDatePicker);
+        onById('btnDpCancel', 'click', closeDatePicker);
+        onById('datePickerModal', 'click', e => { if (e.target === byId('datePickerModal')) closeDatePicker(); });
+        onById('btnDpToday', 'click', () => { setTradeDateValue(TODAY_STR); closeDatePicker(); });
+        onById('btnDpMonth', 'click', () => {
+          dpState.view = dpState.view === 'month' ? 'day' : 'month';
+          renderDatePicker();
+        });
+        onById('btnDpYear', 'click', () => {
+          if (dpState.view === 'year') {
+            dpState.view = 'day';
+          } else {
+            dpState.yearStart = dpState.viewYear - 7;
+            dpState.view = 'year';
+          }
+          renderDatePicker();
+        });
+        onById('btnDpPrev', 'click', () => {
+          if (dpState.view === 'day') {
+            const d = new Date(dpState.viewYear, dpState.viewMonth - 2, 1);
+            dpState.viewYear = d.getFullYear();
+            dpState.viewMonth = d.getMonth() + 1;
+          } else if (dpState.view === 'month') {
+            dpState.viewYear -= 1;
+          } else {
+            dpState.yearStart -= 12;
+          }
+          renderDatePicker();
+        });
+        onById('btnDpNext', 'click', () => {
+          if (dpState.view === 'day') {
+            const d = new Date(dpState.viewYear, dpState.viewMonth, 1);
+            dpState.viewYear = d.getFullYear();
+            dpState.viewMonth = d.getMonth() + 1;
+          } else if (dpState.view === 'month') {
+            dpState.viewYear += 1;
+          } else {
+            dpState.yearStart += 12;
+          }
+          renderDatePicker();
+        });
+        onById('dpDayGrid', 'click', e => {
+          const btn = e.target.closest('[data-dpday]');
+          if (!btn) return;
+          setTradeDateValue(makeIso(dpState.viewYear, dpState.viewMonth, Number(btn.dataset.dpday)));
+          closeDatePicker();
+        });
+        onById('dpMonthGrid', 'click', e => {
+          const btn = e.target.closest('[data-dpmonth]');
+          if (!btn) return;
+          dpState.viewMonth = Number(btn.dataset.dpmonth);
+          dpState.view = 'day';
+          renderDatePicker();
+        });
+        onById('dpYearGrid', 'click', e => {
+          const btn = e.target.closest('[data-dpyear]');
+          if (!btn) return;
+          dpState.viewYear = Number(btn.dataset.dpyear);
+          dpState.view = 'day';
+          renderDatePicker();
+        });
         onById('btnSellMax', 'click', () => {
           const h = findHoldingByKey(makePosKey(byId('tAccount').value.trim(), byId('tTicker').value));
           if (h && h.shares > 0) {
