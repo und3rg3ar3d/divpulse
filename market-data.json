@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T02:24:41Z",
-  "asOfDate": "2027-01-01",
+  "generatedAt": "2027-01-02T02:25:24Z",
+  "asOfDate": "2027-01-02",
   "tickerCount": 117,
   "tickers": {
     "AAPL": {
@@ -16,8 +16,8 @@
       "growth1Y": 3.88,
       "growth3Y": 4.04,
       "growth5Y": null,
-      "perf1Y": 24.5,
-      "perf5Y": 86.79,
+      "perf1Y": 24.08,
+      "perf5Y": 85.34,
       "payoutRatio": 11.8,
       "payMonths": [
         2,
@@ -163,8 +163,8 @@
       "growth1Y": 5.49,
       "growth3Y": 5.34,
       "growth5Y": null,
-      "perf1Y": 27.1,
-      "perf5Y": 115.62,
+      "perf1Y": 27.26,
+      "perf5Y": 114.72,
       "payoutRatio": 117.3,
       "payMonths": [
         2,
@@ -317,8 +317,8 @@
       "growth1Y": 11.94,
       "growth3Y": 2.24,
       "growth5Y": null,
-      "perf1Y": -14.35,
-      "perf5Y": -43.21,
+      "perf1Y": -12.77,
+      "perf5Y": -42.53,
       "payoutRatio": 46.9,
       "payMonths": [
         4,
@@ -447,12 +447,12 @@
       "frequency": "monthly",
       "paymentsPerYear": 12,
       "annualRate": 3.252,
-      "ttmRate": 2.93,
-      "growth1Y": -4.9,
-      "growth3Y": 0.13,
+      "ttmRate": 3.201,
+      "growth1Y": 3.89,
+      "growth3Y": 3.12,
       "growth5Y": 30.0,
-      "perf1Y": -0.19,
-      "perf5Y": 2.73,
+      "perf1Y": -0.79,
+      "perf5Y": 0.97,
       "payoutRatio": 163.6,
       "payMonths": [
         1,
@@ -468,367 +468,374 @@
         11,
         12
       ],
-      "payDay": 14,
-      "typicalExToPayLag": 14,
-      "declared": [],
+      "payDay": 15,
+      "typicalExToPayLag": 15,
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-15",
+          "amount": 0.271,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-30",
-          "payDate": "2022-01-13",
+          "payDate": "2022-01-14",
           "amount": 0.227,
           "isSpecial": false
         },
         {
           "exDate": "2022-01-28",
-          "payDate": "2022-02-11",
+          "payDate": "2022-02-12",
           "amount": 0.227,
           "isSpecial": false
         },
         {
           "exDate": "2022-02-25",
-          "payDate": "2022-03-11",
+          "payDate": "2022-03-12",
           "amount": 0.227,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-30",
-          "payDate": "2022-04-13",
+          "payDate": "2022-04-14",
           "amount": 0.227,
           "isSpecial": false
         },
         {
           "exDate": "2022-04-28",
-          "payDate": "2022-05-12",
+          "payDate": "2022-05-13",
           "amount": 0.234,
           "isSpecial": false
         },
         {
           "exDate": "2022-05-27",
-          "payDate": "2022-06-10",
+          "payDate": "2022-06-11",
           "amount": 0.234,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-29",
-          "payDate": "2022-07-13",
+          "payDate": "2022-07-14",
           "amount": 0.234,
           "isSpecial": false
         },
         {
           "exDate": "2022-07-28",
-          "payDate": "2022-08-11",
+          "payDate": "2022-08-12",
           "amount": 0.234,
           "isSpecial": false
         },
         {
           "exDate": "2022-08-30",
-          "payDate": "2022-09-13",
+          "payDate": "2022-09-14",
           "amount": 0.234,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-29",
-          "payDate": "2022-10-13",
+          "payDate": "2022-10-14",
           "amount": 0.234,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-28",
-          "payDate": "2022-11-11",
+          "payDate": "2022-11-12",
           "amount": 0.24,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-29",
-          "payDate": "2022-12-13",
+          "payDate": "2022-12-14",
           "amount": 0.24,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-29",
-          "payDate": "2023-01-12",
+          "payDate": "2023-01-13",
           "amount": 0.24,
           "isSpecial": false
         },
         {
           "exDate": "2023-01-30",
-          "payDate": "2023-02-13",
+          "payDate": "2023-02-14",
           "amount": 0.24,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-27",
-          "payDate": "2023-03-13",
+          "payDate": "2023-03-14",
           "amount": 0.24,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-30",
-          "payDate": "2023-04-13",
+          "payDate": "2023-04-14",
           "amount": 0.24,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-27",
-          "payDate": "2023-05-11",
+          "payDate": "2023-05-12",
           "amount": 0.243,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-30",
-          "payDate": "2023-06-13",
+          "payDate": "2023-06-14",
           "amount": 0.243,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-29",
-          "payDate": "2023-07-13",
+          "payDate": "2023-07-14",
           "amount": 0.243,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-28",
-          "payDate": "2023-08-11",
+          "payDate": "2023-08-12",
           "amount": 0.243,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-30",
-          "payDate": "2023-09-13",
+          "payDate": "2023-09-14",
           "amount": 0.243,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-28",
-          "payDate": "2023-10-12",
+          "payDate": "2023-10-13",
           "amount": 0.243,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-30",
-          "payDate": "2023-11-13",
+          "payDate": "2023-11-14",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-29",
-          "payDate": "2023-12-13",
+          "payDate": "2023-12-14",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-28",
-          "payDate": "2024-01-11",
+          "payDate": "2024-01-12",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2024-01-30",
-          "payDate": "2024-02-13",
+          "payDate": "2024-02-14",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-28",
-          "payDate": "2024-03-13",
+          "payDate": "2024-03-14",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-27",
-          "payDate": "2024-04-10",
+          "payDate": "2024-04-11",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-29",
-          "payDate": "2024-05-13",
+          "payDate": "2024-05-14",
           "amount": 0.25,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-31",
-          "payDate": "2024-06-14",
+          "payDate": "2024-06-15",
           "amount": 0.25,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-07-13",
           "amount": 0.25,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-31",
-          "payDate": "2024-08-14",
+          "payDate": "2024-08-15",
           "amount": 0.25,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-30",
-          "payDate": "2024-09-13",
+          "payDate": "2024-09-14",
           "amount": 0.25,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-30",
-          "payDate": "2024-10-14",
+          "payDate": "2024-10-15",
           "amount": 0.25,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-31",
-          "payDate": "2024-11-14",
+          "payDate": "2024-11-15",
           "amount": 0.253,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-29",
-          "payDate": "2024-12-13",
+          "payDate": "2024-12-14",
           "amount": 0.253,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-31",
-          "payDate": "2025-01-14",
+          "payDate": "2025-01-15",
           "amount": 0.253,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-31",
-          "payDate": "2025-02-14",
+          "payDate": "2025-02-15",
           "amount": 0.253,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-28",
-          "payDate": "2025-03-14",
+          "payDate": "2025-03-15",
           "amount": 0.253,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-31",
-          "payDate": "2025-04-14",
+          "payDate": "2025-04-15",
           "amount": 0.253,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-30",
-          "payDate": "2025-05-14",
+          "payDate": "2025-05-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-30",
-          "payDate": "2025-06-13",
+          "payDate": "2025-06-14",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-07-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-31",
-          "payDate": "2025-08-14",
+          "payDate": "2025-08-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-29",
-          "payDate": "2025-09-12",
+          "payDate": "2025-09-13",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-30",
-          "payDate": "2025-10-14",
+          "payDate": "2025-10-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-31",
-          "payDate": "2025-11-14",
+          "payDate": "2025-11-15",
           "amount": 0.262,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-28",
-          "payDate": "2025-12-12",
+          "payDate": "2025-12-13",
           "amount": 0.262,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-31",
-          "payDate": "2026-01-14",
+          "payDate": "2026-01-15",
           "amount": 0.262,
           "isSpecial": false
         },
         {
           "exDate": "2026-01-30",
-          "payDate": "2026-02-13",
+          "payDate": "2026-02-14",
           "amount": 0.262,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-27",
-          "payDate": "2026-03-13",
+          "payDate": "2026-03-14",
           "amount": 0.262,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-31",
-          "payDate": "2026-04-14",
+          "payDate": "2026-04-15",
           "amount": 0.262,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-30",
-          "payDate": "2026-05-14",
+          "payDate": "2026-05-15",
           "amount": 0.267,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-29",
-          "payDate": "2026-06-12",
+          "payDate": "2026-06-13",
           "amount": 0.267,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-30",
-          "payDate": "2026-07-14",
+          "payDate": "2026-07-15",
           "amount": 0.267,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-31",
-          "payDate": "2026-08-14",
+          "payDate": "2026-08-15",
           "amount": 0.267,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-31",
-          "payDate": "2026-09-14",
+          "payDate": "2026-09-15",
           "amount": 0.267,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-30",
-          "payDate": "2026-10-14",
+          "payDate": "2026-10-15",
           "amount": 0.267,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-30",
-          "payDate": "2026-11-13",
+          "payDate": "2026-11-14",
           "amount": 0.271,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-30",
-          "payDate": "2026-12-14",
+          "payDate": "2026-12-15",
           "amount": 0.271,
           "isSpecial": false
         }
@@ -846,8 +853,8 @@
       "growth1Y": 2.14,
       "growth3Y": 4.27,
       "growth5Y": null,
-      "perf1Y": 7.65,
-      "perf5Y": 40.91,
+      "perf1Y": 7.34,
+      "perf5Y": 39.68,
       "payoutRatio": 62.1,
       "payMonths": [
         3,
@@ -993,8 +1000,8 @@
       "growth1Y": 15.17,
       "growth3Y": 18.89,
       "growth5Y": null,
-      "perf1Y": 11.99,
-      "perf5Y": 82.04,
+      "perf1Y": 11.38,
+      "perf5Y": 78.98,
       "payoutRatio": 15.7,
       "payMonths": [
         3,
@@ -1147,8 +1154,8 @@
       "growth1Y": 5.29,
       "growth3Y": 3.54,
       "growth5Y": 30.0,
-      "perf1Y": 11.34,
-      "perf5Y": -31.29,
+      "perf1Y": 11.55,
+      "perf5Y": -31.62,
       "payoutRatio": 99.6,
       "payMonths": [
         2,
@@ -1301,8 +1308,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -11.48,
-      "perf5Y": -14.52,
+      "perf1Y": -11.12,
+      "perf5Y": -14.42,
       "payoutRatio": 157.4,
       "payMonths": [
         3,
@@ -1448,8 +1455,8 @@
       "growth1Y": 10.33,
       "growth3Y": 11.91,
       "growth5Y": 30.0,
-      "perf1Y": 12.53,
-      "perf5Y": 493.51,
+      "perf1Y": 11.77,
+      "perf5Y": 483.2,
       "payoutRatio": 27.9,
       "payMonths": [
         1,
@@ -1598,12 +1605,12 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 3.8,
-      "ttmRate": 3.67,
-      "growth1Y": 16.14,
-      "growth3Y": 16.52,
+      "ttmRate": 2.85,
+      "growth1Y": -28.39,
+      "growth3Y": 7.1,
       "growth5Y": null,
-      "perf1Y": -19.26,
-      "perf5Y": 79.22,
+      "perf1Y": -19.24,
+      "perf5Y": 77.63,
       "payoutRatio": 15.3,
       "payMonths": [
         2,
@@ -1756,8 +1763,8 @@
       "growth1Y": 11.11,
       "growth3Y": 9.26,
       "growth5Y": null,
-      "perf1Y": -15.52,
-      "perf5Y": 1.13,
+      "perf1Y": -15.47,
+      "perf5Y": 0.67,
       "payoutRatio": 27.6,
       "payMonths": [
         3,
@@ -1903,8 +1910,8 @@
       "growth1Y": 9.98,
       "growth3Y": 4.65,
       "growth5Y": null,
-      "perf1Y": 3.57,
-      "perf5Y": 23.06,
+      "perf1Y": 3.2,
+      "perf5Y": 21.15,
       "payoutRatio": 51.0,
       "payMonths": [
         3,
@@ -2045,141 +2052,148 @@
       "price": 55.3,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 2.52,
-      "ttmRate": 2.52,
-      "growth1Y": 1.61,
-      "growth3Y": 3.39,
+      "annualRate": 2.54,
+      "ttmRate": 2.525,
+      "growth1Y": -18.81,
+      "growth3Y": 3.46,
       "growth5Y": null,
-      "perf1Y": 3.38,
-      "perf5Y": -9.44,
+      "perf1Y": 2.52,
+      "perf5Y": -10.63,
       "payoutRatio": 55.9,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        2,
+        5,
+        8,
+        11
       ],
-      "payDay": 16,
-      "typicalExToPayLag": 14,
-      "declared": [],
+      "payDay": 3,
+      "typicalExToPayLag": 32,
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-02-01",
+          "amount": 0.635,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2022-01-06",
-          "payDate": "2022-01-20",
+          "payDate": "2022-02-07",
           "amount": 0.54,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-31",
-          "payDate": "2022-04-14",
+          "payDate": "2022-05-02",
           "amount": 0.54,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-30",
-          "payDate": "2022-07-14",
+          "payDate": "2022-08-01",
           "amount": 0.54,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-06",
-          "payDate": "2022-10-20",
+          "payDate": "2022-11-07",
           "amount": 0.54,
           "isSpecial": false
         },
         {
           "exDate": "2023-01-05",
-          "payDate": "2023-01-19",
+          "payDate": "2023-02-06",
           "amount": 0.57,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-06",
-          "payDate": "2023-04-20",
+          "payDate": "2023-05-08",
           "amount": 0.57,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-06",
-          "payDate": "2023-07-20",
+          "payDate": "2023-08-07",
           "amount": 0.57,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-05",
-          "payDate": "2023-10-19",
+          "payDate": "2023-11-06",
           "amount": 0.57,
           "isSpecial": false
         },
         {
           "exDate": "2024-01-04",
-          "payDate": "2024-01-18",
+          "payDate": "2024-02-05",
           "amount": 0.6,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-04",
-          "payDate": "2024-04-18",
+          "payDate": "2024-05-06",
           "amount": 0.6,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-05",
-          "payDate": "2024-07-19",
+          "payDate": "2024-08-06",
           "amount": 0.6,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-04",
-          "payDate": "2024-10-18",
+          "payDate": "2024-11-05",
           "amount": 0.6,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-03",
-          "payDate": "2025-01-17",
+          "payDate": "2025-02-04",
           "amount": 0.62,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-04",
-          "payDate": "2025-04-18",
+          "payDate": "2025-05-06",
           "amount": 0.62,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-03",
-          "payDate": "2025-07-17",
+          "payDate": "2025-08-04",
           "amount": 0.62,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-03",
-          "payDate": "2025-10-17",
+          "payDate": "2025-11-04",
           "amount": 0.62,
           "isSpecial": false
         },
         {
           "exDate": "2026-01-02",
-          "payDate": "2026-01-16",
+          "payDate": "2026-02-03",
           "amount": 0.63,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-02",
-          "payDate": "2026-04-16",
+          "payDate": "2026-05-04",
           "amount": 0.63,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-02",
-          "payDate": "2026-07-16",
+          "payDate": "2026-08-03",
           "amount": 0.63,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-02",
-          "payDate": "2026-10-16",
+          "payDate": "2026-11-03",
           "amount": 0.63,
           "isSpecial": false
         }
@@ -2197,8 +2211,8 @@
       "growth1Y": 14.02,
       "growth3Y": 14.63,
       "growth5Y": null,
-      "perf1Y": 37.25,
-      "perf5Y": 290.71,
+      "perf1Y": 38.7,
+      "perf5Y": 288.58,
       "payoutRatio": 11.5,
       "payMonths": [
         2,
@@ -2351,8 +2365,8 @@
       "growth1Y": 7.53,
       "growth3Y": 7.89,
       "growth5Y": null,
-      "perf1Y": -0.57,
-      "perf5Y": 177.35,
+      "perf1Y": -0.9,
+      "perf5Y": 174.27,
       "payoutRatio": 24.2,
       "payMonths": [
         2,
@@ -2505,8 +2519,8 @@
       "growth1Y": 2.43,
       "growth3Y": 3.38,
       "growth5Y": null,
-      "perf1Y": 18.48,
-      "perf5Y": 11.36,
+      "perf1Y": 19.03,
+      "perf5Y": 11.2,
       "payoutRatio": 81.7,
       "payMonths": [
         2,
@@ -2659,8 +2673,8 @@
       "growth1Y": 8.49,
       "growth3Y": -4.09,
       "growth5Y": 30.0,
-      "perf1Y": 47.07,
-      "perf5Y": 87.6,
+      "perf1Y": 48.94,
+      "perf5Y": 88.99,
       "payoutRatio": 35.4,
       "payMonths": [
         3,
@@ -2854,8 +2868,8 @@
       "growth1Y": 12.85,
       "growth3Y": 12.97,
       "growth5Y": null,
-      "perf1Y": 21.74,
-      "perf5Y": 85.96,
+      "perf1Y": 21.92,
+      "perf5Y": 85.52,
       "payoutRatio": 26.0,
       "payMonths": [
         2,
@@ -3009,12 +3023,12 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 1.68,
-      "ttmRate": 1.67,
-      "growth1Y": 2.45,
-      "growth3Y": 2.52,
+      "ttmRate": 1.26,
+      "growth1Y": -38.24,
+      "growth3Y": -13.4,
       "growth5Y": null,
-      "perf1Y": 77.47,
-      "perf5Y": 117.51,
+      "perf1Y": 74.36,
+      "perf5Y": 112.65,
       "payoutRatio": 44.4,
       "payMonths": [
         1,
@@ -3167,8 +3181,8 @@
       "growth1Y": 50.0,
       "growth3Y": 50.0,
       "growth5Y": null,
-      "perf1Y": 6.21,
-      "perf5Y": -7.97,
+      "perf1Y": 6.82,
+      "perf5Y": -7.11,
       "payoutRatio": 149.8,
       "payMonths": [
         1,
@@ -3401,8 +3415,8 @@
       "growth1Y": 4.09,
       "growth3Y": 5.64,
       "growth5Y": null,
-      "perf1Y": 39.93,
-      "perf5Y": 78.7,
+      "perf1Y": 41.64,
+      "perf5Y": 81.01,
       "payoutRatio": 51.8,
       "payMonths": [
         3,
@@ -3548,8 +3562,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": 12.19,
-      "perf5Y": -15.43,
+      "perf1Y": 12.05,
+      "perf5Y": -16.21,
       "payoutRatio": 88.1,
       "payMonths": [
         3,
@@ -3690,141 +3704,148 @@
       "price": 615.51,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 6.48,
-      "ttmRate": 4.86,
-      "growth1Y": -25.0,
-      "growth3Y": -2.97,
+      "annualRate": 6.8,
+      "ttmRate": 6.56,
+      "growth1Y": 1.23,
+      "growth3Y": 7.23,
       "growth5Y": 30.0,
-      "perf1Y": 33.57,
-      "perf5Y": 79.28,
+      "perf1Y": 32.21,
+      "perf5Y": 75.8,
       "payoutRatio": 36.1,
       "payMonths": [
-        1,
-        4,
-        7,
-        10
+        2,
+        5,
+        8,
+        11
       ],
-      "payDay": 14,
-      "typicalExToPayLag": 14,
-      "declared": [],
+      "payDay": 8,
+      "typicalExToPayLag": 39,
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-02-08",
+          "amount": 1.7,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-30",
-          "payDate": "2022-01-13",
+          "payDate": "2022-02-07",
           "amount": 1.05,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-30",
-          "payDate": "2022-04-13",
+          "payDate": "2022-05-08",
           "amount": 1.05,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-29",
-          "payDate": "2022-07-13",
+          "payDate": "2022-08-07",
           "amount": 1.13,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-29",
-          "payDate": "2022-10-13",
+          "payDate": "2022-11-07",
           "amount": 1.13,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-29",
-          "payDate": "2023-01-12",
+          "payDate": "2023-02-06",
           "amount": 1.2,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-30",
-          "payDate": "2023-04-13",
+          "payDate": "2023-05-08",
           "amount": 1.25,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-29",
-          "payDate": "2023-07-13",
+          "payDate": "2023-08-07",
           "amount": 1.25,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-28",
-          "payDate": "2023-10-12",
+          "payDate": "2023-11-06",
           "amount": 1.35,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-28",
-          "payDate": "2024-01-11",
+          "payDate": "2024-02-05",
           "amount": 1.47,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-27",
-          "payDate": "2024-04-10",
+          "payDate": "2024-05-05",
           "amount": 1.47,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-08-06",
           "amount": 1.47,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-30",
-          "payDate": "2024-10-14",
+          "payDate": "2024-11-08",
           "amount": 1.47,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-31",
-          "payDate": "2025-01-14",
+          "payDate": "2025-02-08",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-31",
-          "payDate": "2025-04-14",
+          "payDate": "2025-05-09",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-08-08",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-30",
-          "payDate": "2025-10-14",
+          "payDate": "2025-11-08",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-31",
-          "payDate": "2026-01-14",
+          "payDate": "2026-02-08",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-31",
-          "payDate": "2026-04-14",
+          "payDate": "2026-05-09",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-30",
-          "payDate": "2026-07-14",
+          "payDate": "2026-08-08",
           "amount": 1.62,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-30",
-          "payDate": "2026-10-14",
+          "payDate": "2026-11-08",
           "amount": 1.62,
           "isSpecial": false
         }
@@ -3842,8 +3863,8 @@
       "growth1Y": 8.61,
       "growth3Y": 6.19,
       "growth5Y": null,
-      "perf1Y": 12.73,
-      "perf5Y": 41.65,
+      "perf1Y": 12.75,
+      "perf5Y": 40.65,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -3989,8 +4010,8 @@
       "growth1Y": 5.36,
       "growth3Y": 2.13,
       "growth5Y": null,
-      "perf1Y": 3.15,
-      "perf5Y": 36.4,
+      "perf1Y": 2.85,
+      "perf5Y": 35.16,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -4384,8 +4405,8 @@
       "growth1Y": -22.44,
       "growth3Y": 9.17,
       "growth5Y": 30.0,
-      "perf1Y": -0.13,
-      "perf5Y": 17.23,
+      "perf1Y": 0.29,
+      "perf5Y": 16.86,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -4786,8 +4807,8 @@
       "growth1Y": 1.9,
       "growth3Y": 1.93,
       "growth5Y": null,
-      "perf1Y": 8.76,
-      "perf5Y": 23.67,
+      "perf1Y": 8.42,
+      "perf5Y": 22.79,
       "payoutRatio": 62.8,
       "payMonths": [
         3,
@@ -4933,8 +4954,8 @@
       "growth1Y": 4.47,
       "growth3Y": 3.11,
       "growth5Y": null,
-      "perf1Y": 16.74,
-      "perf5Y": 36.98,
+      "perf1Y": 16.59,
+      "perf5Y": 36.03,
       "payoutRatio": 56.4,
       "payMonths": [
         3,
@@ -5080,8 +5101,8 @@
       "growth1Y": 0.58,
       "growth3Y": 5.14,
       "growth5Y": null,
-      "perf1Y": 12.41,
-      "perf5Y": -15.66,
+      "perf1Y": 11.56,
+      "perf5Y": -15.87,
       "payoutRatio": 29.2,
       "payMonths": [
         3,
@@ -5227,8 +5248,8 @@
       "growth1Y": 5.48,
       "growth3Y": 5.48,
       "growth5Y": null,
-      "perf1Y": 66.57,
-      "perf5Y": 47.12,
+      "perf1Y": 67.84,
+      "perf5Y": 48.43,
       "payoutRatio": 31.5,
       "payMonths": [
         2,
@@ -5374,8 +5395,8 @@
       "growth1Y": 3.04,
       "growth3Y": 3.14,
       "growth5Y": null,
-      "perf1Y": 18.02,
-      "perf5Y": 124.11,
+      "perf1Y": 17.53,
+      "perf5Y": 122.5,
       "payoutRatio": 89.1,
       "payMonths": [
         2,
@@ -5521,8 +5542,8 @@
       "growth1Y": -19.25,
       "growth3Y": -6.03,
       "growth5Y": null,
-      "perf1Y": 4.17,
-      "perf5Y": 46.27,
+      "perf1Y": 3.99,
+      "perf5Y": 45.09,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -5662,8 +5683,8 @@
       "growth1Y": 10.16,
       "growth3Y": 6.7,
       "growth5Y": null,
-      "perf1Y": 6.31,
-      "perf5Y": 53.01,
+      "perf1Y": 6.14,
+      "perf5Y": 51.66,
       "payoutRatio": null,
       "payMonths": [
         4,
@@ -5809,7 +5830,7 @@
       "growth1Y": 34.27,
       "growth3Y": 34.27,
       "growth5Y": null,
-      "perf1Y": -1.6,
+      "perf1Y": -1.64,
       "perf5Y": null,
       "payoutRatio": null,
       "payMonths": [
@@ -5902,8 +5923,8 @@
       "growth1Y": -9.39,
       "growth3Y": 2.66,
       "growth5Y": 30.0,
-      "perf1Y": 4.13,
-      "perf5Y": 28.17,
+      "perf1Y": 3.94,
+      "perf5Y": 27.58,
       "payoutRatio": null,
       "payMonths": [
         12
@@ -5962,8 +5983,8 @@
       "growth1Y": 27.65,
       "growth3Y": 17.35,
       "growth5Y": 8.6,
-      "perf1Y": -14.69,
-      "perf5Y": 137.06,
+      "perf1Y": -12.49,
+      "perf5Y": 140.19,
       "payoutRatio": null,
       "payMonths": [
         12
@@ -6022,8 +6043,8 @@
       "growth1Y": 0.83,
       "growth3Y": 2.59,
       "growth5Y": null,
-      "perf1Y": -35.33,
-      "perf5Y": -55.13,
+      "perf1Y": -35.18,
+      "perf5Y": -55.19,
       "payoutRatio": 59.4,
       "payMonths": [
         1,
@@ -6177,8 +6198,8 @@
       "growth1Y": 4.82,
       "growth3Y": 4.82,
       "growth5Y": null,
-      "perf1Y": -10.13,
-      "perf5Y": 94.53,
+      "perf1Y": -10.14,
+      "perf5Y": 93.98,
       "payoutRatio": 4.5,
       "payMonths": [
         3,
@@ -6270,8 +6291,8 @@
       "growth1Y": 1.3,
       "growth3Y": 3.69,
       "growth5Y": null,
-      "perf1Y": -6.31,
-      "perf5Y": -20.59,
+      "perf1Y": -7.04,
+      "perf5Y": -21.73,
       "payoutRatio": 64.5,
       "payMonths": [
         3,
@@ -6417,8 +6438,8 @@
       "growth1Y": 16.54,
       "growth3Y": 5.4,
       "growth5Y": null,
-      "perf1Y": 23.85,
-      "perf5Y": 49.62,
+      "perf1Y": 24.0,
+      "perf5Y": 49.03,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -6592,8 +6613,8 @@
       "growth1Y": -15.28,
       "growth3Y": -1.86,
       "growth5Y": null,
-      "perf1Y": 13.24,
-      "perf5Y": 14.09,
+      "perf1Y": 11.08,
+      "perf5Y": 11.18,
       "payoutRatio": 38.9,
       "payMonths": [
         3,
@@ -6739,8 +6760,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -15.18,
-      "perf5Y": -36.77,
+      "perf1Y": -15.1,
+      "perf5Y": -37.41,
       "payoutRatio": null,
       "payMonths": [
         12
@@ -6793,8 +6814,8 @@
       "growth1Y": 5.99,
       "growth3Y": 9.23,
       "growth5Y": null,
-      "perf1Y": -3.54,
-      "perf5Y": -9.04,
+      "perf1Y": -3.08,
+      "perf5Y": -8.71,
       "payoutRatio": 64.8,
       "payMonths": [
         3,
@@ -6940,8 +6961,8 @@
       "growth1Y": 0.0,
       "growth3Y": -0.35,
       "growth5Y": null,
-      "perf1Y": -15.27,
-      "perf5Y": -4.1,
+      "perf1Y": -15.09,
+      "perf5Y": -3.73,
       "payoutRatio": 100.5,
       "payMonths": [
         3,
@@ -7087,8 +7108,8 @@
       "growth1Y": 0.6,
       "growth3Y": 0.6,
       "growth5Y": null,
-      "perf1Y": -5.45,
-      "perf5Y": 109.93,
+      "perf1Y": -5.74,
+      "perf5Y": 105.25,
       "payoutRatio": 57.5,
       "payMonths": [
         3,
@@ -7234,8 +7255,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": 51.66,
-      "perf5Y": 6.31,
+      "perf1Y": 50.46,
+      "perf5Y": 4.34,
       "payoutRatio": 0.0,
       "payMonths": [
         3,
@@ -7322,13 +7343,13 @@
       "price": 55.87,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 4.175,
-      "ttmRate": 4.175,
-      "growth1Y": -11.57,
-      "growth3Y": -3.3,
+      "annualRate": 4.643,
+      "ttmRate": 4.643,
+      "growth1Y": -1.65,
+      "growth3Y": 0.19,
       "growth5Y": 30.0,
-      "perf1Y": -2.19,
-      "perf5Y": -9.86,
+      "perf1Y": -2.39,
+      "perf5Y": -11.19,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -7346,7 +7367,14 @@
       ],
       "payDay": 6,
       "typicalExToPayLag": 5,
-      "declared": [],
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-05",
+          "amount": 0.468,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-30",
@@ -7717,13 +7745,13 @@
       "price": 54.04,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 6.461,
-      "ttmRate": 6.461,
-      "growth1Y": 5.52,
-      "growth3Y": 8.91,
+      "annualRate": 7.188,
+      "ttmRate": 7.188,
+      "growth1Y": 17.39,
+      "growth3Y": 12.85,
       "growth5Y": null,
-      "perf1Y": -6.67,
-      "perf5Y": 7.94,
+      "perf1Y": -7.02,
+      "perf5Y": 5.76,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -7741,7 +7769,14 @@
       ],
       "payDay": 6,
       "typicalExToPayLag": 5,
-      "declared": [],
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-05",
+          "amount": 0.727,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2022-06-01",
@@ -8087,8 +8122,8 @@
       "growth1Y": 3.5,
       "growth3Y": 4.22,
       "growth5Y": null,
-      "perf1Y": 24.66,
-      "perf5Y": 50.36,
+      "perf1Y": 24.23,
+      "perf5Y": 49.87,
       "payoutRatio": 80.1,
       "payMonths": [
         3,
@@ -8234,8 +8269,8 @@
       "growth1Y": 10.81,
       "growth3Y": 14.94,
       "growth5Y": null,
-      "perf1Y": -4.7,
-      "perf5Y": 90.61,
+      "perf1Y": -5.25,
+      "perf5Y": 88.8,
       "payoutRatio": 25.8,
       "payMonths": [
         1,
@@ -8388,8 +8423,8 @@
       "growth1Y": 1.59,
       "growth3Y": 2.75,
       "growth5Y": null,
-      "perf1Y": -1.78,
-      "perf5Y": -29.96,
+      "perf1Y": -1.69,
+      "perf5Y": -30.37,
       "payoutRatio": 97.3,
       "payMonths": [
         1,
@@ -8536,8 +8571,8 @@
       "growth1Y": 3.92,
       "growth3Y": 4.83,
       "growth5Y": null,
-      "perf1Y": 34.31,
-      "perf5Y": 58.7,
+      "perf1Y": 33.37,
+      "perf5Y": 57.23,
       "payoutRatio": 62.0,
       "payMonths": [
         3,
@@ -8683,8 +8718,8 @@
       "growth1Y": 4.49,
       "growth3Y": 4.71,
       "growth5Y": null,
-      "perf1Y": 29.98,
-      "perf5Y": 79.0,
+      "perf1Y": 30.02,
+      "perf5Y": 77.47,
       "payoutRatio": 49.0,
       "payMonths": [
         4,
@@ -8830,8 +8865,8 @@
       "growth1Y": 4.26,
       "growth3Y": 4.45,
       "growth5Y": null,
-      "perf1Y": -11.36,
-      "perf5Y": -15.64,
+      "perf1Y": -11.8,
+      "perf5Y": -16.75,
       "payoutRatio": 41.1,
       "payMonths": [
         2,
@@ -8984,8 +9019,8 @@
       "growth1Y": 2.84,
       "growth3Y": 5.59,
       "growth5Y": 30.0,
-      "perf1Y": -0.7,
-      "perf5Y": 34.59,
+      "perf1Y": -0.43,
+      "perf5Y": 35.43,
       "payoutRatio": 89.1,
       "payMonths": [
         1,
@@ -9512,8 +9547,8 @@
       "growth1Y": 4.74,
       "growth3Y": 6.43,
       "growth5Y": null,
-      "perf1Y": -6.27,
-      "perf5Y": 7.5,
+      "perf1Y": -5.59,
+      "perf5Y": 7.44,
       "payoutRatio": 58.9,
       "payMonths": [
         3,
@@ -9655,12 +9690,12 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.08,
-      "ttmRate": 1.52,
-      "growth1Y": -21.65,
-      "growth3Y": -2.1,
+      "ttmRate": 2.04,
+      "growth1Y": 5.15,
+      "growth3Y": 7.99,
       "growth5Y": 30.0,
-      "perf1Y": 15.25,
-      "perf5Y": -4.24,
+      "perf1Y": 16.64,
+      "perf5Y": -4.82,
       "payoutRatio": 63.7,
       "payMonths": [
         1,
@@ -9670,7 +9705,14 @@
       ],
       "payDay": 14,
       "typicalExToPayLag": 14,
-      "declared": [],
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-14",
+          "amount": 0.52,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-30",
@@ -9806,8 +9848,8 @@
       "growth1Y": 6.85,
       "growth3Y": -14.64,
       "growth5Y": null,
-      "perf1Y": 16.92,
-      "perf5Y": 26.8,
+      "perf1Y": 15.98,
+      "perf5Y": 24.95,
       "payoutRatio": 45.8,
       "payMonths": [
         3,
@@ -9953,8 +9995,8 @@
       "growth1Y": 4.33,
       "growth3Y": 4.16,
       "growth5Y": 30.0,
-      "perf1Y": 33.74,
-      "perf5Y": 61.06,
+      "perf1Y": 32.87,
+      "perf5Y": 59.7,
       "payoutRatio": 88.4,
       "payMonths": [
         1,
@@ -10107,8 +10149,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -16.63,
-      "perf5Y": -11.75,
+      "perf1Y": -16.59,
+      "perf5Y": -11.56,
       "payoutRatio": 0.0,
       "payMonths": [
         3,
@@ -10133,8 +10175,8 @@
       "growth1Y": 4.57,
       "growth3Y": 5.04,
       "growth5Y": null,
-      "perf1Y": 29.36,
-      "perf5Y": 78.48,
+      "perf1Y": 30.52,
+      "perf5Y": 78.73,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -10281,8 +10323,8 @@
       "growth1Y": 9.12,
       "growth3Y": 9.97,
       "growth5Y": null,
-      "perf1Y": -5.19,
-      "perf5Y": 38.06,
+      "perf1Y": -5.44,
+      "perf5Y": 36.61,
       "payoutRatio": 19.0,
       "payMonths": [
         3,
@@ -10435,8 +10477,8 @@
       "growth1Y": 9.88,
       "growth3Y": 10.01,
       "growth5Y": null,
-      "perf1Y": 3.22,
-      "perf5Y": -9.32,
+      "perf1Y": 2.45,
+      "perf5Y": -10.27,
       "payoutRatio": 43.9,
       "payMonths": [
         3,
@@ -10582,8 +10624,8 @@
       "growth1Y": 14.43,
       "growth3Y": 8.49,
       "growth5Y": 30.0,
-      "perf1Y": 11.11,
-      "perf5Y": 19.39,
+      "perf1Y": 11.19,
+      "perf5Y": 18.5,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -10735,8 +10777,8 @@
       "growth1Y": 10.16,
       "growth3Y": 21.39,
       "growth5Y": null,
-      "perf1Y": -22.24,
-      "perf5Y": -26.78,
+      "perf1Y": -21.97,
+      "perf5Y": -27.02,
       "payoutRatio": 45.4,
       "payMonths": [
         4,
@@ -10815,13 +10857,13 @@
       "price": 57.68,
       "frequency": "monthly",
       "paymentsPerYear": 12,
-      "annualRate": 3.288,
-      "ttmRate": 2.984,
-      "growth1Y": -14.5,
-      "growth3Y": -0.86,
+      "annualRate": 3.3,
+      "ttmRate": 3.259,
+      "growth1Y": 1.02,
+      "growth3Y": 2.1,
       "growth5Y": 30.0,
-      "perf1Y": 3.3,
-      "perf5Y": -17.26,
+      "perf1Y": 2.32,
+      "perf5Y": -18.99,
       "payoutRatio": 222.3,
       "payMonths": [
         1,
@@ -10837,367 +10879,374 @@
         11,
         12
       ],
-      "payDay": 14,
-      "typicalExToPayLag": 14,
-      "declared": [],
+      "payDay": 15,
+      "typicalExToPayLag": 15,
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-15",
+          "amount": 0.275,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-31",
-          "payDate": "2022-01-14",
+          "payDate": "2022-01-15",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2022-01-31",
-          "payDate": "2022-02-14",
+          "payDate": "2022-02-15",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2022-02-28",
-          "payDate": "2022-03-14",
+          "payDate": "2022-03-15",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-31",
-          "payDate": "2022-04-14",
+          "payDate": "2022-04-15",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2022-04-29",
-          "payDate": "2022-05-13",
+          "payDate": "2022-05-14",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2022-05-31",
-          "payDate": "2022-06-14",
+          "payDate": "2022-06-15",
           "amount": 0.247,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-30",
-          "payDate": "2022-07-14",
+          "payDate": "2022-07-15",
           "amount": 0.248,
           "isSpecial": false
         },
         {
           "exDate": "2022-07-29",
-          "payDate": "2022-08-12",
+          "payDate": "2022-08-13",
           "amount": 0.248,
           "isSpecial": false
         },
         {
           "exDate": "2022-08-31",
-          "payDate": "2022-09-14",
+          "payDate": "2022-09-15",
           "amount": 0.248,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-30",
-          "payDate": "2022-10-14",
+          "payDate": "2022-10-15",
           "amount": 0.248,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-31",
-          "payDate": "2022-11-14",
+          "payDate": "2022-11-15",
           "amount": 0.248,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-30",
-          "payDate": "2022-12-14",
+          "payDate": "2022-12-15",
           "amount": 0.248,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-30",
-          "payDate": "2023-01-13",
+          "payDate": "2023-01-14",
           "amount": 0.249,
           "isSpecial": false
         },
         {
           "exDate": "2023-01-31",
-          "payDate": "2023-02-14",
+          "payDate": "2023-02-15",
           "amount": 0.249,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-28",
-          "payDate": "2023-03-14",
+          "payDate": "2023-03-15",
           "amount": 0.255,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-31",
-          "payDate": "2023-04-14",
+          "payDate": "2023-04-15",
           "amount": 0.255,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-28",
-          "payDate": "2023-05-12",
+          "payDate": "2023-05-13",
           "amount": 0.255,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-31",
-          "payDate": "2023-06-14",
+          "payDate": "2023-06-15",
           "amount": 0.255,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-30",
-          "payDate": "2023-07-14",
+          "payDate": "2023-07-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-31",
-          "payDate": "2023-08-14",
+          "payDate": "2023-08-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-31",
-          "payDate": "2023-09-14",
+          "payDate": "2023-09-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-29",
-          "payDate": "2023-10-13",
+          "payDate": "2023-10-14",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-31",
-          "payDate": "2023-11-14",
+          "payDate": "2023-11-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-30",
-          "payDate": "2023-12-14",
+          "payDate": "2023-12-15",
           "amount": 0.256,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-29",
-          "payDate": "2024-01-12",
+          "payDate": "2024-01-13",
           "amount": 0.257,
           "isSpecial": false
         },
         {
           "exDate": "2024-01-31",
-          "payDate": "2024-02-14",
+          "payDate": "2024-02-15",
           "amount": 0.257,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-29",
-          "payDate": "2024-03-14",
+          "payDate": "2024-03-15",
           "amount": 0.257,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-28",
-          "payDate": "2024-04-11",
+          "payDate": "2024-04-12",
           "amount": 0.257,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-30",
-          "payDate": "2024-05-14",
+          "payDate": "2024-05-15",
           "amount": 0.257,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-03",
-          "payDate": "2024-06-17",
+          "payDate": "2024-06-18",
           "amount": 0.263,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-01",
-          "payDate": "2024-07-15",
+          "payDate": "2024-07-16",
           "amount": 0.263,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-01",
-          "payDate": "2024-08-15",
+          "payDate": "2024-08-16",
           "amount": 0.263,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-03",
-          "payDate": "2024-09-17",
+          "payDate": "2024-09-18",
           "amount": 0.263,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-01",
-          "payDate": "2024-10-15",
+          "payDate": "2024-10-16",
           "amount": 0.264,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-01",
-          "payDate": "2024-11-15",
+          "payDate": "2024-11-16",
           "amount": 0.264,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-02",
-          "payDate": "2024-12-16",
+          "payDate": "2024-12-17",
           "amount": 0.264,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-02",
-          "payDate": "2025-01-16",
+          "payDate": "2025-01-17",
           "amount": 0.264,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-03",
-          "payDate": "2025-02-17",
+          "payDate": "2025-02-18",
           "amount": 0.264,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-03",
-          "payDate": "2025-03-17",
+          "payDate": "2025-03-18",
           "amount": 0.268,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-01",
-          "payDate": "2025-04-15",
+          "payDate": "2025-04-16",
           "amount": 0.269,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-01",
-          "payDate": "2025-05-15",
+          "payDate": "2025-05-16",
           "amount": 0.269,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-02",
-          "payDate": "2025-06-16",
+          "payDate": "2025-06-17",
           "amount": 0.269,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-01",
-          "payDate": "2025-07-15",
+          "payDate": "2025-07-16",
           "amount": 0.269,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-01",
-          "payDate": "2025-08-15",
+          "payDate": "2025-08-16",
           "amount": 0.269,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-02",
-          "payDate": "2025-09-16",
+          "payDate": "2025-09-17",
           "amount": 0.269,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-01",
-          "payDate": "2025-10-15",
+          "payDate": "2025-10-16",
           "amount": 0.27,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-31",
-          "payDate": "2025-11-14",
+          "payDate": "2025-11-15",
           "amount": 0.27,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-28",
-          "payDate": "2025-12-12",
+          "payDate": "2025-12-13",
           "amount": 0.27,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-31",
-          "payDate": "2026-01-14",
+          "payDate": "2026-01-15",
           "amount": 0.27,
           "isSpecial": false
         },
         {
           "exDate": "2026-01-30",
-          "payDate": "2026-02-13",
+          "payDate": "2026-02-14",
           "amount": 0.27,
           "isSpecial": false
         },
         {
           "exDate": "2026-02-27",
-          "payDate": "2026-03-13",
+          "payDate": "2026-03-14",
           "amount": 0.27,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-31",
-          "payDate": "2026-04-14",
+          "payDate": "2026-04-15",
           "amount": 0.271,
           "isSpecial": false
         },
         {
           "exDate": "2026-04-30",
-          "payDate": "2026-05-14",
+          "payDate": "2026-05-15",
           "amount": 0.271,
           "isSpecial": false
         },
         {
           "exDate": "2026-05-29",
-          "payDate": "2026-06-12",
+          "payDate": "2026-06-13",
           "amount": 0.271,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-30",
-          "payDate": "2026-07-14",
+          "payDate": "2026-07-15",
           "amount": 0.271,
           "isSpecial": false
         },
         {
           "exDate": "2026-07-31",
-          "payDate": "2026-08-14",
+          "payDate": "2026-08-15",
           "amount": 0.271,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-31",
-          "payDate": "2026-09-14",
+          "payDate": "2026-09-15",
           "amount": 0.271,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-30",
-          "payDate": "2026-10-14",
+          "payDate": "2026-10-15",
           "amount": 0.272,
           "isSpecial": false
         },
         {
           "exDate": "2026-10-30",
-          "payDate": "2026-11-13",
+          "payDate": "2026-11-14",
           "amount": 0.272,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-30",
-          "payDate": "2026-12-14",
+          "payDate": "2026-12-15",
           "amount": 0.274,
           "isSpecial": false
         }
@@ -11210,13 +11259,13 @@
       "price": 10.28,
       "frequency": "quarterly",
       "paymentsPerYear": 4,
-      "annualRate": 0.04,
-      "ttmRate": 1.02,
-      "growth1Y": -34.62,
-      "growth3Y": -13.75,
-      "growth5Y": 26.9,
-      "perf1Y": -18.03,
-      "perf5Y": -26.6,
+      "annualRate": 1.24,
+      "ttmRate": 1.33,
+      "growth1Y": -14.74,
+      "growth3Y": -5.78,
+      "growth5Y": 30.0,
+      "perf1Y": -17.3,
+      "perf5Y": -27.86,
       "payoutRatio": 202.9,
       "payMonths": [
         1,
@@ -11226,211 +11275,218 @@
         10,
         12
       ],
-      "payDay": 14,
-      "typicalExToPayLag": 14,
-      "declared": [],
+      "payDay": 15,
+      "typicalExToPayLag": 15,
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-15",
+          "amount": 0.31,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-30",
-          "payDate": "2022-01-13",
+          "payDate": "2022-01-14",
           "amount": 0.31,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-30",
-          "payDate": "2022-04-13",
+          "payDate": "2022-04-14",
           "amount": 0.31,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-29",
-          "payDate": "2022-07-13",
+          "payDate": "2022-07-14",
           "amount": 0.31,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-29",
-          "payDate": "2022-10-13",
+          "payDate": "2022-10-14",
           "amount": 0.31,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-29",
-          "payDate": "2022-12-13",
+          "payDate": "2022-12-14",
           "amount": 0.03,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-29",
-          "payDate": "2023-01-12",
+          "payDate": "2023-01-13",
           "amount": 0.33,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-02",
-          "payDate": "2023-03-16",
+          "payDate": "2023-03-17",
           "amount": 0.04,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-30",
-          "payDate": "2023-04-13",
+          "payDate": "2023-04-14",
           "amount": 0.33,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-30",
-          "payDate": "2023-06-13",
+          "payDate": "2023-06-14",
           "amount": 0.06,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-29",
-          "payDate": "2023-07-13",
+          "payDate": "2023-07-14",
           "amount": 0.33,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-30",
-          "payDate": "2023-09-13",
+          "payDate": "2023-09-14",
           "amount": 0.07,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-28",
-          "payDate": "2023-10-12",
+          "payDate": "2023-10-13",
           "amount": 0.33,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-29",
-          "payDate": "2023-12-13",
+          "payDate": "2023-12-14",
           "amount": 0.08,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-28",
-          "payDate": "2024-01-11",
+          "payDate": "2024-01-12",
           "amount": 0.35,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-29",
-          "payDate": "2024-03-14",
+          "payDate": "2024-03-15",
           "amount": 0.08,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-27",
-          "payDate": "2024-04-10",
+          "payDate": "2024-04-11",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-31",
-          "payDate": "2024-06-14",
+          "payDate": "2024-06-15",
           "amount": 0.05,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-07-13",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-30",
-          "payDate": "2024-09-13",
+          "payDate": "2024-09-14",
           "amount": 0.06,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-30",
-          "payDate": "2024-10-14",
+          "payDate": "2024-10-15",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-29",
-          "payDate": "2024-12-13",
+          "payDate": "2024-12-14",
           "amount": 0.05,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-31",
-          "payDate": "2025-01-14",
+          "payDate": "2025-01-15",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-28",
-          "payDate": "2025-03-14",
+          "payDate": "2025-03-15",
           "amount": 0.05,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-31",
-          "payDate": "2025-04-14",
+          "payDate": "2025-04-15",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-30",
-          "payDate": "2025-06-13",
+          "payDate": "2025-06-14",
           "amount": 0.01,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-07-15",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-29",
-          "payDate": "2025-09-12",
+          "payDate": "2025-09-13",
           "amount": 0.02,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-30",
-          "payDate": "2025-10-14",
+          "payDate": "2025-10-15",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-31",
-          "payDate": "2026-01-14",
+          "payDate": "2026-01-15",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-31",
-          "payDate": "2026-04-14",
+          "payDate": "2026-04-15",
           "amount": 0.37,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-30",
-          "payDate": "2026-07-14",
+          "payDate": "2026-07-15",
           "amount": 0.31,
           "isSpecial": false
         },
         {
           "exDate": "2026-08-31",
-          "payDate": "2026-09-14",
+          "payDate": "2026-09-15",
           "amount": 0.02,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-30",
-          "payDate": "2026-10-14",
+          "payDate": "2026-10-15",
           "amount": 0.31,
           "isSpecial": false
         },
         {
           "exDate": "2026-11-30",
-          "payDate": "2026-12-14",
+          "payDate": "2026-12-15",
           "amount": 0.01,
           "isSpecial": false
         }
@@ -11448,7 +11504,7 @@
       "growth1Y": -2.56,
       "growth3Y": 30.0,
       "growth5Y": null,
-      "perf1Y": 3.91,
+      "perf1Y": 4.13,
       "perf5Y": null,
       "payoutRatio": null,
       "payMonths": [
@@ -11705,8 +11761,8 @@
       "growth1Y": 10.19,
       "growth3Y": 10.36,
       "growth5Y": null,
-      "perf1Y": 0.8,
-      "perf5Y": -15.02,
+      "perf1Y": 1.52,
+      "perf5Y": -15.34,
       "payoutRatio": 91.9,
       "payMonths": [
         2,
@@ -11852,8 +11908,8 @@
       "growth1Y": 4.25,
       "growth3Y": 5.84,
       "growth5Y": null,
-      "perf1Y": -3.73,
-      "perf5Y": -19.77,
+      "perf1Y": -2.97,
+      "perf5Y": -19.49,
       "payoutRatio": 73.0,
       "payMonths": [
         1,
@@ -12000,8 +12056,8 @@
       "growth1Y": 0.0,
       "growth3Y": 1.6,
       "growth5Y": null,
-      "perf1Y": 6.24,
-      "perf5Y": -53.13,
+      "perf1Y": 6.06,
+      "perf5Y": -53.38,
       "payoutRatio": 245.7,
       "payMonths": [
         3,
@@ -12154,8 +12210,8 @@
       "growth1Y": 3.49,
       "growth3Y": 4.99,
       "growth5Y": null,
-      "perf1Y": 20.69,
-      "perf5Y": 6.72,
+      "perf1Y": 20.46,
+      "perf5Y": 5.97,
       "payoutRatio": 64.6,
       "payMonths": [
         2,
@@ -12301,8 +12357,8 @@
       "growth1Y": 8.77,
       "growth3Y": 4.07,
       "growth5Y": null,
-      "perf1Y": -0.83,
-      "perf5Y": -19.24,
+      "perf1Y": -2.87,
+      "perf5Y": -21.28,
       "payoutRatio": 245.9,
       "payMonths": [
         1,
@@ -12449,8 +12505,8 @@
       "growth1Y": 5.94,
       "growth3Y": 7.14,
       "growth5Y": null,
-      "perf1Y": 0.44,
-      "perf5Y": -21.42,
+      "perf1Y": 0.14,
+      "perf5Y": -22.47,
       "payoutRatio": 93.0,
       "payMonths": [
         4,
@@ -12596,8 +12652,8 @@
       "growth1Y": 8.87,
       "growth3Y": 6.1,
       "growth5Y": 30.0,
-      "perf1Y": 13.91,
-      "perf5Y": 92.71,
+      "perf1Y": 14.56,
+      "perf5Y": 91.95,
       "payoutRatio": 87.7,
       "payMonths": [
         1,
@@ -12750,8 +12806,8 @@
       "growth1Y": 12.12,
       "growth3Y": 6.65,
       "growth5Y": null,
-      "perf1Y": -5.04,
-      "perf5Y": -3.75,
+      "perf1Y": -4.35,
+      "perf5Y": -4.12,
       "payoutRatio": 37.8,
       "payMonths": [
         2,
@@ -12897,8 +12953,8 @@
       "growth1Y": 3.7,
       "growth3Y": 3.85,
       "growth5Y": null,
-      "perf1Y": -2.35,
-      "perf5Y": 1.0,
+      "perf1Y": -2.27,
+      "perf5Y": 0.36,
       "payoutRatio": 50.5,
       "payMonths": [
         3,
@@ -13044,8 +13100,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": 23.2,
-      "perf5Y": -11.93,
+      "perf1Y": 21.99,
+      "perf5Y": -13.34,
       "payoutRatio": 126.2,
       "payMonths": [
         1,
@@ -13198,8 +13254,8 @@
       "growth1Y": 24.44,
       "growth3Y": 11.1,
       "growth5Y": 30.0,
-      "perf1Y": 8.1,
-      "perf5Y": 66.71,
+      "perf1Y": 7.85,
+      "perf5Y": 64.94,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -13358,7 +13414,7 @@
       "growth3Y": 30.0,
       "growth5Y": null,
       "perf1Y": -12.5,
-      "perf5Y": -17.87,
+      "perf5Y": -18.14,
       "payoutRatio": null,
       "payMonths": [
         6,
@@ -13442,7 +13498,7 @@
       "growth1Y": 4.79,
       "growth3Y": 4.79,
       "growth5Y": null,
-      "perf1Y": 1.32,
+      "perf1Y": 1.58,
       "perf5Y": null,
       "payoutRatio": null,
       "payMonths": [
@@ -13651,8 +13707,8 @@
       "growth1Y": 7.49,
       "growth3Y": 7.35,
       "growth5Y": null,
-      "perf1Y": 13.74,
-      "perf5Y": 140.66,
+      "perf1Y": 13.23,
+      "perf5Y": 138.77,
       "payoutRatio": 45.9,
       "payMonths": [
         3,
@@ -13798,8 +13854,8 @@
       "growth1Y": 34.24,
       "growth3Y": 30.0,
       "growth5Y": null,
-      "perf1Y": -8.57,
-      "perf5Y": 3.2,
+      "perf1Y": -8.55,
+      "perf5Y": 2.65,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -13945,8 +14001,8 @@
       "growth1Y": 1.63,
       "growth3Y": 4.85,
       "growth5Y": null,
-      "perf1Y": 25.95,
-      "perf5Y": -7.98,
+      "perf1Y": 25.53,
+      "perf5Y": -9.4,
       "payoutRatio": 112.2,
       "payMonths": [
         2,
@@ -13954,9 +14010,16 @@
         8,
         11
       ],
-      "payDay": 28,
+      "payDay": 27,
       "typicalExToPayLag": 14,
-      "declared": [],
+      "declared": [
+        {
+          "exDate": "2027-02-12",
+          "payDate": "2027-02-26",
+          "amount": 0.63,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2022-02-10",
@@ -14092,8 +14155,8 @@
       "growth1Y": 3.06,
       "growth3Y": -6.7,
       "growth5Y": null,
-      "perf1Y": -0.15,
-      "perf5Y": 145.68,
+      "perf1Y": 5.84,
+      "perf5Y": 156.8,
       "payoutRatio": 52.3,
       "payMonths": [
         2,
@@ -14226,8 +14289,8 @@
       "growth1Y": 0.96,
       "growth3Y": 6.05,
       "growth5Y": null,
-      "perf1Y": 25.62,
-      "perf5Y": 28.86,
+      "perf1Y": 25.85,
+      "perf5Y": 28.15,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -14373,8 +14436,8 @@
       "growth1Y": 18.52,
       "growth3Y": 8.58,
       "growth5Y": null,
-      "perf1Y": -7.04,
-      "perf5Y": 8.99,
+      "perf1Y": -7.67,
+      "perf5Y": 7.57,
       "payoutRatio": 21.0,
       "payMonths": [
         2,
@@ -14521,7 +14584,7 @@
       "growth3Y": 6.97,
       "growth5Y": 30.0,
       "perf1Y": 7.31,
-      "perf5Y": 24.68,
+      "perf5Y": 24.18,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -14649,8 +14712,8 @@
       "growth1Y": -10.84,
       "growth3Y": -9.1,
       "growth5Y": null,
-      "perf1Y": 0.03,
-      "perf5Y": 0.38,
+      "perf1Y": 0.08,
+      "perf5Y": 0.44,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -15044,8 +15107,8 @@
       "growth1Y": -50.0,
       "growth3Y": 26.23,
       "growth5Y": null,
-      "perf1Y": -25.67,
-      "perf5Y": 103.93,
+      "perf1Y": -22.67,
+      "perf5Y": 108.5,
       "payoutRatio": null,
       "payMonths": [
         6,
@@ -15129,8 +15192,8 @@
       "growth1Y": 2.72,
       "growth3Y": 2.8,
       "growth5Y": null,
-      "perf1Y": 6.51,
-      "perf5Y": 36.82,
+      "perf1Y": 6.23,
+      "perf5Y": 35.88,
       "payoutRatio": 68.5,
       "payMonths": [
         3,
@@ -15276,8 +15339,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -52.18,
-      "perf5Y": -19.01,
+      "perf1Y": -51.68,
+      "perf5Y": -19.32,
       "payoutRatio": 0.0,
       "payMonths": [
         3,
@@ -15302,8 +15365,8 @@
       "growth1Y": 27.32,
       "growth3Y": 8.99,
       "growth5Y": 30.0,
-      "perf1Y": 5.63,
-      "perf5Y": 12.33,
+      "perf1Y": 5.52,
+      "perf5Y": 11.56,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -15703,8 +15766,8 @@
       "growth1Y": 8.87,
       "growth3Y": 6.12,
       "growth5Y": null,
-      "perf1Y": 6.2,
-      "perf5Y": 52.73,
+      "perf1Y": 6.08,
+      "perf5Y": 51.43,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -15850,8 +15913,8 @@
       "growth1Y": 10.68,
       "growth3Y": 5.84,
       "growth5Y": null,
-      "perf1Y": 8.54,
-      "perf5Y": 11.49,
+      "perf1Y": 8.42,
+      "perf5Y": 10.62,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -15997,8 +16060,8 @@
       "growth1Y": -5.89,
       "growth3Y": 2.88,
       "growth5Y": null,
-      "perf1Y": -4.35,
-      "perf5Y": 2.84,
+      "perf1Y": -4.66,
+      "perf5Y": 1.94,
       "payoutRatio": null,
       "payMonths": [
         1,
@@ -16332,325 +16395,332 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -0.62,
-      "perf5Y": -21.3,
+      "perf1Y": -1.61,
+      "perf5Y": -23.04,
       "payoutRatio": 108.9,
       "payMonths": [
         1
       ],
-      "payDay": 14,
-      "typicalExToPayLag": 14,
-      "declared": [],
+      "payDay": 15,
+      "typicalExToPayLag": 15,
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-15",
+          "amount": 0.388,
+          "isSpecial": true
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-30",
-          "payDate": "2022-01-13",
+          "payDate": "2022-01-14",
           "amount": 0.121,
           "isSpecial": false
         },
         {
           "exDate": "2022-01-28",
-          "payDate": "2022-02-11",
+          "payDate": "2022-02-12",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-02-25",
-          "payDate": "2022-03-11",
+          "payDate": "2022-03-12",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-30",
-          "payDate": "2022-04-13",
+          "payDate": "2022-04-14",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-04-28",
-          "payDate": "2022-05-12",
+          "payDate": "2022-05-13",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-05-27",
-          "payDate": "2022-06-10",
+          "payDate": "2022-06-11",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-29",
-          "payDate": "2022-07-13",
+          "payDate": "2022-07-14",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-07-28",
-          "payDate": "2022-08-11",
+          "payDate": "2022-08-12",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-08-30",
-          "payDate": "2022-09-13",
+          "payDate": "2022-09-14",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-29",
-          "payDate": "2022-10-13",
+          "payDate": "2022-10-14",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-10-28",
-          "payDate": "2022-11-11",
+          "payDate": "2022-11-12",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-11-29",
-          "payDate": "2022-12-13",
+          "payDate": "2022-12-14",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-29",
-          "payDate": "2023-01-12",
+          "payDate": "2023-01-13",
           "amount": 0.122,
           "isSpecial": false
         },
         {
           "exDate": "2023-01-30",
-          "payDate": "2023-02-13",
+          "payDate": "2023-02-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-02-27",
-          "payDate": "2023-03-13",
+          "payDate": "2023-03-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-30",
-          "payDate": "2023-04-13",
+          "payDate": "2023-04-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-04-27",
-          "payDate": "2023-05-11",
+          "payDate": "2023-05-12",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-05-30",
-          "payDate": "2023-06-13",
+          "payDate": "2023-06-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-29",
-          "payDate": "2023-07-13",
+          "payDate": "2023-07-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-07-28",
-          "payDate": "2023-08-11",
+          "payDate": "2023-08-12",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-08-30",
-          "payDate": "2023-09-13",
+          "payDate": "2023-09-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-28",
-          "payDate": "2023-10-12",
+          "payDate": "2023-10-13",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-10-30",
-          "payDate": "2023-11-13",
+          "payDate": "2023-11-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-11-29",
-          "payDate": "2023-12-13",
+          "payDate": "2023-12-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-28",
-          "payDate": "2024-01-11",
+          "payDate": "2024-01-12",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-01-30",
-          "payDate": "2024-02-13",
+          "payDate": "2024-02-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-02-28",
-          "payDate": "2024-03-13",
+          "payDate": "2024-03-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-27",
-          "payDate": "2024-04-10",
+          "payDate": "2024-04-11",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-04-29",
-          "payDate": "2024-05-13",
+          "payDate": "2024-05-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-05-31",
-          "payDate": "2024-06-14",
+          "payDate": "2024-06-15",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-07-13",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-07-31",
-          "payDate": "2024-08-14",
+          "payDate": "2024-08-15",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-08-30",
-          "payDate": "2024-09-13",
+          "payDate": "2024-09-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-30",
-          "payDate": "2024-10-14",
+          "payDate": "2024-10-15",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-10-31",
-          "payDate": "2024-11-14",
+          "payDate": "2024-11-15",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-11-29",
-          "payDate": "2024-12-13",
+          "payDate": "2024-12-14",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-31",
-          "payDate": "2025-01-14",
+          "payDate": "2025-01-15",
           "amount": 0.123,
           "isSpecial": false
         },
         {
           "exDate": "2025-01-31",
-          "payDate": "2025-02-14",
+          "payDate": "2025-02-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-02-28",
-          "payDate": "2025-03-14",
+          "payDate": "2025-03-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-31",
-          "payDate": "2025-04-14",
+          "payDate": "2025-04-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-04-30",
-          "payDate": "2025-05-14",
+          "payDate": "2025-05-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-05-30",
-          "payDate": "2025-06-13",
+          "payDate": "2025-06-14",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-07-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-07-31",
-          "payDate": "2025-08-14",
+          "payDate": "2025-08-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-08-29",
-          "payDate": "2025-09-12",
+          "payDate": "2025-09-13",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-30",
-          "payDate": "2025-10-14",
+          "payDate": "2025-10-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-10-31",
-          "payDate": "2025-11-14",
+          "payDate": "2025-11-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-11-28",
-          "payDate": "2025-12-12",
+          "payDate": "2025-12-13",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-31",
-          "payDate": "2026-01-14",
+          "payDate": "2026-01-15",
           "amount": 0.124,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-31",
-          "payDate": "2026-04-14",
+          "payDate": "2026-04-15",
           "amount": 0.388,
           "isSpecial": true
         },
         {
           "exDate": "2026-06-30",
-          "payDate": "2026-07-14",
+          "payDate": "2026-07-15",
           "amount": 0.388,
           "isSpecial": true
         },
         {
           "exDate": "2026-09-30",
-          "payDate": "2026-10-14",
+          "payDate": "2026-10-15",
           "amount": 0.388,
           "isSpecial": true
         }
@@ -16668,8 +16738,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -2.42,
-      "perf5Y": 26.05,
+      "perf1Y": -2.29,
+      "perf5Y": 26.36,
       "payoutRatio": 59.4,
       "payMonths": [
         2,
@@ -16822,8 +16892,8 @@
       "growth1Y": 1.77,
       "growth3Y": 1.8,
       "growth5Y": null,
-      "perf1Y": 62.59,
-      "perf5Y": -31.71,
+      "perf1Y": 60.56,
+      "perf5Y": -32.33,
       "payoutRatio": 42.6,
       "payMonths": [
         3,
@@ -16969,8 +17039,8 @@
       "growth1Y": 0.0,
       "growth3Y": 0.0,
       "growth5Y": null,
-      "perf1Y": -1.24,
-      "perf5Y": 10.09,
+      "perf1Y": -1.34,
+      "perf5Y": 9.37,
       "payoutRatio": null,
       "payMonths": [
         12
@@ -17023,8 +17093,8 @@
       "growth1Y": 5.09,
       "growth3Y": 4.81,
       "growth5Y": null,
-      "perf1Y": 63.65,
-      "perf5Y": 50.62,
+      "perf1Y": 63.48,
+      "perf5Y": 48.8,
       "payoutRatio": 73.7,
       "payMonths": [
         2,
@@ -17170,8 +17240,8 @@
       "growth1Y": 5.04,
       "growth3Y": 7.95,
       "growth5Y": null,
-      "perf1Y": 5.22,
-      "perf5Y": -30.42,
+      "perf1Y": 6.06,
+      "perf5Y": -30.3,
       "payoutRatio": 51.7,
       "payMonths": [
         3,
@@ -17317,8 +17387,8 @@
       "growth1Y": 2.94,
       "growth3Y": 2.5,
       "growth5Y": null,
-      "perf1Y": 24.94,
-      "perf5Y": 17.52,
+      "perf1Y": 24.84,
+      "perf5Y": 16.55,
       "payoutRatio": 43.4,
       "payMonths": [
         3,
@@ -17460,12 +17530,12 @@
       "frequency": "quarterly",
       "paymentsPerYear": 4,
       "annualRate": 2.16,
-      "ttmRate": 1.58,
-      "growth1Y": -22.55,
-      "growth3Y": -6.45,
-      "growth5Y": 27.99,
-      "perf1Y": -3.13,
-      "perf5Y": -8.14,
+      "ttmRate": 2.12,
+      "growth1Y": 3.92,
+      "growth3Y": 3.18,
+      "growth5Y": 30.0,
+      "perf1Y": -3.2,
+      "perf5Y": -9.81,
       "payoutRatio": 40.9,
       "payMonths": [
         1,
@@ -17473,127 +17543,134 @@
         7,
         10
       ],
-      "payDay": 14,
-      "typicalExToPayLag": 14,
-      "declared": [],
+      "payDay": 15,
+      "typicalExToPayLag": 15,
+      "declared": [
+        {
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-15",
+          "amount": 0.54,
+          "isSpecial": false
+        }
+      ],
       "divHistory": [
         {
           "exDate": "2021-12-30",
-          "payDate": "2022-01-13",
+          "payDate": "2022-01-14",
           "amount": 0.46,
           "isSpecial": false
         },
         {
           "exDate": "2022-03-30",
-          "payDate": "2022-04-13",
+          "payDate": "2022-04-14",
           "amount": 0.46,
           "isSpecial": false
         },
         {
           "exDate": "2022-06-29",
-          "payDate": "2022-07-13",
+          "payDate": "2022-07-14",
           "amount": 0.46,
           "isSpecial": false
         },
         {
           "exDate": "2022-09-29",
-          "payDate": "2022-10-13",
+          "payDate": "2022-10-14",
           "amount": 0.48,
           "isSpecial": false
         },
         {
           "exDate": "2022-12-29",
-          "payDate": "2023-01-12",
+          "payDate": "2023-01-13",
           "amount": 0.48,
           "isSpecial": false
         },
         {
           "exDate": "2023-03-30",
-          "payDate": "2023-04-13",
+          "payDate": "2023-04-14",
           "amount": 0.48,
           "isSpecial": false
         },
         {
           "exDate": "2023-06-29",
-          "payDate": "2023-07-13",
+          "payDate": "2023-07-14",
           "amount": 0.48,
           "isSpecial": false
         },
         {
           "exDate": "2023-09-28",
-          "payDate": "2023-10-12",
+          "payDate": "2023-10-13",
           "amount": 0.48,
           "isSpecial": false
         },
         {
           "exDate": "2023-12-28",
-          "payDate": "2024-01-11",
+          "payDate": "2024-01-12",
           "amount": 0.49,
           "isSpecial": false
         },
         {
           "exDate": "2024-03-27",
-          "payDate": "2024-04-10",
+          "payDate": "2024-04-11",
           "amount": 0.49,
           "isSpecial": false
         },
         {
           "exDate": "2024-06-28",
-          "payDate": "2024-07-12",
+          "payDate": "2024-07-13",
           "amount": 0.49,
           "isSpecial": false
         },
         {
           "exDate": "2024-09-30",
-          "payDate": "2024-10-14",
+          "payDate": "2024-10-15",
           "amount": 0.5,
           "isSpecial": false
         },
         {
           "exDate": "2024-12-31",
-          "payDate": "2025-01-14",
+          "payDate": "2025-01-15",
           "amount": 0.5,
           "isSpecial": false
         },
         {
           "exDate": "2025-03-31",
-          "payDate": "2025-04-14",
+          "payDate": "2025-04-15",
           "amount": 0.5,
           "isSpecial": false
         },
         {
           "exDate": "2025-06-30",
-          "payDate": "2025-07-14",
+          "payDate": "2025-07-15",
           "amount": 0.5,
           "isSpecial": false
         },
         {
           "exDate": "2025-09-30",
-          "payDate": "2025-10-14",
+          "payDate": "2025-10-15",
           "amount": 0.52,
           "isSpecial": false
         },
         {
           "exDate": "2025-12-31",
-          "payDate": "2026-01-14",
+          "payDate": "2026-01-15",
           "amount": 0.52,
           "isSpecial": false
         },
         {
           "exDate": "2026-03-31",
-          "payDate": "2026-04-14",
+          "payDate": "2026-04-15",
           "amount": 0.52,
           "isSpecial": false
         },
         {
           "exDate": "2026-06-30",
-          "payDate": "2026-07-14",
+          "payDate": "2026-07-15",
           "amount": 0.52,
           "isSpecial": false
         },
         {
           "exDate": "2026-09-30",
-          "payDate": "2026-10-14",
+          "payDate": "2026-10-15",
           "amount": 0.54,
           "isSpecial": false
         }
@@ -17611,7 +17688,7 @@
       "growth1Y": 3.19,
       "growth3Y": 3.19,
       "growth5Y": null,
-      "perf1Y": 0.16,
+      "perf1Y": 0.19,
       "perf5Y": null,
       "payoutRatio": null,
       "payMonths": [
@@ -17772,8 +17849,8 @@
       "growth1Y": 3.06,
       "growth3Y": 4.17,
       "growth5Y": 30.0,
-      "perf1Y": -16.9,
-      "perf5Y": -21.37,
+      "perf1Y": -17.39,
+      "perf5Y": -22.44,
       "payoutRatio": 83.8,
       "payMonths": [
         1,
@@ -17926,8 +18003,8 @@
       "growth1Y": 7.67,
       "growth3Y": 6.08,
       "growth5Y": 30.0,
-      "perf1Y": 9.83,
-      "perf5Y": 42.09,
+      "perf1Y": 9.63,
+      "perf5Y": 40.75,
       "payoutRatio": null,
       "payMonths": [
         4,
@@ -18079,8 +18156,8 @@
       "growth1Y": -26.84,
       "growth3Y": -2.93,
       "growth5Y": 28.59,
-      "perf1Y": 9.81,
-      "perf5Y": 26.96,
+      "perf1Y": 9.73,
+      "perf5Y": 25.68,
       "payoutRatio": null,
       "payMonths": [
         4,
@@ -18226,8 +18303,8 @@
       "growth1Y": 8.96,
       "growth3Y": 6.6,
       "growth5Y": 30.0,
-      "perf1Y": 6.2,
-      "perf5Y": 52.73,
+      "perf1Y": 6.04,
+      "perf5Y": 51.4,
       "payoutRatio": null,
       "payMonths": [
         4,
@@ -18379,8 +18456,8 @@
       "growth1Y": 9.77,
       "growth3Y": 6.5,
       "growth5Y": 30.0,
-      "perf1Y": 6.41,
-      "perf5Y": 47.97,
+      "perf1Y": 6.3,
+      "perf5Y": 46.68,
       "payoutRatio": null,
       "payMonths": [
         4,
@@ -18532,8 +18609,8 @@
       "growth1Y": -22.05,
       "growth3Y": -7.77,
       "growth5Y": 23.78,
-      "perf1Y": 10.69,
-      "perf5Y": 42.05,
+      "perf1Y": 10.66,
+      "perf5Y": 41.0,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -18679,8 +18756,8 @@
       "growth1Y": 12.94,
       "growth3Y": 7.1,
       "growth5Y": 30.0,
-      "perf1Y": 7.12,
-      "perf5Y": 43.17,
+      "perf1Y": 7.19,
+      "perf5Y": 42.62,
       "payoutRatio": null,
       "payMonths": [
         3,
@@ -18832,8 +18909,8 @@
       "growth1Y": 3.3,
       "growth3Y": 2.36,
       "growth5Y": null,
-      "perf1Y": 25.87,
-      "perf5Y": -2.31,
+      "perf1Y": 25.61,
+      "perf5Y": -2.44,
       "payoutRatio": 71.8,
       "payMonths": [
         2,
@@ -18979,26 +19056,26 @@
       "name": "WisdomTree Cybersecurity Fund",
       "assetClass": "etf",
       "price": 62.235,
-      "frequency": "annual",
-      "paymentsPerYear": 1,
-      "annualRate": 0.03,
-      "ttmRate": 0.03,
+      "frequency": "semiannual",
+      "paymentsPerYear": 2,
+      "annualRate": 0.033,
+      "ttmRate": 0.033,
       "growth1Y": 0.0,
       "growth3Y": 0.0,
-      "growth5Y": -23.3,
-      "perf1Y": 123.18,
-      "perf5Y": 146.39,
+      "growth5Y": -21.82,
+      "perf1Y": 123.44,
+      "perf5Y": 143.91,
       "payoutRatio": null,
       "payMonths": [
         1
       ],
-      "payDay": 2,
+      "payDay": 4,
       "typicalExToPayLag": 5,
       "declared": [
         {
-          "exDate": "2026-12-28",
-          "payDate": "2027-01-02",
-          "amount": 0.03,
+          "exDate": "2026-12-31",
+          "payDate": "2027-01-05",
+          "amount": 0.003,
           "isSpecial": false
         }
       ],
@@ -19020,6 +19097,12 @@
           "payDate": "2024-12-31",
           "amount": 0.007,
           "isSpecial": false
+        },
+        {
+          "exDate": "2026-12-28",
+          "payDate": "2027-01-02",
+          "amount": 0.03,
+          "isSpecial": false
         }
       ]
     },
@@ -19035,8 +19118,8 @@
       "growth1Y": 6.72,
       "growth3Y": 6.91,
       "growth5Y": null,
-      "perf1Y": 9.9,
-      "perf5Y": 21.33,
+      "perf1Y": 9.99,
+      "perf5Y": 20.72,
       "payoutRatio": 68.2,
       "payMonths": [
         3,
@@ -19189,8 +19272,8 @@
       "growth1Y": 5.53,
       "growth3Y": 9.29,
       "growth5Y": null,
-      "perf1Y": 10.17,
-      "perf5Y": 155.72,
+      "perf1Y": 10.59,
+      "perf5Y": 155.53,
       "payoutRatio": 37.3,
       "payMonths": [
         1,
@@ -19337,8 +19420,8 @@
       "growth1Y": 4.0,
       "growth3Y": 4.17,
       "growth5Y": null,
-      "perf1Y": 33.74,
-      "perf5Y": 154.66,
+      "perf1Y": 36.06,
+      "perf5Y": 157.68,
       "payoutRatio": 42.4,
       "payMonths": [
         3,
